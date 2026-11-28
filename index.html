@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRISMA Lab</title>
+<meta name="description" content="PRISMA Lab: impresión 3D y proyectos de ingeniería biomédica en Costa Rica. STL gratis.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="peak" viewBox="0 0 100 100">
+    <path d="M18 68 L50 22 L82 70" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M50 38 L50 82" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<header class="nav">
+  <a class="brand" href="#inicio" aria-label="PRISMA Lab, inicio">
+    <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#peak"/></svg>
+    <span>PRISMA <i>Lab</i></span>
+  </a>
+  <nav class="links" aria-label="Secciones">
+    <a href="#proyectos">Proyectos</a>
+    <a href="#sobre-mi">Sobre mí</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<main>
+<section id="inicio" class="hero band">
+  <div class="hero-copy">
+    <h1 id="frase"></h1>
+    <p class="lead" id="intro"></p>
+    <div class="cta">
+      <a class="btn" href="#proyectos">Ver proyectos</a>
+      <a class="btn ghost" id="cta-wa" target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
+    </div>
+  </div>
+  <figure class="hero-fig">
+    <svg viewBox="0 0 520 420" role="img" aria-label="Pieza impresa capa por capa con el símbolo de PRISMA grabado">
+      <defs>
+        <linearGradient id="gL" x1="0" x2="1"><stop offset="0" stop-color="var(--f1)"/><stop offset="1" stop-color="var(--f2)"/></linearGradient>
+        <linearGradient id="gR" x1="0" x2="1"><stop offset="0" stop-color="var(--f2)"/><stop offset="1" stop-color="var(--f3)"/></linearGradient>
+        <radialGradient id="glow"><stop offset="0" stop-color="var(--accent)" stop-opacity=".5"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></radialGradient>
+      </defs>
+      <path d="M50 318 L260 396 L470 318 L260 240 Z" fill="var(--plate)"/>
+      <path d="M50 318 L260 396 L260 406 L50 328 Z" fill="var(--plate-e1)"/>
+      <path d="M470 318 L260 396 L260 406 L470 328 Z" fill="var(--plate-e2)"/>
+      <g stroke="var(--grid)" stroke-width="1"><path d="M102 337 L312 259 M155 357 L365 279 M207 376 L417 298 M102 299 L312 377 M155 279 L365 357 M207 259 L417 337"/></g>
+      <ellipse cx="260" cy="326" rx="118" ry="30" fill="var(--shadow)"/>
+      <path d="M160 160 L260 198 L260 328 L160 290 Z" fill="url(#gL)"/>
+      <path d="M360 160 L260 198 L260 328 L360 290 Z" fill="url(#gR)"/>
+      <g stroke="var(--layer)" stroke-width="1" fill="none" id="layers"></g>
+      <path d="M160 160 L260 122 L360 160 L260 198 Z" fill="var(--top)"/>
+      <path d="M160 160 L260 122 L360 160 L260 198 Z M260 198 L260 328" fill="none" stroke="var(--edge)" stroke-width="1.2" stroke-linejoin="round"/>
+      <g transform="matrix(1 .38 0 1 160 160)"><use href="#peak" x="22" y="34" width="56" height="56" style="color:var(--accent)"/></g>
+      <g class="nozzle">
+        <circle cx="304" cy="148" r="38" fill="url(#glow)"/>
+        <rect x="270" y="34" width="68" height="64" rx="12" fill="var(--head)"/>
+        <rect x="270" y="34" width="68" height="12" rx="6" fill="var(--head-hi)"/>
+        <path d="M294 98 L314 98 L308 128 L300 128 Z" fill="var(--metal)"/>
+        <circle cx="304" cy="136" r="4" fill="var(--accent)"/>
+      </g>
+      <g class="callout"><path d="M360 230 L414 230 L428 216"/><circle cx="360" cy="230" r="3"/><text x="432" y="214">0.08 mm</text><text class="sub" x="432" y="230">capa mínima</text></g>
+      <g class="callout"><path d="M160 220 L106 220 L92 206"/><circle cx="160" cy="220" r="3"/><text x="88" y="196" text-anchor="end">PLA · PETG</text><text class="sub" x="88" y="212" text-anchor="end">TPU · resina</text></g>
+    </svg>
+  </figure>
+</section>
+
+<section class="facts band" aria-label="El taller" id="equipos"></section>
+
+<section id="proyectos" class="band">
+  <div class="head">
+    <h2>Proyectos</h2>
+    <p>Impresiones, proyectos personales y de la universidad. Cada ficha trae fotos, contexto, componentes y STL gratis.</p>
+  </div>
+  <div class="filters" id="filtros"></div>
+  <div class="grid-p" id="lista"></div>
+</section>
+
+<section id="sobre-mi" class="band tint">
+  <div class="about">
+    <div class="portrait" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#peak"/></svg></div>
+    <div>
+      <h2>Sobre mí</h2>
+      <div id="sobre" class="prose"></div>
+      <ul class="tags"><li>Ingeniería Biomédica</li><li>Field Service · Oftalmología</li><li>Diseño CAD</li><li>Fabricación aditiva</li></ul>
+      <div class="cta">
+        <a class="btn" id="cta-cv" target="_blank" rel="noopener">Ver mi CV</a>
+        <a class="btn ghost" id="cta-in" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn ghost" id="cta-gh" target="_blank" rel="noopener" hidden>GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" class="band contact">
+  <div class="c-copy">
+    <h2>Contacto</h2>
+    <p>Escríbeme si quieres una pieza, tienes una duda sobre algún archivo o quieres colaborar en un proyecto.</p>
+    <div class="channels" id="canales"></div>
+  </div>
+  <figure class="qr">
+    <img src="assets/whatsapp-qr.png" alt="Código QR para agregar a PRISMA en WhatsApp" width="180" height="180">
+    <figcaption>Escanea para agregarme en WhatsApp</figcaption>
+  </figure>
+</section>
+</main>
+
+<footer class="foot band">
+  <span class="brand"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#peak"/></svg><span>PRISMA <i>Lab</i></span></span>
+  <span>Costa Rica · Desde mayo 2025</span>
+</footer>
+
+<dialog id="ficha" aria-labelledby="f-titulo">
+  <div class="sheet">
+    <header class="s-head">
+      <span class="code" id="f-code"></span>
+      <span class="code" id="f-cat"></span>
+      <button class="close" id="cerrar" aria-label="Cerrar ficha">×</button>
+    </header>
+    <div class="s-grid">
+      <div class="gallery">
+        <div class="slides" id="f-media"></div>
+        <div class="gnav"><button id="g-prev" aria-label="Anterior">‹</button><span id="g-count"></span><button id="g-next" aria-label="Siguiente">›</button></div>
+      </div>
+      <div class="s-body">
+        <h2 id="f-titulo"></h2>
+        <p class="lead" id="f-resumen"></p>
+        <dl class="specs" id="f-specs"></dl>
+      </div>
+    </div>
+    <div class="s-cols">
+      <section><h3>Contexto</h3><div class="prose" id="f-contexto"></div></section>
+      <section><h3>Componentes</h3><ol class="bom" id="f-comp"></ol></section>
+    </div>
+    <section class="s-files"><h3>Archivos STL gratis</h3><ul class="files" id="f-files"></ul><a class="btn ghost" id="f-gh" target="_blank" rel="noopener" hidden>Ver en GitHub</a></section>
+  </div>
+</dialog>
+
+<script src="sitio.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

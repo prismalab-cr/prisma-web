@@ -1,0 +1,37 @@
+# Web de PRISMA Lab: cómo editarla
+
+La web no necesita instalar nada. Son archivos simples que puedes editar desde GitHub en el navegador.
+
+## Dónde está cada cosa
+
+| Quiero cambiar... | Archivo |
+|---|---|
+| Frase de inicio, Sobre mí, enlaces (WhatsApp, catálogo, Instagram, LinkedIn, GitHub), equipos | `sitio.js` |
+| Qué proyectos aparecen y en qué orden | `proyectos/lista.js` |
+| Textos, fotos, videos y STL de un proyecto | `proyectos/<carpeta>/proyecto.js` |
+| Tu CV | sube el PDF a `assets/` con el nombre `CV-Luis-Fernandez.pdf` |
+
+No necesitas tocar `index.html`, `css/` ni `js/`.
+
+## Agregar un proyecto nuevo
+
+1. Crea una carpeta en `proyectos/`, por ejemplo `proyectos/brazo-robotico/` (minúsculas, sin espacios ni tildes).
+2. Copia dentro el `proyecto.js` de `ejemplo-soporte` y cambia los textos.
+3. Sube las fotos a `proyectos/brazo-robotico/fotos/` y los STL a `proyectos/brazo-robotico/archivos/`.
+4. En `proyecto.js` escribe los nombres:
+   ```js
+   fotos: ["frente.jpg", "detalle.jpg"],
+   videos: ["https://youtu.be/XXXXXXXXXXX"],
+   archivos: [{ nombre: "brazo.stl", descripcion: "Pieza principal" }],
+   ```
+5. Agrega `"brazo-robotico"` en `proyectos/lista.js`.
+6. Cuando esté listo, quita la línea `borrador: true`.
+
+La primera foto de la lista es la portada del proyecto.
+
+## Consejos
+
+- Fotos: JPG de unos 1600 px de ancho, fondo limpio, luz natural. Pesan menos de 500 KB.
+- Videos: súbelos a YouTube (o un mp4 corto en la carpeta fotos) (puede ser "no listado") y pega el enlace. GitHub no acepta archivos de más de 100 MB.
+- Cuida las comas y comillas: cada línea termina en coma y los textos van entre comillas `"..."`.
+- Para probar en tu compu, abre `index.html` con doble clic.
