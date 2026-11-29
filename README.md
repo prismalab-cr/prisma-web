@@ -65,3 +65,10 @@ El botón "Consultar por WhatsApp" ya incluye ese enlace en el mensaje.
 ## Animación del inicio
 
 La pieza flota suave. Al pasar el mouse o tocarla aparecen los datos y la boquilla dibuja una espiral hasta el centro. Se ajusta en `sitio.js`, en `animacion`: forma (`"cuadrado"` o `"circulo"`), anillos, tamaño, segundos, flotar y sonido (`true` o `false`).
+
+## Google y buscadores (SEO)
+
+No tienes que hacer nada al agregar proyectos: GitHub regenera solo `index.html` (textos y lista de trabajos), `sitemap.xml`, `llms.txt` y las páginas `/p/<carpeta>/` con los datos para Google.
+- Para cambiar la ciudad que ve Google, edita `ubicacion` en `sitio.js`.
+- Si cambias textos en tu compu, puedes correr `node scripts/generar-paginas.js` para ver el resultado antes de subir.
+- Después de que GitHub actualice estos archivos, haz `git pull` antes de tu siguiente cambio.

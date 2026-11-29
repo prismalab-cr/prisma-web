@@ -289,14 +289,14 @@ function pintarLista() {
     const nombreCat = CATS.find(c => c.id === catDe(p)).nombre;
     const etiqueta = p.borrador ? 'Borrador' : cg ? (p.precio || 'Consultar precio') : tab === 'todo' ? nombreCat : (p.fecha || '');
     return `<article class="card" style="--i:${Math.min(i, 8)}">
-      <button type="button" class="open" data-s="${esc(p.slug)}" aria-label="Ver ${esc(p.titulo)}">
+      <a class="open" href="p/${esc(p.slug)}/" data-s="${esc(p.slug)}">
         <div class="ph">${img ? `<img src="${esc(img)}" alt="" loading="lazy" decoding="async">` : peak}</div>
         <div class="meta">
           <div class="row"><span>PRS-${String(n).padStart(3, '0')}</span><span class="${p.borrador ? 'draft' : cg ? 'price' : ''}">${esc(etiqueta)}</span></div>
           <h3>${esc(p.titulo)}</h3><p>${esc(p.resumen)}</p>
           ${p.hechoPor ? `<p class="by">Hecho por ${esc(p.hechoPor)}</p>` : ''}
         </div>
-      </button>
+      </a>
       ${wa ? `<a class="btn wa small" href="${esc(wa)}" target="_blank" rel="noopener">Consultar por WhatsApp</a>` : ''}
     </article>`;
   }).join('') : `<p class="empty">${tab === 'todo' ? 'Todavía no hay trabajos publicados.' : `Todavía no hay nada en ${esc(cat.nombre)}. Muy pronto.`}</p>`;
@@ -313,7 +313,7 @@ $('filtros').addEventListener('keydown', e => {
   elegir(FILTROS[j].id); $('filtros').querySelector(`[data-c="${FILTROS[j].id}"]`).focus();
 });
 $('lista').addEventListener('click', e => {
-  const c = e.target.closest('.open'); if (c) location.hash = 'p-' + c.dataset.s;
+  const c = e.target.closest('.open'); if (c) { e.preventDefault(); location.hash = 'p-' + c.dataset.s; }
 });
 
 /* ---------- Ficha ---------- */

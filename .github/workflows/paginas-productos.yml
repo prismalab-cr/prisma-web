@@ -1,5 +1,5 @@
 # Cada vez que cambias un proyecto o producto, GitHub regenera las páginas /p/<carpeta>/
-# que usan WhatsApp e Instagram para mostrar la foto en la vista previa del enlace.
+# (vista previa en WhatsApp e Instagram), la lista de trabajos dentro de index.html, sitemap.xml y llms.txt para Google y las IA.
 name: Páginas de productos
 on:
   push:
@@ -19,7 +19,7 @@ jobs:
       - run: node scripts/generar-paginas.js
       - name: Guardar cambios
         run: |
-          git add -A p
+          git add -A p index.html sitemap.xml llms.txt
           if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

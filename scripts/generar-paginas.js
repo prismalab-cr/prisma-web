@@ -1,6 +1,7 @@
-/* Genera una página corta por cada proyecto/producto en /p/<carpeta>/
-   con la foto y el nombre en las etiquetas que leen WhatsApp, Instagram y Facebook
-   para mostrar la vista previa del enlace. Se ejecuta solo en GitHub (ver .github/workflows).
+/* Genera, a partir de sitio.js y /proyectos:
+   - una página por proyecto en /p/<carpeta>/ (vista previa en WhatsApp/Instagram y texto para Google)
+   - el texto y la lista de trabajos dentro de index.html (para Google y las IA, que no siempre ejecutan JavaScript)
+   - sitemap.xml y llms.txt Se ejecuta solo en GitHub (ver .github/workflows).
    Para probarlo en tu compu: node scripts/generar-paginas.js */
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const raiz = path.join(__dirname, '..');
@@ -28,43 +29,134 @@ const salida = path.join(raiz, 'p');
 fs.rmSync(salida, { recursive: true, force: true });
 fs.mkdirSync(salida, { recursive: true });
 fs.writeFileSync(path.join(salida, '.gitkeep'), ''); // la carpeta existe aunque no haya proyectos
+const S = PRISMA.sitio || {};
+const U = S.ubicacion || {};
+const fArch = x => typeof x === 'string' ? x : (x && x.foto) || '';
+const fTexto = (x, p) => (x && x.texto) || p.titulo;
+const sinTilde = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+const esCatalogo = p => ['catalogo', 'impresion', 'producto', 'tienda'].includes(sinTilde(p.categoria));
+const catNombre = p => esCatalogo(p) ? 'Catálogo' : ['universidad', 'u'].includes(sinTilde(p.categoria)) ? 'Universidad' : 'Personales';
+const fotoUrl = (p, f) => `${base}/proyectos/${p.slug}/fotos/${encodeURIComponent(f)}`;
+const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
+const redes = [S.instagram, S.linkedin, S.github, S.makerworld].filter(Boolean);
+const negocio = {
+  '@type': ['Organization', 'LocalBusiness'], '@id': `${base}/#prisma`,
+  name: 'PRISMA Lab', alternateName: ['Prismalab', 'Prisma Lab', 'PRISMA', 'Prismalab CR'],
+  url: `${base}/`, logo: `${base}/assets/logo.png`, image: `${base}/assets/og.png`,
+  description: 'Impresión 3D, piezas a medida y proyectos de ingeniería biomédica en Costa Rica. Archivos STL gratis.',
+  slogan: S.frase || undefined,
+  founder: { '@type': 'Person', name: 'Luis Fernández', jobTitle: 'Estudiante de Ingeniería Biomédica' },
+  email: S.correoPrisma || undefined,
+  telephone: (S.whatsapp || '').match(/\d{8,}/) ? '+' + S.whatsapp.match(/\d{8,}/)[0] : undefined,
+  address: { '@type': 'PostalAddress', addressLocality: U.ciudad || undefined, addressRegion: U.provincia || undefined, addressCountry: U.pais || 'CR' },
+  areaServed: { '@type': 'Country', name: 'Costa Rica' },
+  knowsAbout: ['Impresión 3D', 'Fabricación aditiva', 'Diseño CAD', 'Ingeniería biomédica', 'Prototipado'],
+  sameAs: redes.length ? redes : undefined
+};
+
+const urls = [`${base}/`];
 for (const p of PRISMA.proyectos) {
   if (!/^[\w-]+$/.test(p.slug)) { console.warn(`Carpeta con caracteres raros, se omite: ${p.slug}`); continue; }
-  const f0 = (p.fotos || [])[0];
-  const foto = typeof f0 === 'string' ? f0 : (f0 && f0.foto) || '';
+  const fotos = (p.fotos || []).filter(fArch);
+  const foto = fArch(fotos[0]);
   const vid = (p.videos || []).map(v => yt(typeof v === 'string' ? v : v && v.url)).find(Boolean);
-  const imagen = foto ? `${base}/proyectos/${p.slug}/fotos/${encodeURIComponent(foto)}`
-    : vid ? `https://i.ytimg.com/vi/${vid}/hqdefault.jpg` : `${base}/assets/og.png`;
+  const imagen = foto ? fotoUrl(p, foto) : vid ? `https://i.ytimg.com/vi/${vid}/hqdefault.jpg` : `${base}/assets/og.png`;
   const url = `${base}/p/${p.slug}/`;
   const destino = `/#p-${p.slug}`;
-  const titulo = `${p.titulo} · PRISMA Lab`;
+  const cg = esCatalogo(p);
+  const titulo = `${p.titulo} · ${cg ? 'Impresión 3D' : 'Proyecto'} · PRISMA Lab`;
   const desc = [p.precio, p.resumen].filter(Boolean).join(' · ') || 'PRISMA Lab · Impresión 3D en Costa Rica';
+  const specs = Object.entries(p.especificaciones || {});
+  const datos = {
+    '@context': 'https://schema.org',
+    '@type': cg ? 'Product' : 'CreativeWork',
+    name: p.titulo, description: p.resumen || undefined, url,
+    image: fotos.length ? fotos.slice(0, 6).map(f => fotoUrl(p, fArch(f))) : imagen,
+    inLanguage: 'es-CR',
+    ...(cg ? { brand: { '@type': 'Brand', name: 'PRISMA Lab' }, category: 'Impresión 3D' }
+           : { creator: { '@id': `${base}/#prisma` }, dateCreated: p.fecha || undefined, genre: catNombre(p) }),
+    additionalProperty: specs.length ? specs.map(([k, v]) => ({ '@type': 'PropertyValue', name: k, value: String(v) })) : undefined
+  };
   const html = `<!DOCTYPE html>
-<html lang="es">
+<html lang="es-CR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(titulo)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${esc(url)}">
-<meta property="og:type" content="product">
+<meta property="og:type" content="${cg ? 'product' : 'article'}">
+<meta property="og:locale" content="es_CR">
 <meta property="og:site_name" content="PRISMA Lab">
 <meta property="og:title" content="${esc(p.titulo)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${esc(url)}">
 <meta property="og:image" content="${esc(imagen)}">
-<meta property="og:image:alt" content="${esc(p.titulo)}">
+<meta property="og:image:alt" content="${esc(fTexto(fotos[0], p))}">
 <meta name="twitter:card" content="summary_large_image">
-<meta http-equiv="refresh" content="0; url=${esc(destino)}">
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;font:16px/1.5 Arial,sans-serif;color:#0f1b26}a{color:#0b5cad}</style>
+<link rel="icon" href="/assets/logo-mark.svg" type="image/svg+xml">
+${ld(datos)}
+<style>body{margin:0 auto;max-width:760px;padding:32px 20px;font:16px/1.6 Arial,sans-serif;color:#0f1b26}img{max-width:100%;height:auto}a{color:#0b5cad}dt{color:#566573}dd{margin:0 0 8px}</style>
 </head>
 <body>
-<p>Abriendo <a href="${esc(destino)}">${esc(p.titulo)}</a>…</p>
+<p><a href="/">PRISMA Lab</a> · ${esc(catNombre(p))}</p>
+<h1>${esc(p.titulo)}</h1>
+${p.resumen ? `<p>${esc(p.resumen)}</p>` : ''}
+${foto ? `<img src="${esc(fotoUrl(p, foto))}" alt="${esc(fTexto(fotos[0], p))}" width="760">` : ''}
+${(p.contexto || []).map(t => `<p>${esc(t)}</p>`).join('\n')}
+${specs.length ? `<dl>${specs.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : ''}
+<p><a href="${esc(destino)}">Ver ${esc(p.titulo)} en PRISMA Lab</a></p>
 <script>location.replace(${JSON.stringify(destino)})</script>
 </body>
 </html>
 `;
   fs.mkdirSync(path.join(salida, p.slug), { recursive: true });
   fs.writeFileSync(path.join(salida, p.slug, 'index.html'), html);
+  urls.push(url);
   console.log(`p/${p.slug}/  →  ${imagen}`);
 }
+
+/* index.html: textos, lista de trabajos y datos del negocio ya escritos en el HTML */
+const lista = PRISMA.proyectos.filter(p => /^[\w-]+$/.test(p.slug));
+const tarjetas = lista.map((p, i) => {
+  const f = (p.fotos || []).filter(fArch)[0];
+  return `<article class="card"><a class="open" href="p/${p.slug}/" data-s="${p.slug}">` +
+    `<div class="ph">${f ? `<img src="proyectos/${p.slug}/fotos/${encodeURIComponent(fArch(f))}" alt="${esc(fTexto(f, p))}" loading="lazy">` : ''}</div>` +
+    `<div class="meta"><div class="row"><span>PRS-${String(i + 1).padStart(3, '0')}</span><span>${esc(catNombre(p))}</span></div>` +
+    `<h3>${esc(p.titulo)}</h3><p>${esc(p.resumen || '')}</p></div></a></article>`;
+}).join('\n');
+const sitioLd = { '@context': 'https://schema.org', '@graph': [negocio,
+  { '@type': 'WebSite', '@id': `${base}/#web`, url: `${base}/`, name: 'PRISMA Lab', alternateName: ['Prismalab', 'Prisma Lab'], inLanguage: 'es-CR', publisher: { '@id': `${base}/#prisma` } },
+  ...(lista.length ? [{ '@type': 'ItemList', name: 'Trabajos de PRISMA Lab', itemListElement: lista.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${base}/p/${p.slug}/`, name: p.titulo })) }] : [])
+] };
+const marca = (html, nombre, contenido) => html.replace(new RegExp(`(<!--${nombre}-->)[\\s\\S]*?(<!--/${nombre}-->)`), `$1${contenido}$2`);
+let index = leer('index.html');
+index = marca(index, 'gen:ld', ld(sitioLd));
+index = marca(index, 'gen:frase', esc(S.frase || ''));
+index = marca(index, 'gen:intro', esc(S.intro || ''));
+index = marca(index, 'gen:sobre', (S.sobreMi || []).map(t => `<p>${esc(t)}</p>`).join(''));
+index = marca(index, 'gen:lista', tarjetas || '<p class="empty">Todavía no hay trabajos publicados.</p>');
+fs.writeFileSync(path.join(raiz, 'index.html'), index);
+
+/* sitemap.xml */
+fs.writeFileSync(path.join(raiz, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map(u => `  <url><loc>${esc(u)}</loc></url>`).join('\n')}
+</urlset>
+`);
+
+/* llms.txt: resumen en texto simple para asistentes de IA */
+fs.writeFileSync(path.join(raiz, 'llms.txt'), `# PRISMA Lab (Prismalab)
+
+> PRISMA Lab es un laboratorio de impresión 3D en ${[U.ciudad, 'Costa Rica'].filter(Boolean).join(', ')} creado por Luis Fernández, estudiante de Ingeniería Biomédica. Hace piezas a medida, prototipos y proyectos de ingeniería biomédica, y publica archivos STL gratis.
+
+- Web: ${base}/
+- Cotizaciones por WhatsApp: ${S.whatsapp || ''}
+- Correo: ${S.correoPrisma || ''}
+${redes.map(r => `- ${r}`).join('\n')}
+
+## Trabajos
+
+${lista.map(p => `- [${p.titulo}](${base}/p/${p.slug}/): ${p.resumen || catNombre(p)}`).join('\n') || '- Todavía no hay trabajos publicados.'}
+`);
+console.log(`index.html, sitemap.xml (${urls.length} direcciones) y llms.txt actualizados`);

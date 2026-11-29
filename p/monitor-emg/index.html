@@ -1,24 +1,37 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-CR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Monitor de actividad muscular EMG · PRISMA Lab</title>
+<title>Monitor de actividad muscular EMG · Proyecto · PRISMA Lab</title>
 <meta name="description" content="Dispositivo portátil que mide la actividad eléctrica del músculo con electrodos de superficie y un ESP32, en una carcasa impresa en 3D.">
 <link rel="canonical" href="https://prismalabcr.com/p/monitor-emg/">
-<meta property="og:type" content="product">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_CR">
 <meta property="og:site_name" content="PRISMA Lab">
 <meta property="og:title" content="Monitor de actividad muscular EMG">
 <meta property="og:description" content="Dispositivo portátil que mide la actividad eléctrica del músculo con electrodos de superficie y un ESP32, en una carcasa impresa en 3D.">
 <meta property="og:url" content="https://prismalabcr.com/p/monitor-emg/">
 <meta property="og:image" content="https://prismalabcr.com/proyectos/monitor-emg/fotos/monitor-emg.jpg">
-<meta property="og:image:alt" content="Monitor de actividad muscular EMG">
+<meta property="og:image:alt" content="Monitor EMG impreso en blanco con el cable de tres electrodos conectado">
 <meta name="twitter:card" content="summary_large_image">
-<meta http-equiv="refresh" content="0; url=/#p-monitor-emg">
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;font:16px/1.5 Arial,sans-serif;color:#0f1b26}a{color:#0b5cad}</style>
+<link rel="icon" href="/assets/logo-mark.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Monitor de actividad muscular EMG","description":"Dispositivo portátil que mide la actividad eléctrica del músculo con electrodos de superficie y un ESP32, en una carcasa impresa en 3D.","url":"https://prismalabcr.com/p/monitor-emg/","image":["https://prismalabcr.com/proyectos/monitor-emg/fotos/monitor-emg.jpg","https://prismalabcr.com/proyectos/monitor-emg/fotos/render-frontal.jpg","https://prismalabcr.com/proyectos/monitor-emg/fotos/render-inferior.jpg","https://prismalabcr.com/proyectos/monitor-emg/fotos/render-despiece.jpg","https://prismalabcr.com/proyectos/monitor-emg/fotos/interior.jpg","https://prismalabcr.com/proyectos/monitor-emg/fotos/app-adquisicion.jpg"],"inLanguage":"es-CR","creator":{"@id":"https://prismalabcr.com/#prisma"},"dateCreated":"2026","genre":"Universidad","additionalProperty":[{"@type":"PropertyValue","name":"Curso","value":"Instrumentación Biomédica"},{"@type":"PropertyValue","name":"Microcontrolador","value":"ESP32, ADC de 12 bits"},{"@type":"PropertyValue","name":"Muestreo","value":"1000 Hz"},{"@type":"PropertyValue","name":"Banda de la señal","value":"20–500 Hz"},{"@type":"PropertyValue","name":"Alimentación","value":"2 × 9 V (±9 V), sin conexión a la red"},{"@type":"PropertyValue","name":"Tamaño","value":"10 × 10 × 4,2 cm"},{"@type":"PropertyValue","name":"Material","value":"PLA blanco y negro"},{"@type":"PropertyValue","name":"Altura de capa","value":"0.2 mm"},{"@type":"PropertyValue","name":"Diseño","value":"Fusion 360"}]}</script>
+<style>body{margin:0 auto;max-width:760px;padding:32px 20px;font:16px/1.6 Arial,sans-serif;color:#0f1b26}img{max-width:100%;height:auto}a{color:#0b5cad}dt{color:#566573}dd{margin:0 0 8px}</style>
 </head>
 <body>
-<p>Abriendo <a href="/#p-monitor-emg">Monitor de actividad muscular EMG</a>…</p>
+<p><a href="/">PRISMA Lab</a> · Universidad</p>
+<h1>Monitor de actividad muscular EMG</h1>
+<p>Dispositivo portátil que mide la actividad eléctrica del músculo con electrodos de superficie y un ESP32, en una carcasa impresa en 3D.</p>
+<img src="https://prismalabcr.com/proyectos/monitor-emg/fotos/monitor-emg.jpg" alt="Monitor EMG impreso en blanco con el cable de tres electrodos conectado" width="760">
+<p>Los equipos de electromiografía de grado clínico dan buena señal, pero son voluminosos y caros, y los económicos no siempre dan una señal confiable. La idea fue un monitor portátil, alimentado con baterías, que distinga con claridad un músculo en reposo de uno en contracción.</p>
+<p>Tres electrodos desechables de Ag/AgCl van sobre el músculo y llevan la señal a un Muscle Sensor v3, que la amplifica, la filtra entre 20 y 500 Hz y la entrega rectificada. Un divisor de voltaje la baja a 3,3 V y el ESP32 la lee a 1000 muestras por segundo con su ADC de 12 bits, aplicando un promedio móvil para limpiar el ruido.</p>
+<p>Al encender, el equipo se calibra solo: toma unas 3000 muestras con el músculo en reposo y calcula los umbrales de activación a partir del ruido real de ese montaje. Durante la medición la línea base se reajusta poco a poco para compensar sudor, temperatura o gel que se seca.</p>
+<p>El ESP32 crea su propia red Wi-Fi y sirve una aplicación web donde se registra al paciente, se mide una serie de contracciones y se guarda el historial con promedio, máximo y mínimo de cada sesión, para comparar pruebas en el tiempo.</p>
+<p>La carcasa la diseñé en Fusion 360: mide unos 10 × 10 × 4,2 cm, separa baterías, ESP32 y módulo EMG en zonas propias para acortar el cableado, y tiene una salida para el cable de electrodos. Va impresa en PLA; para un equipo médico real la siguiente versión debería ser en ABS.</p>
+<p>Es un prototipo académico: no está certificado ni debe usarse para diagnóstico.</p>
+<dl><dt>Curso</dt><dd>Instrumentación Biomédica</dd><dt>Microcontrolador</dt><dd>ESP32, ADC de 12 bits</dd><dt>Muestreo</dt><dd>1000 Hz</dd><dt>Banda de la señal</dt><dd>20–500 Hz</dd><dt>Alimentación</dt><dd>2 × 9 V (±9 V), sin conexión a la red</dd><dt>Tamaño</dt><dd>10 × 10 × 4,2 cm</dd><dt>Material</dt><dd>PLA blanco y negro</dd><dt>Altura de capa</dt><dd>0.2 mm</dd><dt>Diseño</dt><dd>Fusion 360</dd></dl>
+<p><a href="/#p-monitor-emg">Ver Monitor de actividad muscular EMG en PRISMA Lab</a></p>
 <script>location.replace("/#p-monitor-emg")</script>
 </body>
 </html>
