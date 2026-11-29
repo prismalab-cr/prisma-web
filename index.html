@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=202611290028">
+<link rel="stylesheet" href="css/style.css?v=202611290112">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -30,7 +30,9 @@
     <span>PRISMA <i>Lab</i></span>
   </a>
   <nav class="links" aria-label="Secciones">
-    <a href="#proyectos">Proyectos</a>
+    <a href="#personales">Personales</a>
+    <a href="#universidad">Universidad</a>
+    <a href="#catalogo">Catálogo</a>
     <a href="#sobre-mi">Sobre mí</a>
     <a href="#contacto">Contacto</a>
   </nav>
@@ -42,7 +44,7 @@
     <h1 id="frase"></h1>
     <p class="lead" id="intro"></p>
     <div class="cta">
-      <a class="btn" href="#proyectos">Ver proyectos</a>
+      <a class="btn" href="#trabajos">Ver trabajos</a>
       <a class="btn ghost" id="cta-wa" target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
     </div>
   </div>
@@ -77,12 +79,11 @@
   </figure>
 </section>
 
-<section id="proyectos" class="band">
+<section id="trabajos" class="band">
   <div class="head">
-    <h2>Proyectos</h2>
-    <p>Impresiones, proyectos personales y de la universidad. Cada ficha trae fotos, contexto, componentes y STL gratis.</p>
+    <div class="tabs" id="filtros" role="tablist" aria-label="Categorías"></div>
+    <p>Proyectos personales, de la universidad y piezas del catálogo. Los proyectos traen STL gratis; lo del catálogo se consulta por WhatsApp.</p>
   </div>
-  <div class="filters" id="filtros"></div>
   <div class="grid-p" id="lista"></div>
 </section>
 
@@ -131,18 +132,23 @@
       <div class="s-body">
         <h2 id="f-titulo"></h2>
         <p class="lead" id="f-resumen"></p>
+        <div class="consulta" id="f-consulta" hidden>
+          <strong id="f-precio"></strong><span id="f-by"></span>
+          <a class="btn wa" id="f-wa" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+        </div>
         <dl class="specs" id="f-specs"></dl>
       </div>
     </div>
     <div class="s-cols">
-      <section><h3>Contexto</h3><div class="prose" id="f-contexto"></div></section>
-      <section><h3>Componentes</h3><ol class="bom" id="f-comp"></ol></section>
+      <section><h3 id="f-ctx-t">Contexto</h3><div class="prose" id="f-contexto"></div></section>
+      <section id="f-comp-wrap"><h3>Componentes</h3><ol class="bom" id="f-comp"></ol></section>
     </div>
-    <section class="s-files"><h3>Archivos STL gratis</h3><ul class="files" id="f-files"></ul><div class="cta"><a class="btn ghost" id="f-mw" target="_blank" rel="noopener" hidden>Ver en MakerWorld</a><a class="btn ghost" id="f-gh" target="_blank" rel="noopener" hidden>Ver en GitHub</a></div></section>
+    <section class="s-videos" id="f-videos-wrap"><h3>Videos</h3><div class="videos" id="f-videos"></div></section>
+    <section class="s-files" id="f-files-wrap"><h3>Archivos STL gratis</h3><ul class="files" id="f-files"></ul><div class="cta"><a class="btn ghost" id="f-mw" target="_blank" rel="noopener" hidden>Ver en MakerWorld</a><a class="btn ghost" id="f-gh" target="_blank" rel="noopener" hidden>Ver en GitHub</a></div></section>
   </div>
 </dialog>
 
-<script src="sitio.js?v=202611290028"></script>
-<script src="js/app.js?v=202611290028"></script>
+<script src="sitio.js?v=202611290112"></script>
+<script src="js/app.js?v=202611290112"></script>
 </body>
 </html>

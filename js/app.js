@@ -39,31 +39,79 @@ const cargar = src => new Promise(ok => {
 });
 
 const ruta = (p, f) => /^(https?:|data:|\/)/.test(f) ? f : `proyectos/${p.slug}/${f}`;
-const yt = u => (String(u).match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/) || [])[1];
 
-let filtro = 'Todos';
+/* YouTube: acepta youtu.be, watch?v=, shorts, live, embed o youtube.com/ID */
+const yt = u => {
+  try {
+    const x = new URL(String(u).trim());
+    if (!/(^|\.)(youtube\.com|youtube-nocookie\.com|youtu\.be)$/.test(x.hostname)) return null;
+    if (x.searchParams.get('v')) return x.searchParams.get('v').slice(0, 11);
+    const seg = x.pathname.split('/').filter(Boolean).find(s => /^[\w-]{11}$/.test(s));
+    return seg || null;
+  } catch { return null; }
+};
+const video = v => typeof v === 'string' ? { url: v } : (v || {});
+const sinTilde = t => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+
+/* Categorías (pestañas). El valor de "categoria" en cada archivo decide dónde aparece. */
+const CATS = [
+  { id: 'personales', nombre: 'Personales', claves: ['personal', 'personales'] },
+  { id: 'universidad', nombre: 'Universidad', claves: ['universidad', 'u'] },
+  { id: 'catalogo', nombre: 'Catálogo', claves: ['catalogo', 'impresion', 'producto', 'tienda'] }
+];
+const catDe = p => (CATS.find(c => c.claves.includes(sinTilde(p.categoria))) || CATS[0]).id;
+const esCatalogo = p => catDe(p) === 'catalogo';
+const waItem = p => {
+  const base = p.whatsapp ? `https://wa.me/${String(p.whatsapp).replace(/\D/g, '')}` : S.whatsapp;
+  if (!base) return '';
+  const msg = (S.mensajeCatalogo || 'Hola PRISMA, me interesa: {producto}').replace('{producto}', p.titulo);
+  return `${base}?text=${encodeURIComponent(msg)}`;
+};
+const portada = p => {
+  const f = (p.fotos || [])[0];
+  if (f) return ruta(p, 'fotos/' + f);
+  const id = (p.videos || []).map(v => yt(video(v).url)).find(Boolean);
+  return id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : '';
+};
+
+let tab = '';
 function pintarLista() {
-  const cats = ['Todos', ...new Set(proyectos.map(p => p.categoria).filter(Boolean))];
-  $('filtros').innerHTML = cats.length > 2 ? cats.map(c =>
-    `<button type="button" data-c="${esc(c)}" aria-pressed="${c === filtro}">${esc(c)}</button>`).join('') : '';
-  const vis = proyectos.filter(p => filtro === 'Todos' || p.categoria === filtro);
+  if (!tab) tab = (CATS.find(c => proyectos.some(p => catDe(p) === c.id)) || CATS[0]).id;
+  $('filtros').innerHTML = CATS.map(c => {
+    const n = proyectos.filter(p => catDe(p) === c.id).length;
+    return `<button type="button" role="tab" data-c="${c.id}" aria-selected="${c.id === tab}">${c.nombre}<span>${n}</span></button>`;
+  }).join('');
+  const vis = proyectos.filter(p => catDe(p) === tab);
+  const cat = CATS.find(c => c.id === tab);
   $('lista').innerHTML = vis.length ? vis.map(p => {
-    const n = proyectos.indexOf(p) + 1;
-    const foto = (p.fotos || [])[0];
-    return `<button type="button" class="card" data-s="${esc(p.slug)}">
-      <div class="ph">${foto ? `<img src="${esc(ruta(p, 'fotos/' + foto))}" alt="" loading="lazy">` : peak}</div>
-      <div class="meta">
-        <div class="row"><span>PRS-${String(n).padStart(3, '0')}</span><span class="${p.borrador ? 'draft' : ''}">${p.borrador ? 'Borrador' : esc(p.categoria)}</span></div>
-        <h3>${esc(p.titulo)}</h3><p>${esc(p.resumen)}</p>
-      </div></button>`;
-  }).join('') : '<p class="empty">Todavía no hay proyectos en esta categoría.</p>';
+    const n = proyectos.indexOf(p) + 1, img = portada(p), cg = esCatalogo(p), wa = cg && waItem(p);
+    const etiqueta = p.borrador ? 'Borrador' : cg ? (p.precio || 'Consultar precio') : (p.fecha || '');
+    return `<article class="card">
+      <button type="button" class="open" data-s="${esc(p.slug)}" aria-label="Ver ${esc(p.titulo)}">
+        <div class="ph">${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : peak}</div>
+        <div class="meta">
+          <div class="row"><span>PRS-${String(n).padStart(3, '0')}</span><span class="${p.borrador ? 'draft' : cg ? 'price' : ''}">${esc(etiqueta)}</span></div>
+          <h3>${esc(p.titulo)}</h3><p>${esc(p.resumen)}</p>
+          ${p.hechoPor ? `<p class="by">Hecho por ${esc(p.hechoPor)}</p>` : ''}
+        </div>
+      </button>
+      ${wa ? `<a class="btn wa small" href="${esc(wa)}" target="_blank" rel="noopener">Consultar por WhatsApp</a>` : ''}
+    </article>`;
+  }).join('') : `<p class="empty">Todavía no hay nada en ${esc(cat.nombre)}. Muy pronto.</p>`;
 }
+const elegir = id => { if (CATS.some(c => c.id === id)) { tab = id; pintarLista(); } };
 $('filtros').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  filtro = b.dataset.c; pintarLista();
+  elegir(b.dataset.c);
+  try { history.replaceState(null, '', '#' + b.dataset.c); } catch {}
+});
+$('filtros').addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  const i = CATS.findIndex(c => c.id === tab), j = (i + (e.key === 'ArrowRight' ? 1 : -1) + CATS.length) % CATS.length;
+  elegir(CATS[j].id); $('filtros').querySelector(`[data-c="${CATS[j].id}"]`).focus();
 });
 $('lista').addEventListener('click', e => {
-  const c = e.target.closest('.card'); if (c) location.hash = 'p-' + c.dataset.s;
+  const c = e.target.closest('.open'); if (c) location.hash = 'p-' + c.dataset.s;
 });
 
 /* ---------- Ficha ---------- */
@@ -72,25 +120,42 @@ function abrir(slug) {
   const p = proyectos.find(x => x.slug === slug); if (!p) return;
   const n = proyectos.indexOf(p) + 1;
   $('f-code').textContent = `PRS-${String(n).padStart(3, '0')} · ${p.fecha || ''}`;
-  $('f-cat').textContent = p.borrador ? 'Borrador' : (p.categoria || '');
+  $('f-cat').textContent = p.borrador ? 'Borrador' : CATS.find(c => c.id === catDe(p)).nombre;
   $('f-titulo').textContent = p.titulo;
   $('f-resumen').textContent = p.resumen || '';
 
-  const media = [
-    ...(p.fotos || []).map(f => `<div><img src="${esc(ruta(p, 'fotos/' + f))}" alt="${esc(p.titulo)}"></div>`),
-    ...(p.videos || []).map(v => yt(v)
-      ? `<div><iframe src="https://www.youtube-nocookie.com/embed/${yt(v)}" title="Video de ${esc(p.titulo)}" allowfullscreen loading="lazy"></iframe></div>`
-      : `<div><video src="${esc(ruta(p, 'fotos/' + v))}" controls playsinline preload="metadata"></video></div>`)
-  ];
-  $('f-media').innerHTML = media.length ? media.join('') : `<div class="ph">${peak}</div>`;
-  $('g-count').textContent = media.length > 1 ? `1 / ${media.length}` : '';
-  document.querySelector('.gnav').hidden = media.length < 2;
+  const fotos = (p.fotos || []).map(f => `<div><img src="${esc(ruta(p, 'fotos/' + f))}" alt="${esc(p.titulo)}"></div>`);
+  const pc = portada(p);
+  if (!fotos.length && pc) fotos.push(`<div><img src="${esc(pc)}" alt="${esc(p.titulo)}"></div>`);
+  $('f-media').innerHTML = fotos.length ? fotos.join('') : `<div class="ph">${peak}</div>`;
+  $('g-count').textContent = fotos.length > 1 ? `1 / ${fotos.length}` : '';
+  document.querySelector('.gnav').hidden = fotos.length < 2;
+
+  const vids = (p.videos || []).map(video).filter(v => v.url);
+  $('f-videos').innerHTML = vids.map(v => {
+    const id = yt(v.url);
+    const cuerpo = id
+      ? `<button type="button" class="play" data-yt="${esc(id)}" aria-label="Reproducir ${esc(v.titulo || 'video')}"><img src="https://i.ytimg.com/vi/${esc(id)}/hqdefault.jpg" alt="" loading="lazy"><span class="pbtn" aria-hidden="true"></span></button>`
+      : `<video src="${esc(ruta(p, 'fotos/' + v.url))}" controls playsinline preload="metadata"></video>`;
+    return `<figure class="vid"><div class="frame">${cuerpo}</div>${v.titulo || v.descripcion ? `<figcaption>${v.titulo ? `<b>${esc(v.titulo)}</b>` : ''}${v.descripcion ? `<span>${esc(v.descripcion)}</span>` : ''}</figcaption>` : ''}</figure>`;
+  }).join('');
+  $('f-videos-wrap').hidden = !vids.length;
+
+  const cg = esCatalogo(p), wa = cg && waItem(p);
+  $('f-consulta').hidden = !cg;
+  $('f-precio').textContent = p.precio || 'Precio a consultar';
+  $('f-by').textContent = p.hechoPor ? `Hecho por ${p.hechoPor}` : '';
+  $('f-wa').hidden = !wa; if (wa) $('f-wa').href = wa;
 
   const sp = Object.entries(p.especificaciones || {});
   $('f-specs').innerHTML = sp.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
-  $('f-contexto').innerHTML = (p.contexto || []).map(t => `<p>${esc(t)}</p>`).join('') || '<p class="empty">Sin contexto todavía.</p>';
-  $('f-comp').innerHTML = (p.componentes || []).map(c => `<li>${esc(c)}</li>`).join('') || '<li class="empty">Sin componentes todavía.</li>';
+  $('f-ctx-t').textContent = cg ? 'Descripción' : 'Contexto';
+  $('f-contexto').innerHTML = (p.contexto || []).map(t => `<p>${esc(t)}</p>`).join('') || '<p class="empty">Sin descripción todavía.</p>';
+  const comp = p.componentes || [];
+  $('f-comp').innerHTML = comp.map(c => `<li>${esc(c)}</li>`).join('');
+  $('f-comp-wrap').hidden = !comp.length;
   const fl = p.archivos || [];
+  $('f-files-wrap').hidden = cg && !fl.length && !p.github && !p.makerworld;
   $('f-files').innerHTML = fl.length ? fl.map(a => `<li><a href="${esc(ruta(p, 'archivos/' + a.nombre))}" download>
       <span><b>${esc(a.nombre)}</b><br><span>${esc(a.descripcion || '')}</span></span><em>Descargar</em></a></li>`).join('')
     : '<li class="empty">Los archivos de este proyecto estarán disponibles pronto.</li>';
@@ -100,12 +165,10 @@ function abrir(slug) {
   if (!dlg.open) dlg.showModal();
   $('f-media').scrollLeft = 0; dlg.scrollTop = 0;
 }
-function cerrar() {
-  if (dlg.open) dlg.close();
-  if (location.hash.startsWith('#p-')) location.hash = 'proyectos';
-}
+const volver = () => { if (location.hash.startsWith('#p-')) location.hash = tab || 'trabajos'; };
+function cerrar() { if (dlg.open) dlg.close(); volver(); }
 $('cerrar').addEventListener('click', cerrar);
-dlg.addEventListener('close', () => { if (location.hash.startsWith('#p-')) location.hash = 'proyectos'; });
+dlg.addEventListener('close', () => { $('f-videos').innerHTML = ''; volver(); });
 dlg.addEventListener('click', e => { if (e.target === dlg) cerrar(); });
 
 const slides = $('f-media');
@@ -118,9 +181,22 @@ slides.addEventListener('scroll', () => {
   $('g-count').textContent = `${Math.round(slides.scrollLeft / slides.clientWidth) + 1} / ${t}`;
 }, { passive: true });
 
+$('f-videos').addEventListener('click', e => {
+  const b = e.target.closest('.play'); if (!b) return;
+  const f = document.createElement('iframe');
+  f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.dataset.yt)}?autoplay=1&rel=0&playsinline=1`;
+  f.title = 'Video de YouTube';
+  f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+  f.referrerPolicy = 'strict-origin-when-cross-origin';
+  f.allowFullscreen = true;
+  b.replaceWith(f);
+});
+
 const enrutar = () => {
   const h = location.hash.slice(1);
-  if (h.startsWith('p-')) abrir(h.slice(2)); else if (dlg.open) dlg.close();
+  if (h.startsWith('p-')) return abrir(h.slice(2));
+  if (dlg.open) dlg.close();
+  if (CATS.some(c => c.id === h)) { elegir(h); $('trabajos').scrollIntoView(); }
 };
 window.addEventListener('hashchange', enrutar);
 

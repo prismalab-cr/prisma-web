@@ -12,6 +12,13 @@ La web no necesita instalar nada. Son archivos simples que puedes editar desde G
 
 No necesitas tocar `index.html`, `css/` ni `js/`.
 
+## Las tres pestañas
+
+La sección de trabajos tiene tres pestañas: **Personales**, **Universidad** y **Catálogo**. Cada elemento aparece en la pestaña que diga su `categoria`: `"Personal"`, `"Universidad"` o `"Catálogo"`.
+
+- Plantilla para proyectos: `plantillas/proyecto.js`
+- Plantilla para productos del catálogo: `plantillas/catalogo.js` (precio, quién lo hace y botón "Consultar por WhatsApp" con el nombre del producto ya escrito). Si el producto es de otra persona, pon su número en `whatsapp` y le llegará a ella.
+
 ## Agregar un proyecto nuevo
 
 1. Crea una carpeta en `proyectos/`, por ejemplo `proyectos/brazo-robotico/` (minúsculas, sin espacios ni tildes).
@@ -20,7 +27,7 @@ No necesitas tocar `index.html`, `css/` ni `js/`.
 4. En `proyecto.js` escribe los nombres:
    ```js
    fotos: ["frente.jpg", "detalle.jpg"],
-   videos: ["https://youtu.be/XXXXXXXXXXX"],
+   videos: [{ url: "https://youtu.be/XXXXXXXXXXX", titulo: "Ensamble", descripcion: "Cómo se arma" }],
    archivos: [{ nombre: "brazo.stl", descripcion: "Pieza principal" }],
    makerworld: "https://makerworld.com/es/models/123456",
    github: "https://github.com/usuario/brazo",
