@@ -6,7 +6,7 @@ La web no necesita instalar nada. Son archivos simples que puedes editar desde G
 
 | Quiero cambiar... | Archivo |
 |---|---|
-| Frase de inicio, Sobre mí, redes (WhatsApp, Instagram, Facebook, LinkedIn, GitHub, MakerWorld, catálogo) | `sitio.js` |
+| Frase de inicio, Sobre mí, redes (WhatsApp, Instagram, LinkedIn, GitHub, MakerWorld, catálogo) | `sitio.js` |
 | Qué proyectos aparecen y en qué orden | `proyectos/lista.js` |
 | Textos, fotos, videos y STL de un proyecto | `proyectos/<carpeta>/proyecto.js` |
 

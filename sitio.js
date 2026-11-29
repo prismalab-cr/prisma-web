@@ -17,10 +17,9 @@ PRISMA.sitio = {
 
   // Redes: aparecen juntas en "Contacto", en este orden. Deja "" para ocultar una.
   instagram: "https://www.instagram.com/prisma_lab_/",
-  facebook: "",          // ej. "https://www.facebook.com/tu-pagina"
   linkedin: "https://www.linkedin.com/in/luis-fernandez-6308a03a1",
   github: "https://github.com/prismalab-cr",
-  makerworld: "",        // ej. "https://makerworld.com/es/@tu-usuario"
+  makerworld: "https://makerworld.com/en/@PRIS_MALAB",
 
   sobreMi: [
     "Soy Luis Fernández, estudiante de Ingeniería Biomédica y técnico de servicio de campo en oftalmología en Diopsa.",

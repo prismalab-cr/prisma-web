@@ -16,7 +16,7 @@ $('sobre').innerHTML = S.sobreMi.map((p, i) => `<p${i ? '' : ' class="lead"'}>${
 
 
 const canales = [
-  ['WhatsApp', WA], ['Instagram', S.instagram], ['Facebook', S.facebook],
+  ['WhatsApp', WA], ['Instagram', S.instagram],
   ['LinkedIn', S.linkedin], ['GitHub', S.github], ['MakerWorld', S.makerworld]
 ].filter(([, h]) => h);
 $('canales').innerHTML = canales.map(([t, h]) => `<a class="btn ghost" href="${esc(h)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('');
