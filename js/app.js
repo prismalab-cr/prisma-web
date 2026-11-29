@@ -12,21 +12,14 @@ $('frase').textContent = S.frase;
 $('intro').textContent = S.intro;
 $('cta-wa').href = WA;
 if (WA) $('fab-wa').href = WA; else $('fab-wa').hidden = true;
-$('cta-in').href = S.linkedin;
-if (S.github) { $('cta-gh').href = S.github; $('cta-gh').hidden = false; }
-if (S.makerworld) { $('cta-mw').href = S.makerworld; $('cta-mw').hidden = false; }
 $('sobre').innerHTML = S.sobreMi.map((p, i) => `<p${i ? '' : ' class="lead"'}>${esc(p)}</p>`).join('');
 
 
 const canales = [
-  WA && ['btn wa', WA, 'WhatsApp'],
-  S.catalogo && ['btn', S.catalogo, 'Ver catálogo'],
-  S.instagram && ['btn ghost', S.instagram, 'Instagram @prisma_lab_'],
-  S.linkedin && ['btn ghost', S.linkedin, 'LinkedIn'],
-  S.github && ['btn ghost', S.github, 'GitHub'],
-  S.makerworld && ['btn ghost', S.makerworld, 'MakerWorld']
-].filter(Boolean);
-$('canales').innerHTML = canales.map(([c, h, t]) => `<a class="${c}" href="${esc(h)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('');
+  ['WhatsApp', WA], ['Instagram', S.instagram], ['Facebook', S.facebook],
+  ['LinkedIn', S.linkedin], ['GitHub', S.github], ['MakerWorld', S.makerworld]
+].filter(([, h]) => h);
+$('canales').innerHTML = canales.map(([t, h]) => `<a class="btn ghost" href="${esc(h)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('');
 
 /* ---------- Capas de la pieza del inicio ---------- */
 $('layers').innerHTML = Array.from({length: 13}, (_, i) => {

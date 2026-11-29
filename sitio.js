@@ -14,9 +14,12 @@ PRISMA.sitio = {
   // Cuando tengas WhatsApp Business, pega aquí el enlace de tu catálogo (ej. https://wa.me/c/506XXXXXXXX).
   // Si lo dejas vacío, el botón de catálogo no aparece.
   catalogo: "",
+
+  // Redes: aparecen juntas en "Contacto", en este orden. Deja "" para ocultar una.
   instagram: "https://www.instagram.com/prisma_lab_/",
+  facebook: "",          // ej. "https://www.facebook.com/tu-pagina"
   linkedin: "https://www.linkedin.com/in/luis-fernandez-6308a03a1",
-  github: "",            // ej. "https://github.com/tu-usuario"
+  github: "https://github.com/prismalab-cr",
   makerworld: "",        // ej. "https://makerworld.com/es/@tu-usuario"
 
   sobreMi: [
