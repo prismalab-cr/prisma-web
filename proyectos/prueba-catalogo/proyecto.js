@@ -26,5 +26,5 @@ PRISMA.proyecto({
   archivos: [],       // ej. [{ nombre: "soporte.stl", descripcion: "Pieza principal" }]
   github: "",         // ej. "https://github.com/usuario/proyecto"
   makerworld: "",     // ej. "https://makerworld.com/es/models/123456"
-  borrador: false      // quita esta línea (o pon false) cuando el proyecto esté listo
+        // quita esta línea (o pon false) cuando el proyecto esté listo
 });
