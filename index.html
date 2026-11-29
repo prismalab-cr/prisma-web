@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=202611290216">
+<link rel="stylesheet" href="css/style.css?v=202611291555">
 <style>
 /* Pantalla de carga: solo el logo saltando con gravedad real. Se quita sola al cargar. */
 #carga{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#fff;transition:opacity .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}
@@ -139,15 +139,19 @@
 </section>
 
 <section id="sobre-mi" class="band tint">
-  <div class="about">
-    <div class="portrait" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#peak"/></svg></div>
-    <div>
-      <h2>Sobre mí</h2>
-      <div id="sobre" class="prose"></div>
-      <ul class="tags"><li>Ingeniería Biomédica</li><li>Field Service · Oftalmología</li><li>Diseño CAD</li><li>Fabricación aditiva</li></ul>
-    </div>
-  </div>
-</section>
+      <div class="about">
+        <div>
+          <h2>Sobre mí</h2>
+          <div id="sobre" class="prose"></div>
+        </div>
+        <dl class="facts">
+          <div><dt>Estudio</dt><dd>Ingeniería Biomédica</dd></div>
+          <div><dt>Trabajo</dt><dd>Field service en oftalmología</dd></div>
+          <div><dt>Hago</dt><dd>Diseño CAD y fabricación aditiva</dd></div>
+          <div><dt>Desde</dt><dd>Costa Rica</dd></div>
+        </dl>
+      </div>
+    </section>
 
 <section id="contacto" class="band contact">
   <div class="c-copy">
@@ -199,7 +203,7 @@
   </div>
 </dialog>
 
-<script src="sitio.js?v=202611290216"></script>
-<script src="js/app.js?v=202611290216"></script>
+<script src="sitio.js?v=202611291555"></script>
+<script src="js/app.js?v=202611291555"></script>
 </body>
 </html>
