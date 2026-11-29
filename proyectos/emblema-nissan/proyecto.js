@@ -1,4 +1,4 @@
-/* Emblema de reemplazo para una Nissan Frontier (proyecto personal, sin archivos para descargar) */
+/* Emblema de reemplazo para una Nissan Frontier (proyecto personal) */
 PRISMA.proyecto({
   titulo: "Emblema de reemplazo Nissan Frontier",
   categoria: "Personal",
@@ -16,7 +16,10 @@ PRISMA.proyecto({
   videos: [
     { url: "https://youtu.be/02xldRgKTKs", titulo: "Del modelo a la pieza", descripcion: "El emblema desde Fusion 360 hasta la impresión." }
   ],
-  archivos: [],     // sin descarga: es el logo de una marca registrada
+  archivos: [
+    { nombre: "emblema-ovalado-personalizable.3mf", descripcion: "Listo para imprimir, con la barra sin letras" },
+    { nombre: "emblema-ovalado-personalizable.f3d", descripcion: "Archivo de Fusion 360 para editarlo" }
+  ],
   github: "",
   makerworld: ""
 });
