@@ -92,6 +92,14 @@ p{margin:0 0 1em;max-width:62ch}
 .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding-block:28px}
 .foot>*{margin:0}
 
+/* Botón flotante de WhatsApp */
+.fab{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:0;height:56px;padding:0 16px;border-radius:999px;background:#1faa59;color:#fff;text-decoration:none;font-weight:600;box-shadow:0 10px 30px rgba(15,27,38,.22),0 2px 6px rgba(15,27,38,.12);transition:gap .25s,padding .25s,transform .2s}
+.fab svg{width:24px;height:24px;flex:none}
+.fab span{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .25s}
+.fab:hover,.fab:focus-visible{gap:10px;padding:0 22px 0 18px;transform:translateY(-2px)}
+.fab:hover span,.fab:focus-visible span{max-width:90px}
+@media(prefers-reduced-motion:reduce){.fab,.fab span{transition:none}}
+
 /* Ficha técnica */
 dialog{width:min(1080px,94vw);max-height:92vh;padding:0;border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:rgba(8,16,24,.55);backdrop-filter:blur(4px)}

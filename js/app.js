@@ -11,6 +11,7 @@ const peak = '<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#peak"/><
 $('frase').textContent = S.frase;
 $('intro').textContent = S.intro;
 $('cta-wa').href = WA;
+if (WA) $('fab-wa').href = WA; else $('fab-wa').hidden = true;
 $('cta-in').href = S.linkedin;
 if (S.github) { $('cta-gh').href = S.github; $('cta-gh').hidden = false; }
 if (S.makerworld) { $('cta-mw').href = S.makerworld; $('cta-mw').hidden = false; }
