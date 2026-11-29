@@ -257,8 +257,10 @@ const waItem = p => {
   msg = msg.includes('{link}') ? msg.replace('{link}', link) : `${msg}\n${link}`;
   return `${base}?text=${encodeURIComponent(msg)}`;
 };
+// Una foto puede ser "archivo.jpg" o { foto: "archivo.jpg", texto: "qué se ve" }
+const fArch = x => typeof x === 'string' ? x : (x && x.foto) || '';
 const portada = p => {
-  const f = (p.fotos || [])[0];
+  const f = fArch((p.fotos || [])[0]);
   if (f) return ruta(p, 'fotos/' + f);
   const id = (p.videos || []).map(v => yt(video(v).url)).find(Boolean);
   return id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : '';
@@ -325,7 +327,7 @@ function abrir(slug) {
   $('f-titulo').textContent = p.titulo;
   $('f-resumen').textContent = p.resumen || '';
 
-  const fotos = (p.fotos || []).map(f => `<div><img src="${esc(ruta(p, 'fotos/' + f))}" alt="${esc(p.titulo)}"></div>`);
+  const fotos = (p.fotos || []).filter(fArch).map((f, i) => `<div><img src="${esc(ruta(p, 'fotos/' + fArch(f)))}" alt="${esc(f.texto || p.titulo)}"${i ? ' loading="lazy"' : ''}></div>`);
   const pc = portada(p);
   if (!fotos.length && pc) fotos.push(`<div><img src="${esc(pc)}" alt="${esc(p.titulo)}"></div>`);
   $('f-media').innerHTML = fotos.length ? fotos.join('') : `<div class="ph">${peak}</div>`;
@@ -363,7 +365,7 @@ function abrir(slug) {
   $('f-gh').hidden = !p.github; if (p.github) $('f-gh').href = p.github;
   $('f-mw').hidden = !p.makerworld; if (p.makerworld) $('f-mw').href = p.makerworld;
 
-  if (!dlg.open) dlg.showModal();
+  if (!dlg.open) { dlg.showModal(); dlg.focus({ preventScroll: true }); }
   $('f-media').scrollLeft = 0; dlg.scrollTop = 0;
 }
 const volver = () => { if (location.hash.startsWith('#p-')) location.hash = tab || 'trabajos'; };

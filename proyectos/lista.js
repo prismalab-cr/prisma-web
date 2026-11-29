@@ -7,4 +7,4 @@
    El orden de esta lista es el orden en que aparecen en la web.
    Ejemplo:  PRISMA.lista = ["brazo-robotico", "soporte-celular"];
    ============================================================ */
-PRISMA.lista = [];
+PRISMA.lista = ["monitor-emg"];

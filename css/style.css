@@ -46,6 +46,7 @@ p{margin:0 0 1em;max-width:62ch}
 @media (hover:hover) and (pointer:fine){.btn.ghost:hover{border-color:var(--ink)}}
 .btn.wa{background:#1faa59;border-color:#1faa59;color:#fff}
 :focus{outline:none}
+dialog:focus,dialog:focus-visible{outline:none;box-shadow:none}
 :focus-visible{outline:1.5px solid var(--focus);outline-offset:3px;box-shadow:0 0 0 6px var(--focus-halo);transition:outline-offset .16s var(--ease)}
 dialog :focus:not(:focus-visible){outline:none;box-shadow:none}
 html{-webkit-tap-highlight-color:transparent;scrollbar-color:color-mix(in srgb,var(--mute) 45%,transparent) transparent;accent-color:var(--ink)}
@@ -214,8 +215,11 @@ dialog[open]{animation:pop .45s var(--ease)}dialog[open]::backdrop{animation:fad
 .s-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);border-bottom:1px solid var(--line)}
 .gallery{position:relative;border-right:1px solid var(--line);background:var(--bg2)}
 .slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
-.slides>*{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:4/3;display:grid;place-items:center}
+.slides>*{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:4/3;min-height:0;overflow:hidden;display:grid;place-items:center}
 .slides img,.slides video,.slides iframe{width:100%;height:100%;object-fit:cover;border:0}
+.slides img{object-fit:contain;min-height:0}
+.gallery{align-self:start;border-right:0}
+.s-grid>.gallery+*{border-left:1px solid var(--line)}
 .gnav{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:4px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font:500 12px Archivo,sans-serif}
 .gnav button{width:36px;height:36px;border-radius:50%;border:0;background:none;color:var(--ink);font-size:20px;cursor:pointer}
 .s-body{padding:28px}
@@ -240,7 +244,7 @@ dialog h3{color:var(--blue);font-size:14px;font-weight:700;margin-bottom:12px}
 @media(max-width:860px){
   .hero,.about,.contact,.s-grid,.s-cols{grid-template-columns:minmax(0,1fr)}
   .contact{gap:20px}
-      .gallery{border-right:0;border-bottom:1px solid var(--line)}
+      .gallery{border-right:0;border-bottom:1px solid var(--line)}.s-grid>.gallery+*{border-left:0}
   .s-cols section+section{border-left:0;border-top:1px solid var(--line)}
   }
 @media(max-width:600px){

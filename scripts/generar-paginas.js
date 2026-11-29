@@ -30,7 +30,8 @@ fs.mkdirSync(salida, { recursive: true });
 fs.writeFileSync(path.join(salida, '.gitkeep'), ''); // la carpeta existe aunque no haya proyectos
 for (const p of PRISMA.proyectos) {
   if (!/^[\w-]+$/.test(p.slug)) { console.warn(`Carpeta con caracteres raros, se omite: ${p.slug}`); continue; }
-  const foto = (p.fotos || [])[0];
+  const f0 = (p.fotos || [])[0];
+  const foto = typeof f0 === 'string' ? f0 : (f0 && f0.foto) || '';
   const vid = (p.videos || []).map(v => yt(typeof v === 'string' ? v : v && v.url)).find(Boolean);
   const imagen = foto ? `${base}/proyectos/${p.slug}/fotos/${encodeURIComponent(foto)}`
     : vid ? `https://i.ytimg.com/vi/${vid}/hqdefault.jpg` : `${base}/assets/og.png`;
