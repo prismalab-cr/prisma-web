@@ -57,3 +57,7 @@ GitHub Pages tarda 1 o 2 minutos en publicar y el navegador guarda copias viejas
 Cada proyecto y producto tiene su enlace directo: `prismalabcr.com/p/<carpeta>/`. Al compartirlo, WhatsApp muestra la primera foto y el nombre.
 GitHub crea esas páginas solo cada vez que cambias algo en `proyectos/` (carpeta `p/`, no la edites a mano).
 El botón "Consultar por WhatsApp" ya incluye ese enlace en el mensaje.
+
+## Animación del inicio
+
+La boquilla recorre la capa de arriba cuando pasas el mouse o tocas la impresora. Se ajusta en `sitio.js`, en `animacion`: forma (`"cuadrado"` o `"circulo"`), tamaño, vueltas, segundos por vuelta y sonido (`true` o `false`).

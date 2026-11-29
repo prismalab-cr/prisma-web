@@ -95,6 +95,82 @@ const tic = () => {
 };
 document.addEventListener('pointerdown', e => { if (e.target.closest('[data-tap]')) tic(); }, { passive: true });
 
+/* Zumbido de láser: muy corto y suave */
+const laser = (dur = 0.12, vol = 0.018) => {
+  if (sinMovimiento.matches || !(S.animacion || {}).sonido) return;
+  try {
+    if ('audioSession' in navigator) navigator.audioSession.type = 'ambient';
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    if (audio.state === 'suspended') audio.resume();
+    const t = audio.currentTime, o = audio.createOscillator(), g = audio.createGain(), f = audio.createBiquadFilter();
+    o.type = 'triangle';
+    o.frequency.setValueAtTime(2400, t);
+    o.frequency.exponentialRampToValueAtTime(1800, t + dur);
+    f.type = 'lowpass'; f.frequency.value = 3200;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(f).connect(g).connect(audio.destination);
+    o.start(t); o.stop(t + dur + 0.02);
+  } catch {}
+};
+
+/* ---------- Impresora del inicio: la boquilla recorre la capa superior ---------- */
+{
+  const A = Object.assign({ forma: 'cuadrado', tamano: 0.72, vueltas: 2, segundos: 2.4, sonido: true }, S.animacion || {});
+  const fig = document.querySelector('.hero-fig'), noz = $('nozzle'), trail = $('trail'), hit = $('hero-hit');
+  const C = [260, 160], EA = [50, -19], EB = [50, 19], PUNTA = [304, 142]; // centro y ejes de la cara superior (isométrica)
+  const k = Math.min(0.9, Math.max(0.3, +A.tamano || 0.72));
+  const aPantalla = (u, v) => [C[0] + u * EA[0] + v * EB[0], C[1] + u * EA[1] + v * EB[1]];
+  // Punto del recorrido para t en [0,1)
+  const punto = t => {
+    if (A.forma === 'circulo') { const a = t * Math.PI * 2 - Math.PI / 2; return aPantalla(k * Math.cos(a), k * Math.sin(a)); }
+    const lado = Math.floor(t * 4) % 4, f = (t * 4) % 1, q = [[-k, -k], [k, -k], [k, k], [-k, k]];
+    const [p0, p1] = [q[lado], q[(lado + 1) % 4]];
+    return aPantalla(p0[0] + (p1[0] - p0[0]) * f, p0[1] + (p1[1] - p0[1]) * f);
+  };
+  const n = A.forma === 'circulo' ? 64 : 4;
+  trail.setAttribute('d', 'M' + Array.from({ length: n }, (_, i) => punto(i / n).map(x => x.toFixed(1)).join(' ')).join(' L') + ' Z');
+  const suave = x => x < .5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2;
+  const mover = ([x, y]) => noz.setAttribute('transform', `translate(${(x - PUNTA[0]).toFixed(2)} ${(y - PUNTA[1]).toFixed(2)})`);
+
+  let corriendo = false, raf = 0;
+  const correr = () => {
+    if (corriendo || sinMovimiento.matches) return;
+    corriendo = true; fig.classList.add('activo');
+    trail.classList.remove('seca'); trail.style.strokeDashoffset = 1;
+    const ida = 380, vuelta = 420, lap = Math.max(0.8, +A.segundos || 2.4) * 1000, total = lap * Math.max(1, A.vueltas | 0);
+    const inicio = punto(0), t0 = performance.now();
+    let esquina = -1;
+    laser(0.14, 0.02);
+    const paso = ahora => {
+      const e = ahora - t0;
+      if (e < ida) {
+        const f = suave(e / ida); mover([PUNTA[0] + (inicio[0] - PUNTA[0]) * f, PUNTA[1] + (inicio[1] - PUNTA[1]) * f]);
+      } else if (e < ida + total) {
+        const t = ((e - ida) % lap) / lap;
+        mover(punto(t));
+        trail.style.strokeDashoffset = 1 - Math.min(1, (e - ida) / lap);
+        if (A.forma !== 'circulo') { const c = Math.floor((e - ida) / lap * 4); if (c !== esquina) { esquina = c; if (c > 0) laser(0.06, 0.011); } }
+      } else if (e < ida + total + vuelta) {
+        const f = suave((e - ida - total) / vuelta), fin = punto(0);
+        mover([fin[0] + (PUNTA[0] - fin[0]) * f, fin[1] + (PUNTA[1] - fin[1]) * f]);
+      } else {
+        noz.removeAttribute('transform'); fig.classList.remove('activo'); corriendo = false;
+        setTimeout(() => { if (!corriendo) trail.classList.add('seca'); }, 1400);
+        return;
+      }
+      raf = requestAnimationFrame(paso);
+    };
+    raf = requestAnimationFrame(paso);
+  };
+  hit.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') correr(); });
+  hit.addEventListener('pointerdown', correr);
+  // Pausa la animación de reposo cuando no se ve (ahorra batería)
+  const io = new IntersectionObserver(([en]) => fig.classList.toggle('fuera', !en.isIntersecting));
+  io.observe(fig);
+}
+
 /* ---------- Capas de la pieza del inicio ---------- */
 $('layers').innerHTML = Array.from({length: 13}, (_, i) => {
   const y = 170 + i * 10;

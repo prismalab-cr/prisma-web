@@ -52,8 +52,14 @@ p{margin:0 0 1em;max-width:62ch}
 .hero-fig svg{width:100%;height:auto;display:block}
 .callout path{fill:none;stroke:var(--blue);stroke-width:1.2}.callout circle{fill:var(--blue)}
 .callout text{font:500 14px Archivo,sans-serif;fill:var(--ink)}.callout .sub{fill:var(--mute);font-size:12px}
-.nozzle{animation:move 7s ease-in-out infinite alternate}
-@keyframes move{from{transform:translateX(-46px)}to{transform:translateX(30px)}}
+.nozzle{animation:flota 3.2s ease-in-out infinite alternate}
+@keyframes flota{to{transform:translateY(-6px)}}
+.hero-fig.activo .nozzle,.hero-fig.fuera .nozzle{animation:none}
+.nozzle .glow{opacity:.55;transition:opacity .4s var(--ease)}
+.hero-fig.activo .glow{opacity:1}
+.trail{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1;stroke-dashoffset:1;transition:opacity .9s var(--ease)}
+.trail.seca{opacity:0}
+.hit{cursor:pointer;-webkit-tap-highlight-color:transparent}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{animation:none!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
 
 

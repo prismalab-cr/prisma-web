@@ -27,6 +27,15 @@ PRISMA.sitio = {
   correoPrisma: "prismalab291@gmail.com",
   correoPersonal: "lfernandezzamora2@gmail.com",
 
+  // Animación de la impresora del inicio (se activa al pasar el mouse o tocar la boquilla)
+  animacion: {
+    forma: "cuadrado",   // "cuadrado" o "circulo"
+    tamano: 0.72,        // tamaño del recorrido sobre la pieza (0.3 a 0.9)
+    vueltas: 2,          // vueltas por cada toque
+    segundos: 2.4,       // duración de una vuelta
+    sonido: true         // sonido muy suave del láser (true o false)
+  },
+
   sobreMi: [
     "Soy Luis Fernández, estudiante de Ingeniería Biomédica y técnico de servicio de campo en oftalmología en Diopsa.",
     "Mi trabajo diario es mantener equipos médicos funcionando con precisión. PRISMA nace de esa misma forma de trabajar: medir bien, documentar todo y fabricar piezas que cumplen."
