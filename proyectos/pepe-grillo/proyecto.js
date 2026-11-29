@@ -22,7 +22,7 @@ PRISMA.proyecto({
     "Tiempo de impresión": "3 h"
   },
   fotos: ["descarga.jpg"],          // ej. ["foto1.jpg", "foto2.jpg"]
-  videos: [{ url: "https://www.youtube.com/watch?v=y2hODaA-HRk", titulo: "Video de prueba", descripcion: "Descripción breve del video." }],          // ej. [{ url: "https://youtu.be/XXXX", titulo: "Ensamble", descripcion: "Cómo se arma." }]
+  videos: [{ url: "https://www.youtube.com/y2hODaA-HRk", titulo: "Video de prueba", descripcion: "Descripción breve del video." }],          // ej. [{ url: "https://youtu.be/XXXX", titulo: "Ensamble", descripcion: "Cómo se arma." }]
   archivos: [{ nombre: "descarga.jpg", descripcion: "Pieza principal" }],       // ej. [{ nombre: "soporte.stl", descripcion: "Pieza principal" }]
   github: "",         // ej. "https://github.com/usuario/proyecto"
   makerworld: "https://makerworld.com/es/models/3354693-customizable-christmas-ornaments?from=recommend#profileId-3840004",     // ej. "https://makerworld.com/es/models/123456"
