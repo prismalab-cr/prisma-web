@@ -84,89 +84,120 @@ const tic = () => {
     if (audio.state === 'suspended') audio.resume();
     const t = audio.currentTime, o = audio.createOscillator(), g = audio.createGain();
     o.type = 'sine';
-    o.frequency.setValueAtTime(1650, t);
-    o.frequency.exponentialRampToValueAtTime(980, t + 0.05);
+    o.frequency.setValueAtTime(740, t);
+    o.frequency.exponentialRampToValueAtTime(520, t + 0.09);
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(0.035, t + 0.004);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
+    g.gain.exponentialRampToValueAtTime(0.022, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
     o.connect(g).connect(audio.destination);
-    o.start(t); o.stop(t + 0.08);
+    o.start(t); o.stop(t + 0.14);
   } catch {}
 };
 document.addEventListener('pointerdown', e => { if (e.target.closest('[data-tap]')) tic(); }, { passive: true });
 
-/* Zumbido de láser: muy corto y suave */
-const laser = (dur = 0.12, vol = 0.018) => {
+/* Soplo suave (ruido filtrado, entrada y salida lentas). Para cambiarlo: dur = duración, vol = volumen, tono = brillo */
+let ruido = null;
+const soplo = (dur = 0.9, vol = 0.03, tono = 700) => {
   if (sinMovimiento.matches || !(S.animacion || {}).sonido) return;
   try {
     if ('audioSession' in navigator) navigator.audioSession.type = 'ambient';
     audio = audio || new (window.AudioContext || window.webkitAudioContext)();
     if (audio.state === 'suspended') audio.resume();
-    const t = audio.currentTime, o = audio.createOscillator(), g = audio.createGain(), f = audio.createBiquadFilter();
-    o.type = 'triangle';
-    o.frequency.setValueAtTime(2400, t);
-    o.frequency.exponentialRampToValueAtTime(1800, t + dur);
-    f.type = 'lowpass'; f.frequency.value = 3200;
+    if (!ruido) {
+      ruido = audio.createBuffer(1, audio.sampleRate * 1.5, audio.sampleRate);
+      const d = ruido.getChannelData(0); let ult = 0;
+      for (let i = 0; i < d.length; i++) { ult = (ult + 0.02 * (Math.random() * 2 - 1)) / 1.02; d[i] = ult * 3.5; } // ruido "café", cálido
+    }
+    const t = audio.currentTime, src = audio.createBufferSource(), f = audio.createBiquadFilter(), g = audio.createGain();
+    src.buffer = ruido;
+    f.type = 'bandpass'; f.Q.value = 0.6;
+    f.frequency.setValueAtTime(tono * 0.6, t);
+    f.frequency.linearRampToValueAtTime(tono, t + dur * 0.5);
+    f.frequency.linearRampToValueAtTime(tono * 0.5, t + dur);
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(vol, t + 0.01);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(f).connect(g).connect(audio.destination);
-    o.start(t); o.stop(t + dur + 0.02);
+    g.gain.linearRampToValueAtTime(vol, t + dur * 0.35);
+    g.gain.linearRampToValueAtTime(0.0001, t + dur);
+    src.connect(f).connect(g).connect(audio.destination);
+    src.start(t); src.stop(t + dur + 0.05);
   } catch {}
 };
 
-/* ---------- Impresora del inicio: la boquilla recorre la capa superior ---------- */
+/* ---------- Impresora del inicio: la boquilla dibuja una espiral hasta el centro ---------- */
 {
-  const A = Object.assign({ forma: 'cuadrado', tamano: 0.72, vueltas: 2, segundos: 2.4, sonido: true }, S.animacion || {});
+  const A = Object.assign({ forma: 'cuadrado', anillos: 4, tamano: 0.78, segundos: 4.5, flotar: true, sonido: true }, S.animacion || {});
   const fig = document.querySelector('.hero-fig'), noz = $('nozzle'), trail = $('trail'), hit = $('hero-hit');
+  if (!A.flotar) fig.classList.add('quieta');
   const C = [260, 160], EA = [50, -19], EB = [50, 19], PUNTA = [304, 142]; // centro y ejes de la cara superior (isométrica)
-  const k = Math.min(0.9, Math.max(0.3, +A.tamano || 0.72));
-  const aPantalla = (u, v) => [C[0] + u * EA[0] + v * EB[0], C[1] + u * EA[1] + v * EB[1]];
-  // Punto del recorrido para t en [0,1)
-  const punto = t => {
-    if (A.forma === 'circulo') { const a = t * Math.PI * 2 - Math.PI / 2; return aPantalla(k * Math.cos(a), k * Math.sin(a)); }
-    const lado = Math.floor(t * 4) % 4, f = (t * 4) % 1, q = [[-k, -k], [k, -k], [k, k], [-k, k]];
-    const [p0, p1] = [q[lado], q[(lado + 1) % 4]];
-    return aPantalla(p0[0] + (p1[0] - p0[0]) * f, p0[1] + (p1[1] - p0[1]) * f);
-  };
-  const n = A.forma === 'circulo' ? 64 : 4;
-  trail.setAttribute('d', 'M' + Array.from({ length: n }, (_, i) => punto(i / n).map(x => x.toFixed(1)).join(' ')).join(' L') + ' Z');
-  const suave = x => x < .5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2;
-  const mover = ([x, y]) => noz.setAttribute('transform', `translate(${(x - PUNTA[0]).toFixed(2)} ${(y - PUNTA[1]).toFixed(2)})`);
+  const k = Math.min(0.9, Math.max(0.3, +A.tamano || 0.78)), R = Math.max(1, Math.min(8, A.anillos | 0 || 4));
+  const aPantalla = ([u, v]) => [C[0] + u * EA[0] + v * EB[0], C[1] + u * EA[1] + v * EB[1]];
 
-  let corriendo = false, raf = 0;
+  // Puntos de la espiral en coordenadas de la cara (u, v)
+  const uv = [];
+  if (A.forma === 'circulo') {
+    const n = R * 48;
+    for (let i = 0; i <= n; i++) { const f = i / n, r = k * (1 - f), a = f * R * Math.PI * 2 - Math.PI / 2; uv.push([r * Math.cos(a), r * Math.sin(a)]); }
+  } else {
+    const d = k / R; // cuánto se cierra en cada vuelta
+    let s = k; uv.push([-s, -s]);
+    for (let r = 0; r < R; r++) {
+      uv.push([s, -s], [s, s], [-s, s]);
+      s -= d;
+      uv.push([-s - d, -s]); // sube hasta el siguiente anillo
+    }
+    uv.push([0, 0]);
+  }
+  const pts = uv.map(aPantalla);
+  const acum = [0];
+  for (let i = 1; i < pts.length; i++) acum.push(acum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+  const largo = acum[acum.length - 1];
+  const punto = t => { // posición a lo largo de la espiral, t en [0, 1]
+    const L = t * largo; let i = 1;
+    while (i < acum.length - 1 && acum[i] < L) i++;
+    const f = (L - acum[i - 1]) / (acum[i] - acum[i - 1] || 1);
+    return [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * f, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * f];
+  };
+  trail.setAttribute('d', 'M' + pts.map(p => p.map(x => x.toFixed(1)).join(' ')).join(' L'));
+
+  const suave = x => x < .5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2;
+  const curva = x => x < .5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2;
+  const mover = ([x, y]) => noz.setAttribute('transform', `translate(${(x - PUNTA[0]).toFixed(2)} ${(y - PUNTA[1]).toFixed(2)})`);
+  const entre = (a, b, f) => [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
+
+  let corriendo = false, ocultar = 0;
+  const mostrarDatos = () => { clearTimeout(ocultar); fig.classList.add('ver'); };
+  const esconderDatos = (ms = 1600) => { clearTimeout(ocultar); ocultar = setTimeout(() => { if (!corriendo) fig.classList.remove('ver'); }, ms); };
+
   const correr = () => {
+    mostrarDatos();
     if (corriendo || sinMovimiento.matches) return;
     corriendo = true; fig.classList.add('activo');
     trail.classList.remove('seca'); trail.style.strokeDashoffset = 1;
-    const ida = 380, vuelta = 420, lap = Math.max(0.8, +A.segundos || 2.4) * 1000, total = lap * Math.max(1, A.vueltas | 0);
-    const inicio = punto(0), t0 = performance.now();
-    let esquina = -1;
-    laser(0.14, 0.02);
+    const ida = 450, vuelta = 550, total = Math.max(1.5, +A.segundos || 4.5) * 1000, t0 = performance.now();
+    const inicio = punto(0), fin = punto(1);
+    soplo(0.9, 0.03, 650);
     const paso = ahora => {
       const e = ahora - t0;
-      if (e < ida) {
-        const f = suave(e / ida); mover([PUNTA[0] + (inicio[0] - PUNTA[0]) * f, PUNTA[1] + (inicio[1] - PUNTA[1]) * f]);
-      } else if (e < ida + total) {
-        const t = ((e - ida) % lap) / lap;
-        mover(punto(t));
-        trail.style.strokeDashoffset = 1 - Math.min(1, (e - ida) / lap);
-        if (A.forma !== 'circulo') { const c = Math.floor((e - ida) / lap * 4); if (c !== esquina) { esquina = c; if (c > 0) laser(0.06, 0.011); } }
-      } else if (e < ida + total + vuelta) {
-        const f = suave((e - ida - total) / vuelta), fin = punto(0);
-        mover([fin[0] + (PUNTA[0] - fin[0]) * f, fin[1] + (PUNTA[1] - fin[1]) * f]);
-      } else {
+      if (e < ida) mover(entre(PUNTA, inicio, suave(e / ida)));
+      else if (e < ida + total) {
+        const t = curva((e - ida) / total);
+        mover(punto(t)); trail.style.strokeDashoffset = 1 - t;
+      } else if (e < ida + total + vuelta) mover(entre(fin, PUNTA, suave((e - ida - total) / vuelta)));
+      else {
         noz.removeAttribute('transform'); fig.classList.remove('activo'); corriendo = false;
-        setTimeout(() => { if (!corriendo) trail.classList.add('seca'); }, 1400);
+        soplo(0.7, 0.018, 500);
+        esconderDatos(1200);
+        setTimeout(() => { if (!corriendo) trail.classList.add('seca'); }, 1800);
         return;
       }
-      raf = requestAnimationFrame(paso);
+      requestAnimationFrame(paso);
     };
-    raf = requestAnimationFrame(paso);
+    requestAnimationFrame(paso);
   };
   hit.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') correr(); });
+  hit.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') esconderDatos(); });
   hit.addEventListener('pointerdown', correr);
-  // Pausa la animación de reposo cuando no se ve (ahorra batería)
+  if (sinMovimiento.matches) hit.addEventListener('click', () => { mostrarDatos(); esconderDatos(4000); });
+  // Pausa la flotación cuando no se ve (ahorra batería)
   const io = new IntersectionObserver(([en]) => fig.classList.toggle('fuera', !en.isIntersecting));
   io.observe(fig);
 }

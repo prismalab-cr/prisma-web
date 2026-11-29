@@ -52,9 +52,14 @@ p{margin:0 0 1em;max-width:62ch}
 .hero-fig svg{width:100%;height:auto;display:block}
 .callout path{fill:none;stroke:var(--blue);stroke-width:1.2}.callout circle{fill:var(--blue)}
 .callout text{font:500 14px Archivo,sans-serif;fill:var(--ink)}.callout .sub{fill:var(--mute);font-size:12px}
-.nozzle{animation:flota 3.2s ease-in-out infinite alternate}
-@keyframes flota{to{transform:translateY(-6px)}}
-.hero-fig.activo .nozzle,.hero-fig.fuera .nozzle{animation:none}
+.pieza{animation:flota 3.6s ease-in-out infinite alternate}
+.sombra{transform-box:fill-box;transform-origin:center;animation:sombra 3.6s ease-in-out infinite alternate}
+@keyframes flota{to{transform:translateY(-10px)}}
+@keyframes sombra{to{transform:scale(.86);opacity:.65}}
+.hero-fig.quieta .pieza,.hero-fig.quieta .sombra{animation:none}
+.hero-fig.fuera .pieza,.hero-fig.fuera .sombra{animation-play-state:paused}
+.datos{opacity:0;transform:translateY(6px);transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.hero-fig.ver .datos{opacity:1;transform:none}
 .nozzle .glow{opacity:.55;transition:opacity .4s var(--ease)}
 .hero-fig.activo .glow{opacity:1}
 .trail{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1;stroke-dashoffset:1;transition:opacity .9s var(--ease)}

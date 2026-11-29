@@ -27,13 +27,14 @@ PRISMA.sitio = {
   correoPrisma: "prismalab291@gmail.com",
   correoPersonal: "lfernandezzamora2@gmail.com",
 
-  // Animación de la impresora del inicio (se activa al pasar el mouse o tocar la boquilla)
+  // Animación de la impresora del inicio (se activa al pasar el mouse o tocar la pieza)
   animacion: {
-    forma: "cuadrado",   // "cuadrado" o "circulo"
-    tamano: 0.72,        // tamaño del recorrido sobre la pieza (0.3 a 0.9)
-    vueltas: 2,          // vueltas por cada toque
-    segundos: 2.4,       // duración de una vuelta
-    sonido: true         // sonido muy suave del láser (true o false)
+    forma: "cuadrado",   // espiral "cuadrado" o "circulo" que termina en el centro
+    anillos: 4,          // cuántas vueltas da la espiral hasta llegar al centro
+    tamano: 0.78,        // tamaño del recorrido sobre la pieza (0.3 a 0.9)
+    segundos: 4.5,       // duración total del recorrido
+    flotar: true,        // la pieza flota suave arriba y abajo
+    sonido: true         // sonido muy suave (true o false)
   },
 
   sobreMi: [

@@ -60,4 +60,4 @@ El botón "Consultar por WhatsApp" ya incluye ese enlace en el mensaje.
 
 ## Animación del inicio
 
-La boquilla recorre la capa de arriba cuando pasas el mouse o tocas la impresora. Se ajusta en `sitio.js`, en `animacion`: forma (`"cuadrado"` o `"circulo"`), tamaño, vueltas, segundos por vuelta y sonido (`true` o `false`).
+La pieza flota suave. Al pasar el mouse o tocarla aparecen los datos y la boquilla dibuja una espiral hasta el centro. Se ajusta en `sitio.js`, en `animacion`: forma (`"cuadrado"` o `"circulo"`), anillos, tamaño, segundos, flotar y sonido (`true` o `false`).
