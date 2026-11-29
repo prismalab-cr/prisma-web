@@ -3,7 +3,7 @@
    STL: súbelos a la carpeta "archivos" y escribe su nombre abajo. */
 PRISMA.proyecto({
   titulo: "Prueba de catálogo",
-  categoria: "Personal",            // "Personal", "Universidad" o "Impresión"
+  categoria: "Catálogo",            // "Personal", "Universidad" o "Catálogo"
   fecha: "2025",
   resumen: "Perro waton",
   contexto: [
@@ -22,7 +22,9 @@ PRISMA.proyecto({
     "Tiempo de impresión": "3 h"
   },
   fotos: ["f1e69fdc3946f0bd1ee41946dd5d1513.jpg"],          // ej. ["foto1.jpg", "foto2.jpg"]
-  videos: ["https://www.youtube.com/GNkj4KdfxJA"],         // YouTube: ["https://youtu.be/XXXX"]  o mp4 corto en la carpeta fotos: ["video.mp4"]
+  videos: [
+    { url: "https://www.youtube.com/GNkj4KdfxJA", titulo: "Video de prueba", descripcion: "Descripción breve del video." }
+  ],
   archivos: [{ nombre: "Cubone_All_print.3mf", descripcion: "Pieza principal" }],       // ej. [{ nombre: "soporte.stl", descripcion: "Pieza principal" }]
   github: "",         // ej. "https://github.com/usuario/proyecto"
   makerworld: "https://makerworld.com/es/models/649877-dog-and-cat-mask-cubone-from-pokemon#profileId-576371",     // ej. "https://makerworld.com/es/models/123456"

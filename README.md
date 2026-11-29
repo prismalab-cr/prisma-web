@@ -6,11 +6,18 @@ La web no necesita instalar nada. Son archivos simples que puedes editar desde G
 
 | Quiero cambiar... | Archivo |
 |---|---|
-| Frase de inicio, Sobre mí, redes (WhatsApp, Instagram, LinkedIn, GitHub, MakerWorld, catálogo) | `sitio.js` |
+| Frase de inicio, Sobre mí, redes y correos (WhatsApp, Instagram, LinkedIn, GitHub, MakerWorld, correo PRISMA y personal) | `sitio.js` |
 | Qué proyectos aparecen y en qué orden | `proyectos/lista.js` |
 | Textos, fotos, videos y STL de un proyecto | `proyectos/<carpeta>/proyecto.js` |
 
 No necesitas tocar `index.html`, `css/` ni `js/`.
+
+## Las tres pestañas
+
+La sección de trabajos tiene tres pestañas: **Personales**, **Universidad** y **Catálogo**. Cada elemento aparece en la pestaña que diga su `categoria`: `"Personal"`, `"Universidad"` o `"Catálogo"`.
+
+- Plantilla para proyectos: `plantillas/proyecto.js`
+- Plantilla para productos del catálogo: `plantillas/catalogo.js` (precio, quién lo hace y botón "Consultar por WhatsApp" con el nombre del producto ya escrito). Si el producto es de otra persona, pon su número en `whatsapp` y le llegará a ella.
 
 ## Agregar un proyecto nuevo
 
@@ -20,7 +27,7 @@ No necesitas tocar `index.html`, `css/` ni `js/`.
 4. En `proyecto.js` escribe los nombres:
    ```js
    fotos: ["frente.jpg", "detalle.jpg"],
-   videos: ["https://youtu.be/XXXXXXXXXXX"],
+   videos: [{ url: "https://youtu.be/XXXXXXXXXXX", titulo: "Ensamble", descripcion: "Cómo se arma" }],
    archivos: [{ nombre: "brazo.stl", descripcion: "Pieza principal" }],
    makerworld: "https://makerworld.com/es/models/123456",
    github: "https://github.com/usuario/brazo",

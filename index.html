@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=202611290028">
+<link rel="stylesheet" href="css/style.css?v=202611290137">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -29,12 +29,26 @@
     <img class="mark" src="assets/logo.png" alt="" onerror="this.onerror=null;this.src='assets/logo.svg'">
     <span>PRISMA <i>Lab</i></span>
   </a>
-  <nav class="links" aria-label="Secciones">
-    <a href="#proyectos">Proyectos</a>
-    <a href="#sobre-mi">Sobre mí</a>
-    <a href="#contacto">Contacto</a>
-  </nav>
+  <button class="menu" id="menu" type="button" data-tap aria-expanded="false" aria-controls="drawer" aria-label="Abrir menú"><span></span><span></span></button>
 </header>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Menú" aria-hidden="true">
+  <div class="d-top">
+    <span class="d-title">Menú</span>
+    <button class="d-close" id="d-close" type="button" data-tap aria-label="Cerrar menú">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <nav class="d-links" id="links" aria-label="Secciones">
+    <a href="#personales" data-tap>Personales</a>
+    <a href="#universidad" data-tap>Universidad</a>
+    <a href="#catalogo" data-tap>Catálogo</a>
+    <a href="#sobre-mi" data-tap>Sobre mí</a>
+    <a href="#contacto" data-tap>Contacto</a>
+  </nav>
+  <a class="btn wa d-wa" id="d-wa" target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
+</aside>
 
 <main>
 <section id="inicio" class="hero band">
@@ -42,7 +56,7 @@
     <h1 id="frase"></h1>
     <p class="lead" id="intro"></p>
     <div class="cta">
-      <a class="btn" href="#proyectos">Ver proyectos</a>
+      <a class="btn" href="#trabajos">Ver trabajos</a>
       <a class="btn ghost" id="cta-wa" target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
     </div>
   </div>
@@ -77,12 +91,9 @@
   </figure>
 </section>
 
-<section id="proyectos" class="band">
-  <div class="head">
-    <h2>Proyectos</h2>
-    <p>Impresiones, proyectos personales y de la universidad. Cada ficha trae fotos, contexto, componentes y STL gratis.</p>
-  </div>
-  <div class="filters" id="filtros"></div>
+<section id="trabajos" class="band">
+  <h2 class="sr">Trabajos</h2>
+  <div class="filterbar"><div class="tabs" id="filtros" role="tablist" aria-label="Filtrar trabajos"></div></div>
   <div class="grid-p" id="lista"></div>
 </section>
 
@@ -100,9 +111,9 @@
 <section id="contacto" class="band contact">
   <div class="c-copy">
     <h2>Contacto</h2>
-    <p>Escríbeme si quieres una pieza, tienes una duda sobre algún archivo o quieres colaborar en un proyecto.</p>
-    <div class="channels" id="canales"></div>
+    <p>¿Una pieza, una duda o una colaboración? Escríbeme.</p>
   </div>
+  <ul class="clist" id="canales"></ul>
 </section>
 </main>
 
@@ -111,7 +122,7 @@
   <span>Costa Rica · Desde mayo 2025</span>
 </footer>
 
-<a class="fab" id="fab-wa" target="_blank" rel="noopener" aria-label="Cotizar por WhatsApp">
+<a class="fab" id="fab-wa" data-tap target="_blank" rel="noopener" aria-label="Cotizar por WhatsApp">
   <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
   <span>Cotizar por WhatsApp</span>
 </a>
@@ -121,7 +132,7 @@
     <header class="s-head">
       <span class="code" id="f-code"></span>
       <span class="code" id="f-cat"></span>
-      <button class="close" id="cerrar" aria-label="Cerrar ficha">×</button>
+      <button class="close" id="cerrar" data-tap aria-label="Cerrar ficha">×</button>
     </header>
     <div class="s-grid">
       <div class="gallery">
@@ -131,18 +142,23 @@
       <div class="s-body">
         <h2 id="f-titulo"></h2>
         <p class="lead" id="f-resumen"></p>
+        <div class="consulta" id="f-consulta" hidden>
+          <strong id="f-precio"></strong><span id="f-by"></span>
+          <a class="btn wa" id="f-wa" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+        </div>
         <dl class="specs" id="f-specs"></dl>
       </div>
     </div>
     <div class="s-cols">
-      <section><h3>Contexto</h3><div class="prose" id="f-contexto"></div></section>
-      <section><h3>Componentes</h3><ol class="bom" id="f-comp"></ol></section>
+      <section><h3 id="f-ctx-t">Contexto</h3><div class="prose" id="f-contexto"></div></section>
+      <section id="f-comp-wrap"><h3>Componentes</h3><ol class="bom" id="f-comp"></ol></section>
     </div>
-    <section class="s-files"><h3>Archivos STL gratis</h3><ul class="files" id="f-files"></ul><div class="cta"><a class="btn ghost" id="f-mw" target="_blank" rel="noopener" hidden>Ver en MakerWorld</a><a class="btn ghost" id="f-gh" target="_blank" rel="noopener" hidden>Ver en GitHub</a></div></section>
+    <section class="s-videos" id="f-videos-wrap"><h3>Videos</h3><div class="videos" id="f-videos"></div></section>
+    <section class="s-files" id="f-files-wrap"><h3>Archivos STL gratis</h3><ul class="files" id="f-files"></ul><div class="cta"><a class="btn ghost" id="f-mw" target="_blank" rel="noopener" hidden>Ver en MakerWorld</a><a class="btn ghost" id="f-gh" target="_blank" rel="noopener" hidden>Ver en GitHub</a></div></section>
   </div>
 </dialog>
 
-<script src="sitio.js?v=202611290028"></script>
-<script src="js/app.js?v=202611290028"></script>
+<script src="sitio.js?v=202611290137"></script>
+<script src="js/app.js?v=202611290137"></script>
 </body>
 </html>

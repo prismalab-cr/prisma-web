@@ -3,7 +3,7 @@
    STL: súbelos a la carpeta "archivos" y escribe su nombre abajo. */
 PRISMA.proyecto({
   titulo: "Proyecto de ejemplo: soporte modular",
-  categoria: "Personal",            // "Personal", "Universidad" o "Impresión"
+  categoria: "Personal",            // "Personal", "Universidad" o "Catálogo"
   fecha: "2025",
   resumen: "Texto de ejemplo. Escribe aquí en una o dos líneas qué es la pieza y para qué sirve.",
   contexto: [
@@ -22,7 +22,7 @@ PRISMA.proyecto({
     "Tiempo de impresión": "3 h"
   },
   fotos: [],          // ej. ["foto1.jpg", "foto2.jpg"]
-  videos: [],         // YouTube: ["https://youtu.be/XXXX"]  o mp4 corto en la carpeta fotos: ["video.mp4"]
+  videos: [],         // ej. [{ url: "https://youtu.be/XXXX", titulo: "Ensamble", descripcion: "Cómo se arma." }]
   archivos: [],       // ej. [{ nombre: "soporte.stl", descripcion: "Pieza principal" }]
   github: "",         // ej. "https://github.com/usuario/proyecto"
   makerworld: "",     // ej. "https://makerworld.com/es/models/123456"
