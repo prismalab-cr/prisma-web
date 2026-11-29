@@ -13,3 +13,4 @@
 ## Trabajos
 
 - [Monitor de actividad muscular EMG](https://prismalabcr.com/p/monitor-emg/): Dispositivo portátil que mide la actividad eléctrica del músculo con electrodos de superficie y un ESP32, en una carcasa impresa en 3D.
+- [Emblema de reemplazo Nissan Frontier](https://prismalabcr.com/p/emblema-nissan/): Réplica del emblema de una Nissan Frontier, modelada en Fusion 360 e impresa en 3D para reponer el original.

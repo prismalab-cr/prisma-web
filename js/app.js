@@ -359,7 +359,7 @@ function abrir(slug) {
   $('f-comp').innerHTML = comp.map(c => `<li>${esc(c)}</li>`).join('');
   $('f-comp-wrap').hidden = !comp.length;
   const fl = p.archivos || [];
-  $('f-files-wrap').hidden = cg && !fl.length && !p.github && !p.makerworld;
+  $('f-files-wrap').hidden = !fl.length && !p.github && !p.makerworld;
   $('f-files').innerHTML = fl.length ? fl.map(a => `<li><a href="${esc(ruta(p, 'archivos/' + a.nombre))}" download>
       <span><b>${esc(a.nombre)}</b><br><span>${esc(a.descripcion || '')}</span></span><em>Descargar</em></a></li>`).join('')
     : '<li class="empty">Los archivos de este proyecto estarán disponibles pronto.</li>';
