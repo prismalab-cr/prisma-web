@@ -2,6 +2,7 @@
    los textos están en sitio.js y en proyectos/<carpeta>/proyecto.js */
 {
 const S = PRISMA.sitio;
+const WA = S.whatsapp && S.mensajeWhatsApp ? `${S.whatsapp}?text=${encodeURIComponent(S.mensajeWhatsApp)}` : S.whatsapp;
 const $ = id => document.getElementById(id);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const peak = '<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#peak"/></svg>';
@@ -9,7 +10,7 @@ const peak = '<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#peak"/><
 /* ---------- Sitio ---------- */
 $('frase').textContent = S.frase;
 $('intro').textContent = S.intro;
-$('cta-wa').href = S.whatsapp;
+$('cta-wa').href = WA;
 $('cta-in').href = S.linkedin;
 if (S.github) { $('cta-gh').href = S.github; $('cta-gh').hidden = false; }
 if (S.makerworld) { $('cta-mw').href = S.makerworld; $('cta-mw').hidden = false; }
@@ -17,7 +18,7 @@ $('sobre').innerHTML = S.sobreMi.map((p, i) => `<p${i ? '' : ' class="lead"'}>${
 
 
 const canales = [
-  S.whatsapp && ['btn wa', S.whatsapp, 'WhatsApp'],
+  WA && ['btn wa', WA, 'WhatsApp'],
   S.catalogo && ['btn', S.catalogo, 'Ver catálogo'],
   S.instagram && ['btn ghost', S.instagram, 'Instagram @prisma_lab_'],
   S.linkedin && ['btn ghost', S.linkedin, 'LinkedIn'],
