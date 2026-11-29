@@ -13,7 +13,7 @@ PRISMA.sitio = {
   mensajeWhatsApp: "Hola PRISMA, quiero cotizar una pieza",   // texto que aparece ya escrito al abrir el chat
   mensajeCatalogo: "Hola PRISMA, me interesa: {producto}\n{link}",   // {producto} = nombre, {link} = enlace directo con foto
   url: "https://prismalabcr.com",
-  ubicacion: { ciudad: "Tibás", provincia: "San José", pais: "CR" },   // para Google; deja ciudad "" si no quieres mostrarla   // dirección de la web (para los enlaces de productos)
+  ubicacion: { ciudad: "", provincia: "", pais: "CR" },   // para Google; si algún día tienes local fijo, pon la ciudad y provincia   // dirección de la web (para los enlaces de productos)
   // Cuando tengas WhatsApp Business, pega aquí el enlace de tu catálogo (ej. https://wa.me/c/506XXXXXXXX).
   // Si lo dejas vacío, el botón de catálogo no aparece.
   catalogo: "",

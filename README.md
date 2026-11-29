@@ -69,6 +69,6 @@ La pieza flota suave. Al pasar el mouse o tocarla aparecen los datos y la boquil
 ## Google y buscadores (SEO)
 
 No tienes que hacer nada al agregar proyectos: GitHub regenera solo `index.html` (textos y lista de trabajos), `sitemap.xml`, `llms.txt` y las páginas `/p/<carpeta>/` con los datos para Google.
-- Para cambiar la ciudad que ve Google, edita `ubicacion` en `sitio.js`.
+- Si algún día tienes un local fijo, pon la ciudad en `ubicacion` dentro de `sitio.js`.
 - Si cambias textos en tu compu, puedes correr `node scripts/generar-paginas.js` para ver el resultado antes de subir.
 - Después de que GitHub actualice estos archivos, haz `git pull` antes de tu siguiente cambio.

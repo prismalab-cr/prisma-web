@@ -1,6 +1,6 @@
 # PRISMA Lab (Prismalab)
 
-> PRISMA Lab es un laboratorio de impresión 3D en Tibás, Costa Rica creado por Luis Fernández, estudiante de Ingeniería Biomédica. Hace piezas a medida, prototipos y proyectos de ingeniería biomédica, y publica archivos STL gratis.
+> PRISMA Lab es un laboratorio de impresión 3D en Costa Rica creado por Luis Fernández, estudiante de Ingeniería Biomédica. Hace piezas a medida, prototipos y proyectos de ingeniería biomédica, y publica archivos STL gratis.
 
 - Web: https://prismalabcr.com/
 - Cotizaciones por WhatsApp: https://wa.me/50685120433

@@ -40,7 +40,7 @@ const fotoUrl = (p, f) => `${base}/proyectos/${p.slug}/fotos/${encodeURIComponen
 const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
 const redes = [S.instagram, S.linkedin, S.github, S.makerworld].filter(Boolean);
 const negocio = {
-  '@type': ['Organization', 'LocalBusiness'], '@id': `${base}/#prisma`,
+  '@type': U.ciudad ? ['Organization', 'LocalBusiness'] : 'Organization', '@id': `${base}/#prisma`,
   name: 'PRISMA Lab', alternateName: ['Prismalab', 'Prisma Lab', 'PRISMA', 'Prismalab CR'],
   url: `${base}/`, logo: `${base}/assets/logo.png`, image: `${base}/assets/og.png`,
   description: 'Impresión 3D, piezas a medida y proyectos de ingeniería biomédica en Costa Rica. Archivos STL gratis.',
@@ -48,7 +48,7 @@ const negocio = {
   founder: { '@type': 'Person', name: 'Luis Fernández', jobTitle: 'Estudiante de Ingeniería Biomédica' },
   email: S.correoPrisma || undefined,
   telephone: (S.whatsapp || '').match(/\d{8,}/) ? '+' + S.whatsapp.match(/\d{8,}/)[0] : undefined,
-  address: { '@type': 'PostalAddress', addressLocality: U.ciudad || undefined, addressRegion: U.provincia || undefined, addressCountry: U.pais || 'CR' },
+  address: U.ciudad ? { '@type': 'PostalAddress', addressLocality: U.ciudad, addressRegion: U.provincia || undefined, addressCountry: U.pais || 'CR' } : undefined,
   areaServed: { '@type': 'Country', name: 'Costa Rica' },
   knowsAbout: ['Impresión 3D', 'Fabricación aditiva', 'Diseño CAD', 'Ingeniería biomédica', 'Prototipado'],
   sameAs: redes.length ? redes : undefined
