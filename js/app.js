@@ -404,8 +404,10 @@ const enrutar = () => {
 window.addEventListener('hashchange', enrutar);
 
 (async () => {
-  await cargar('proyectos/lista.js');
-  for (const slug of PRISMA.lista || []) { actual = slug; await cargar(`proyectos/${slug}/proyecto.js`); }
+  // ?t cambia cada minuto: así un proyecto nuevo aparece sin esperar la caché del navegador
+  const t = Math.floor(Date.now() / 60000);
+  await cargar(`proyectos/lista.js?t=${t}`);
+  for (const slug of PRISMA.lista || []) { actual = slug; await cargar(`proyectos/${slug}/proyecto.js?t=${t}`); }
   pintarLista(); enrutar();
 })();
 }
