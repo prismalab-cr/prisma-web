@@ -14,6 +14,7 @@ $('intro').textContent = S.intro;
 $('cta-wa').href = WA;
 if (WA) $('fab-wa').href = WA; else $('fab-wa').hidden = true;
 const TITULO = document.title;
+if ($('anio')) $('anio').textContent = new Date().getFullYear();
 // En celular el botón flotante espera a que pases la ilustración de la portada
 if ('IntersectionObserver' in window) {
   const fab = $('fab-wa'), fig = document.querySelector('.hero-fig');
@@ -253,7 +254,7 @@ const waItem = p => {
   const base = p.whatsapp ? `https://wa.me/${String(p.whatsapp).replace(/\D/g, '')}` : S.whatsapp;
   if (!base) return '';
   const link = `${(S.url || location.origin).replace(/\/$/, '')}/p/${p.slug}/`;
-  let msg = (S.mensajeCatalogo || 'Hola PRISMA, me interesa: {producto}\n{link}').replace('{producto}', p.titulo);
+  let msg = (S.mensajeCatalogo || 'Hola PRISMA Lab CR, me interesa: {producto}\n{link}').replace('{producto}', p.titulo);
   msg = msg.includes('{link}') ? msg.replace('{link}', link) : `${msg}\n${link}`;
   return `${base}?text=${encodeURIComponent(msg)}`;
 };
@@ -321,7 +322,7 @@ const dlg = $('ficha');
 function abrir(slug) {
   const p = proyectos.find(x => x.slug === slug); if (!p) return;
   const n = proyectos.indexOf(p) + 1;
-  document.title = `${p.titulo} · PRISMA Lab`;
+  document.title = `${p.titulo} · PRISMA Lab CR`;
   $('f-code').textContent = `PRS-${String(n).padStart(3, '0')} · ${p.fecha || ''}`;
   $('f-cat').textContent = p.borrador ? 'Borrador' : CATS.find(c => c.id === catDe(p)).nombre;
   $('f-titulo').textContent = p.titulo;

@@ -10,8 +10,8 @@ PRISMA.sitio = {
   intro: "Proyectos, piezas a medida y archivos STL gratis. Hecho en Costa Rica.",
 
   whatsapp: "https://wa.me/50685120433",   // formato: 506 + número, sin espacios ni +
-  mensajeWhatsApp: "Hola PRISMA, quiero cotizar una pieza",   // texto que aparece ya escrito al abrir el chat
-  mensajeCatalogo: "Hola PRISMA, me interesa: {producto}\n{link}",   // {producto} = nombre, {link} = enlace directo con foto
+  mensajeWhatsApp: "Hola PRISMA Lab CR, quiero cotizar una pieza",   // texto que aparece ya escrito al abrir el chat
+  mensajeCatalogo: "Hola PRISMA Lab CR, me interesa: {producto}\n{link}",   // {producto} = nombre, {link} = enlace directo con foto
   url: "https://prismalabcr.com",
   ubicacion: { ciudad: "", provincia: "", pais: "CR" },   // para Google; si algún día tienes local fijo, pon la ciudad y provincia   // dirección de la web (para los enlaces de productos)
   // Cuando tengas WhatsApp Business, pega aquí el enlace de tu catálogo (ej. https://wa.me/c/506XXXXXXXX).

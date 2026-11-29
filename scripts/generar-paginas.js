@@ -41,7 +41,7 @@ const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(
 const redes = [S.instagram, S.linkedin, S.github, S.makerworld].filter(Boolean);
 const negocio = {
   '@type': U.ciudad ? ['Organization', 'LocalBusiness'] : 'Organization', '@id': `${base}/#prisma`,
-  name: 'PRISMA Lab', alternateName: ['Prismalab', 'Prisma Lab', 'PRISMA', 'Prismalab CR'],
+  name: 'PRISMA Lab CR', alternateName: ['Prismalab CR', 'PRISMA Lab', 'Prismalab', 'Prisma Lab Costa Rica'],
   url: `${base}/`, logo: `${base}/assets/logo.png`, image: `${base}/assets/og.png`,
   description: 'Impresión 3D, piezas a medida y proyectos de ingeniería biomédica en Costa Rica. Archivos STL gratis.',
   slogan: S.frase || undefined,
@@ -64,8 +64,8 @@ for (const p of PRISMA.proyectos) {
   const url = `${base}/p/${p.slug}/`;
   const destino = `/#p-${p.slug}`;
   const cg = esCatalogo(p);
-  const titulo = `${p.titulo} · ${cg ? 'Impresión 3D' : 'Proyecto'} · PRISMA Lab`;
-  const desc = [p.precio, p.resumen].filter(Boolean).join(' · ') || 'PRISMA Lab · Impresión 3D en Costa Rica';
+  const titulo = `${p.titulo} · ${cg ? 'Impresión 3D' : 'Proyecto'} · PRISMA Lab CR`;
+  const desc = [p.precio, p.resumen].filter(Boolean).join(' · ') || 'PRISMA Lab CR · Impresión 3D en Costa Rica';
   const specs = Object.entries(p.especificaciones || {});
   const datos = {
     '@context': 'https://schema.org',
@@ -73,7 +73,7 @@ for (const p of PRISMA.proyectos) {
     name: p.titulo, description: p.resumen || undefined, url,
     image: fotos.length ? fotos.slice(0, 6).map(f => fotoUrl(p, fArch(f))) : imagen,
     inLanguage: 'es-CR',
-    ...(cg ? { brand: { '@type': 'Brand', name: 'PRISMA Lab' }, category: 'Impresión 3D' }
+    ...(cg ? { brand: { '@type': 'Brand', name: 'PRISMA Lab CR' }, category: 'Impresión 3D' }
            : { creator: { '@id': `${base}/#prisma` }, dateCreated: p.fecha || undefined, genre: catNombre(p) }),
     additionalProperty: specs.length ? specs.map(([k, v]) => ({ '@type': 'PropertyValue', name: k, value: String(v) })) : undefined
   };
@@ -87,7 +87,7 @@ for (const p of PRISMA.proyectos) {
 <link rel="canonical" href="${esc(url)}">
 <meta property="og:type" content="${cg ? 'product' : 'article'}">
 <meta property="og:locale" content="es_CR">
-<meta property="og:site_name" content="PRISMA Lab">
+<meta property="og:site_name" content="PRISMA Lab CR">
 <meta property="og:title" content="${esc(p.titulo)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${esc(url)}">
@@ -99,13 +99,13 @@ ${ld(datos)}
 <style>body{margin:0 auto;max-width:760px;padding:32px 20px;font:16px/1.6 Arial,sans-serif;color:#0f1b26}img{max-width:100%;height:auto}a{color:#0b5cad}dt{color:#566573}dd{margin:0 0 8px}</style>
 </head>
 <body>
-<p><a href="/">PRISMA Lab</a> · ${esc(catNombre(p))}</p>
+<p><a href="/">PRISMA Lab CR</a> · ${esc(catNombre(p))}</p>
 <h1>${esc(p.titulo)}</h1>
 ${p.resumen ? `<p>${esc(p.resumen)}</p>` : ''}
 ${foto ? `<img src="${esc(fotoUrl(p, foto))}" alt="${esc(fTexto(fotos[0], p))}" width="760">` : ''}
 ${(p.contexto || []).map(t => `<p>${esc(t)}</p>`).join('\n')}
 ${specs.length ? `<dl>${specs.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : ''}
-<p><a href="${esc(destino)}">Ver ${esc(p.titulo)} en PRISMA Lab</a></p>
+<p><a href="${esc(destino)}">Ver ${esc(p.titulo)} en PRISMA Lab CR</a></p>
 <script>location.replace(${JSON.stringify(destino)})</script>
 </body>
 </html>
@@ -126,8 +126,8 @@ const tarjetas = lista.map((p, i) => {
     `<h3>${esc(p.titulo)}</h3><p>${esc(p.resumen || '')}</p></div></a></article>`;
 }).join('\n');
 const sitioLd = { '@context': 'https://schema.org', '@graph': [negocio,
-  { '@type': 'WebSite', '@id': `${base}/#web`, url: `${base}/`, name: 'PRISMA Lab', alternateName: ['Prismalab', 'Prisma Lab'], inLanguage: 'es-CR', publisher: { '@id': `${base}/#prisma` } },
-  ...(lista.length ? [{ '@type': 'ItemList', name: 'Trabajos de PRISMA Lab', itemListElement: lista.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${base}/p/${p.slug}/`, name: p.titulo })) }] : [])
+  { '@type': 'WebSite', '@id': `${base}/#web`, url: `${base}/`, name: 'PRISMA Lab CR', alternateName: ['Prismalab CR', 'PRISMA Lab'], inLanguage: 'es-CR', publisher: { '@id': `${base}/#prisma` } },
+  ...(lista.length ? [{ '@type': 'ItemList', name: 'Trabajos de PRISMA Lab CR', itemListElement: lista.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${base}/p/${p.slug}/`, name: p.titulo })) }] : [])
 ] };
 const marca = (html, nombre, contenido) => html.replace(new RegExp(`(<!--${nombre}-->)[\\s\\S]*?(<!--/${nombre}-->)`), `$1${contenido}$2`);
 let index = leer('index.html');
@@ -146,9 +146,9 @@ ${urls.map(u => `  <url><loc>${esc(u)}</loc></url>`).join('\n')}
 `);
 
 /* llms.txt: resumen en texto simple para asistentes de IA */
-fs.writeFileSync(path.join(raiz, 'llms.txt'), `# PRISMA Lab (Prismalab)
+fs.writeFileSync(path.join(raiz, 'llms.txt'), `# PRISMA Lab CR (Prismalab CR)
 
-> PRISMA Lab es un laboratorio de impresión 3D en ${[U.ciudad, 'Costa Rica'].filter(Boolean).join(', ')} creado por Luis Fernández, estudiante de Ingeniería Biomédica. Hace piezas a medida, prototipos y proyectos de ingeniería biomédica, y publica archivos STL gratis.
+> PRISMA Lab CR es un laboratorio de impresión 3D en ${[U.ciudad, 'Costa Rica'].filter(Boolean).join(', ')} creado por Luis Fernández, estudiante de Ingeniería Biomédica. Hace piezas a medida, prototipos y proyectos de ingeniería biomédica, y publica archivos STL gratis.
 
 - Web: ${base}/
 - Cotizaciones por WhatsApp: ${S.whatsapp || ''}
