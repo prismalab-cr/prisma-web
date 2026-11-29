@@ -54,6 +54,17 @@ const negocio = {
   sameAs: redes.length ? redes : undefined
 };
 
+// Tamaño de una foto JPG o PNG (para que LinkedIn y WhatsApp sepan cómo mostrarla)
+const medidas = archivo => { try {
+  const b = fs.readFileSync(archivo);
+  if (b[0] === 0x89 && b[1] === 0x50) return { w: b.readUInt32BE(16), h: b.readUInt32BE(20), tipo: 'image/png' };
+  for (let i = 2; i < b.length - 9;) {
+    if (b[i] !== 0xFF) { i++; continue; }
+    const m = b[i + 1], largo = b.readUInt16BE(i + 2);
+    if (m >= 0xC0 && m <= 0xCF && ![0xC4, 0xC8, 0xCC].includes(m)) return { w: b.readUInt16BE(i + 7), h: b.readUInt16BE(i + 5), tipo: 'image/jpeg' };
+    i += 2 + largo;
+  }
+} catch {} return null; };
 const urls = [`${base}/`];
 for (const p of PRISMA.proyectos) {
   if (!/^[\w-]+$/.test(p.slug)) { console.warn(`Carpeta con caracteres raros, se omite: ${p.slug}`); continue; }
@@ -78,7 +89,7 @@ for (const p of PRISMA.proyectos) {
     additionalProperty: specs.length ? specs.map(([k, v]) => ({ '@type': 'PropertyValue', name: k, value: String(v) })) : undefined
   };
   const html = `<!DOCTYPE html>
-<html lang="es-CR">
+<html lang="es-CR" prefix="og: https://ogp.me/ns#">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -92,7 +103,8 @@ for (const p of PRISMA.proyectos) {
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${esc(url)}">
 <meta property="og:image" content="${esc(imagen)}">
-<meta property="og:image:alt" content="${esc(fTexto(fotos[0], p))}">
+${(() => { const m = foto && medidas(path.join(raiz, 'proyectos', p.slug, 'fotos', foto)); return m ? `<meta property="og:image:secure_url" content="${esc(imagen)}">\n<meta property="og:image:type" content="${m.tipo}">\n<meta property="og:image:width" content="${m.w}">\n<meta property="og:image:height" content="${m.h}">\n` : ''; })()}<meta property="og:image:alt" content="${esc(fTexto(fotos[0], p))}">
+<meta name="twitter:image" content="${esc(imagen)}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/logo-mark.svg" type="image/svg+xml">
 ${ld(datos)}
