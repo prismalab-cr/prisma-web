@@ -8,6 +8,7 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const peak = '<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#peak"/></svg>';
 
 /* ---------- Sitio ---------- */
+for (const b of document.querySelectorAll('.brand')) b.addEventListener('contextmenu', e => e.preventDefault());
 $('frase').textContent = S.frase;
 $('intro').textContent = S.intro;
 $('cta-wa').href = WA;

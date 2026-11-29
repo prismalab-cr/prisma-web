@@ -10,25 +10,59 @@
 <meta property="og:image" content="https://prismalabcr.com/assets/og.png">
 <meta property="og:description" content="Impresión 3D y proyectos de ingeniería biomédica en Costa Rica. STL gratis.">
 <meta name="description" content="PRISMA Lab: impresión 3D y proyectos de ingeniería biomédica en Costa Rica. STL gratis.">
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
 <link rel="icon" href="assets/logo.png" type="image/png">
-<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/logo.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1217" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=202611290207">
+<link rel="stylesheet" href="css/style.css?v=202611290216">
+<style>
+/* Pantalla de carga: solo el logo saltando con gravedad real. Se quita sola al cargar. */
+#carga{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#fff;transition:opacity .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}
+@media(prefers-color-scheme:dark){#carga{background:#0c1217}}
+#carga.listo{opacity:0;visibility:hidden}
+#carga .salto{position:relative;width:96px;height:150px}
+#carga .logo{position:absolute;left:0;bottom:22px;width:96px;height:64px;transform-origin:50% 100%;animation:salta 1.15s infinite}
+#carga .sombra{position:absolute;left:50%;bottom:10px;width:76px;height:12px;margin-left:-38px;border-radius:50%;background:rgba(15,27,38,.16);animation:sombra-salto 1.15s infinite}
+@keyframes salta{
+  0%{transform:translateY(0) scale(1,1);animation-timing-function:cubic-bezier(.3,0,.6,1)}
+  14%{transform:translateY(0) scale(1.16,.8);animation-timing-function:cubic-bezier(.2,.6,.4,1)}
+  24%{transform:translateY(-22px) scale(.88,1.14);animation-timing-function:cubic-bezier(.22,.61,.36,1)}
+  52%{transform:translateY(-78px) scale(1,1);animation-timing-function:cubic-bezier(.55,0,.78,.4)}
+  78%{transform:translateY(0) scale(.9,1.12);animation-timing-function:cubic-bezier(.2,.6,.4,1)}
+  84%{transform:translateY(0) scale(1.2,.76);animation-timing-function:cubic-bezier(.3,0,.5,1)}
+  92%{transform:translateY(-6px) scale(.97,1.04);animation-timing-function:cubic-bezier(.5,0,.75,.5)}
+  100%{transform:translateY(0) scale(1,1)}}
+@keyframes sombra-salto{
+  0%,14%{transform:scale(1.08);opacity:1;animation-timing-function:cubic-bezier(.22,.61,.36,1)}
+  52%{transform:scale(.45);opacity:.35;animation-timing-function:cubic-bezier(.55,0,.78,.4)}
+  78%,84%{transform:scale(1.15);opacity:1}
+  92%{transform:scale(1);opacity:.85}100%{transform:scale(1.05);opacity:1}}
+@media(prefers-reduced-motion:reduce){#carga{display:none}}
+</style>
 </head>
 <body>
+<div id="carga" aria-hidden="true"><div class="salto"><span class="sombra"></span><svg class="logo" viewBox="5 20 90 60"><path fill="#FEA002" d="M6.02 70.13 L6.13 74.09 Q6.14 74.39 6.22 74.69 L6.24 74.80 Q6.32 75.10 6.48 75.35 L6.74 75.75 Q6.95 76.09 7.26 76.34 L7.38 76.43 Q7.69 76.69 8.07 76.81 L8.43 76.93 Q8.97 77.11 9.53 77.06 L10.11 77.01 Q10.59 76.97 11.02 76.75 L11.18 76.66 Q11.61 76.44 11.92 76.07 L42.05 39.78 Q42.32 39.45 42.66 39.18 L42.94 38.97 Q43.13 38.81 43.39 38.80 L43.48 38.79 Q43.73 38.77 43.91 38.95 L44.16 39.20 Q44.48 39.52 44.53 39.95 L44.62 40.64 Q44.72 41.46 44.72 42.28 L44.69 71.87 Q44.69 73.26 44.76 74.66 L44.84 76.18 Q44.86 76.58 45.03 76.95 L45.10 77.11 Q45.25 77.46 45.53 77.73 L45.64 77.83 Q45.92 78.10 46.29 78.22 L47.34 78.55 Q48.36 78.87 49.43 78.87 L50.60 78.87 Q51.68 78.87 52.70 78.55 L53.53 78.28 Q54.11 78.10 54.50 77.62 L54.67 77.42 Q55.03 76.97 55.15 76.40 L55.19 76.19 Q55.31 75.63 55.31 75.05 L55.35 41.11 Q55.35 40.54 55.50 39.99 L55.59 39.63 Q55.70 39.23 56.06 39.03 L56.24 38.92 Q56.55 38.74 56.87 38.87 L57.00 38.92 Q57.32 39.06 57.55 39.33 L87.83 75.82 Q88.14 76.19 88.54 76.46 L88.72 76.58 Q89.09 76.83 89.52 76.95 L89.73 77.00 Q90.12 77.11 90.52 77.11 L90.67 77.11 Q91.07 77.11 91.45 76.99 L91.77 76.88 Q92.27 76.72 92.64 76.34 L93.03 75.94 Q93.58 75.38 93.74 74.61 L93.82 74.19 Q94.00 73.33 94.00 72.45 L94.00 69.88 Q94.00 69.13 93.69 68.45 L93.57 68.19 Q93.26 67.51 92.80 66.92 L92.13 66.05 Q91.32 65.00 90.47 63.98 L58.53 25.59 Q57.57 24.44 56.46 23.45 L55.58 22.67 Q54.92 22.08 54.09 21.78 L53.74 21.65 Q52.95 21.37 52.12 21.27 L51.80 21.23 Q50.97 21.13 50.13 21.15 L49.27 21.17 Q48.22 21.20 47.19 21.43 L46.32 21.64 Q45.78 21.76 45.29 22.03 L45.11 22.13 Q44.62 22.40 44.21 22.77 L43.61 23.32 Q42.89 23.98 42.26 24.74 L9.57 63.98 Q8.72 65.00 7.90 66.05 L7.28 66.86 Q6.78 67.51 6.45 68.26 L6.33 68.55 Q6.00 69.31 6.02 70.13Z"/></svg></div></div>
+<script>
+{ /* Quita la pantalla de carga: espera a que cargue la página y a que termine al menos un salto (máx. 2.5 s) */
+  const c = document.getElementById('carga'), t0 = performance.now(), salto = 1150;
+  const quitar = () => { const falta = salto - ((performance.now() - t0) % salto); setTimeout(() => c.classList.add('listo'), falta < 150 ? falta + salto : falta); };
+  if (document.readyState === 'complete') quitar(); else addEventListener('load', quitar, { once: true });
+  setTimeout(() => c.classList.add('listo'), 2500);
+}
+</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="peak" viewBox="0 0 100 100">
-    <path d="M18 68 L50 22 L82 70" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M50 38 L50 82" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round"/>
+    <path fill="currentColor" d="M6.02 70.13 L6.13 74.09 Q6.14 74.39 6.22 74.69 L6.24 74.80 Q6.32 75.10 6.48 75.35 L6.74 75.75 Q6.95 76.09 7.26 76.34 L7.38 76.43 Q7.69 76.69 8.07 76.81 L8.43 76.93 Q8.97 77.11 9.53 77.06 L10.11 77.01 Q10.59 76.97 11.02 76.75 L11.18 76.66 Q11.61 76.44 11.92 76.07 L42.05 39.78 Q42.32 39.45 42.66 39.18 L42.94 38.97 Q43.13 38.81 43.39 38.80 L43.48 38.79 Q43.73 38.77 43.91 38.95 L44.16 39.20 Q44.48 39.52 44.53 39.95 L44.62 40.64 Q44.72 41.46 44.72 42.28 L44.69 71.87 Q44.69 73.26 44.76 74.66 L44.84 76.18 Q44.86 76.58 45.03 76.95 L45.10 77.11 Q45.25 77.46 45.53 77.73 L45.64 77.83 Q45.92 78.10 46.29 78.22 L47.34 78.55 Q48.36 78.87 49.43 78.87 L50.60 78.87 Q51.68 78.87 52.70 78.55 L53.53 78.28 Q54.11 78.10 54.50 77.62 L54.67 77.42 Q55.03 76.97 55.15 76.40 L55.19 76.19 Q55.31 75.63 55.31 75.05 L55.35 41.11 Q55.35 40.54 55.50 39.99 L55.59 39.63 Q55.70 39.23 56.06 39.03 L56.24 38.92 Q56.55 38.74 56.87 38.87 L57.00 38.92 Q57.32 39.06 57.55 39.33 L87.83 75.82 Q88.14 76.19 88.54 76.46 L88.72 76.58 Q89.09 76.83 89.52 76.95 L89.73 77.00 Q90.12 77.11 90.52 77.11 L90.67 77.11 Q91.07 77.11 91.45 76.99 L91.77 76.88 Q92.27 76.72 92.64 76.34 L93.03 75.94 Q93.58 75.38 93.74 74.61 L93.82 74.19 Q94.00 73.33 94.00 72.45 L94.00 69.88 Q94.00 69.13 93.69 68.45 L93.57 68.19 Q93.26 67.51 92.80 66.92 L92.13 66.05 Q91.32 65.00 90.47 63.98 L58.53 25.59 Q57.57 24.44 56.46 23.45 L55.58 22.67 Q54.92 22.08 54.09 21.78 L53.74 21.65 Q52.95 21.37 52.12 21.27 L51.80 21.23 Q50.97 21.13 50.13 21.15 L49.27 21.17 Q48.22 21.20 47.19 21.43 L46.32 21.64 Q45.78 21.76 45.29 22.03 L45.11 22.13 Q44.62 22.40 44.21 22.77 L43.61 23.32 Q42.89 23.98 42.26 24.74 L9.57 63.98 Q8.72 65.00 7.90 66.05 L7.28 66.86 Q6.78 67.51 6.45 68.26 L6.33 68.55 Q6.00 69.31 6.02 70.13Z"/>
   </symbol>
 </svg>
 
 <header class="nav">
   <a class="brand" href="#inicio" aria-label="PRISMA Lab, inicio">
-    <img class="mark" src="assets/logo.png" alt="" onerror="this.onerror=null;this.src='assets/logo.svg'">
-    <span>PRISMA <i>Lab</i></span>
+    <img class="wm wm-l" src="assets/logo-header.png" width="720" height="84" alt="PRISMA Lab" draggable="false"><img class="wm wm-d" src="assets/logo-header-dark.png" width="720" height="84" alt="" aria-hidden="true" draggable="false">
   </a>
   <button class="menu" id="menu" type="button" data-tap aria-expanded="false" aria-controls="drawer" aria-label="Abrir menú"><span></span><span></span></button>
 </header>
@@ -125,7 +159,7 @@
 </main>
 
 <footer class="foot band">
-  <span class="brand"><img class="mark" src="assets/logo.png" alt="" onerror="this.onerror=null;this.src='assets/logo.svg'"><span>PRISMA <i>Lab</i></span></span>
+  <span class="brand"><img class="wm wm-l" src="assets/logo-header.png" width="720" height="84" alt="PRISMA Lab" draggable="false"><img class="wm wm-d" src="assets/logo-header-dark.png" width="720" height="84" alt="" aria-hidden="true" draggable="false"></span>
   <span>Costa Rica · Desde mayo 2025</span>
 </footer>
 
@@ -165,7 +199,7 @@
   </div>
 </dialog>
 
-<script src="sitio.js?v=202611290207"></script>
-<script src="js/app.js?v=202611290207"></script>
+<script src="sitio.js?v=202611290216"></script>
+<script src="js/app.js?v=202611290216"></script>
 </body>
 </html>

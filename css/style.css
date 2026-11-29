@@ -32,9 +32,12 @@ p{margin:0 0 1em;max-width:62ch}
 .tint{background:var(--bg2)}
 
 .nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:12px var(--gut);border-bottom:1px solid var(--glass-line)}
-.brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-size:15px;font-weight:700;font-stretch:100%;letter-spacing:.06em}
-.brand i{font-style:normal;font-weight:500;color:var(--mute);letter-spacing:.02em}
-.mark{width:28px;height:28px;object-fit:contain;border-radius:7px}
+.brand{display:flex;align-items:center;text-decoration:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.wm{display:block;height:26px;width:auto;pointer-events:none;-webkit-user-drag:none}
+.wm-d{display:none}
+:root[data-theme=dark] .wm-l{display:none}:root[data-theme=dark] .wm-d{display:block}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .wm-l{display:none}:root:not([data-theme=light]) .wm-d{display:block}}
+.foot .wm{height:22px;opacity:.85}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;border:1px solid var(--ink);cursor:pointer;font:inherit;font-weight:600;transition:transform .35s var(--spring),box-shadow .3s var(--ease),background-color .25s,border-color .25s,color .25s;-webkit-tap-highlight-color:transparent}
 .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -12px rgba(15,27,38,.35)}

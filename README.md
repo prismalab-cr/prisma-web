@@ -46,7 +46,11 @@ La primera foto de la lista es la portada del proyecto.
 
 ## Logo
 
-Reemplaza `assets/logo.png` con tu logo: PNG cuadrado de 512 × 512 px. La web lo usa en el menú, el pie de página y como icono de la pestaña.
+- `assets/logo-mark.svg`: el logo vectorizado (solo el símbolo, naranja, sin fondo). Se usa en la pantalla de carga y como icono de la pestaña.
+- `assets/logo-header.png` y `assets/logo-header-dark.png`: logo con nombre para el menú y el pie (versión clara y oscura), 720 × 84 px, fondo transparente.
+- `assets/logo.png`: icono cuadrado de 512 × 512 px.
+
+Si cambias el logo, reemplaza esos archivos con el mismo nombre y tamaño.
 
 ## Si un cambio no se ve
 
