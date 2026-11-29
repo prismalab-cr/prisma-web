@@ -7,7 +7,7 @@ PRISMA.proyecto({
   fecha: "2026",
   resumen: "Pepe grillo el personaje de Disney",
   contexto: [
-    "Texto de ejemplo. Cuenta el problema que querías resolver, cómo lo diseñaste y qué aprendiste.",
+    "Pepe grillo es un personaje de Disney que aparece en la película Pinocho. Es un grillo que actúa como conciencia de Pinocho y le da consejos sobre cómo comportarse y tomar decisiones correctas. Es un personaje muy querido por los fans de Disney y ha aparecido en varias películas y series animadas.",
     "Puedes escribir varios párrafos, uno por cada línea entre comillas."
   ],
   componentes: [
