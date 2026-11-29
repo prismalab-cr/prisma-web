@@ -1,0 +1,30 @@
+/* Ficha de proyecto. Cambia los textos entre comillas.
+   Fotos: súbelas a la carpeta "fotos" de este proyecto y escribe su nombre abajo.
+   STL: súbelos a la carpeta "archivos" y escribe su nombre abajo. */
+PRISMA.proyecto({
+  titulo: "Pepe Grillo",
+  categoria: "Catálogo",            // "Personal", "Universidad" o "Catálogo"
+  fecha: "2026",
+  resumen: "Pepe grillo el personaje de Disney",
+  contexto: [
+    "Texto de ejemplo. Cuenta el problema que querías resolver, cómo lo diseñaste y qué aprendiste.",
+    "Puedes escribir varios párrafos, uno por cada línea entre comillas."
+  ],
+  componentes: [
+    "Pieza impresa en PETG",
+    "Tornillos M3 x 10 (4)",
+    "Insertos térmicos M3 (4)"
+  ],
+  especificaciones: {
+    "Material": "PETG",
+    "Proceso": "FDM",
+    "Altura de capa": "0.2 mm",
+    "Tiempo de impresión": "3 h"
+  },
+  fotos: ["descarga.jpg"],          // ej. ["foto1.jpg", "foto2.jpg"]
+  videos: ["https://www.youtube.com/watch?v=y2hODaA-HRk"],         // ej. [{ url: "https://youtu.be/XXXX", titulo: "Ensamble", descripcion: "Cómo se arma." }]
+  archivos: [{ nombre: "descarga.jpg", descripcion: "Pieza principal" }],       // ej. [{ nombre: "soporte.stl", descripcion: "Pieza principal" }]
+  github: "",         // ej. "https://github.com/usuario/proyecto"
+  makerworld: "",     // ej. "https://makerworld.com/es/models/123456"
+      // quita esta línea (o pon false) cuando el proyecto esté listo
+});
