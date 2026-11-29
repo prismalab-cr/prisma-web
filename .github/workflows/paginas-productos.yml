@@ -1,0 +1,27 @@
+# Cada vez que cambias un proyecto o producto, GitHub regenera las páginas /p/<carpeta>/
+# que usan WhatsApp e Instagram para mostrar la foto en la vista previa del enlace.
+name: Páginas de productos
+on:
+  push:
+    branches: [main]
+    paths: ['proyectos/**', 'sitio.js', 'CNAME', 'scripts/generar-paginas.js']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: paginas-productos
+  cancel-in-progress: false
+jobs:
+  generar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/generar-paginas.js
+      - name: Guardar cambios
+        run: |
+          git add -A p
+          if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Actualiza páginas de productos"
+          git push
