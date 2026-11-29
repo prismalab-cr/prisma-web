@@ -22,9 +22,9 @@ PRISMA.proyecto({
     "Tiempo de impresión": "3 h"
   },
   fotos: ["f1e69fdc3946f0bd1ee41946dd5d1513.jpg"],          // ej. ["foto1.jpg", "foto2.jpg"]
-  videos: [""],         // YouTube: ["https://youtu.be/XXXX"]  o mp4 corto en la carpeta fotos: ["video.mp4"]
-  archivos: [""],       // ej. [{ nombre: "soporte.stl", descripcion: "Pieza principal" }]
-  github: "",         // ej. "https://github.com/usuario/proyecto"
-  makerworld: "",     // ej. "https://makerworld.com/es/models/123456"
+  videos: ["https://youtu.be/XXXX"],         // YouTube: ["https://youtu.be/XXXX"]  o mp4 corto en la carpeta fotos: ["video.mp4"]
+  archivos: [{ nombre: "Cubone_All_print.3mf", descripcion: "Pieza principal" }],       // ej. [{ nombre: "soporte.stl", descripcion: "Pieza principal" }]
+  github: "https://github.com/usuario/proyecto",         // ej. "https://github.com/usuario/proyecto"
+  makerworld: "https://makerworld.com/es/models/649877-dog-and-cat-mask-cubone-from-pokemon#profileId-576371",     // ej. "https://makerworld.com/es/models/123456"
         // quita esta línea (o pon false) cuando el proyecto esté listo
 });
