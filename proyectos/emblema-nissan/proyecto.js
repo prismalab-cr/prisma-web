@@ -5,7 +5,8 @@ PRISMA.proyecto({
   fecha: "2026",
   resumen: "Réplica del emblema de una Nissan Frontier, modelada en Fusion 360 e impresa en 3D para reponer el original.",
   contexto: [
-    "Lo hice para un compañero del trabajo que necesitaba reponer el emblema de su Frontier: lo modelé en Fusion 360 y lo imprimí en 3D."
+    "Lo hice para un compañero del trabajo que necesitaba reponer el emblema de su Frontier: lo modelé en Fusion 360 y lo imprimí en 3D.",
+    "La barra central va sin letras: queda el espacio para poner cualquier nombre o palabra."
   ],
   especificaciones: { "Diseño": "Fusion 360", "Proceso": "Impresión 3D FDM" },
   fotos: [
