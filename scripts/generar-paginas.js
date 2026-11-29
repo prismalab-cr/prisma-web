@@ -26,6 +26,8 @@ const yt = u => { try { const x = new URL(String(u)); if (!/youtu/.test(x.hostna
 
 const salida = path.join(raiz, 'p');
 fs.rmSync(salida, { recursive: true, force: true });
+fs.mkdirSync(salida, { recursive: true });
+fs.writeFileSync(path.join(salida, '.gitkeep'), ''); // la carpeta existe aunque no haya proyectos
 for (const p of PRISMA.proyectos) {
   if (!/^[\w-]+$/.test(p.slug)) { console.warn(`Carpeta con caracteres raros, se omite: ${p.slug}`); continue; }
   const foto = (p.fotos || [])[0];

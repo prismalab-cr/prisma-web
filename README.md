@@ -22,7 +22,7 @@ La sección de trabajos tiene tres pestañas: **Personales**, **Universidad** y 
 ## Agregar un proyecto nuevo
 
 1. Crea una carpeta en `proyectos/`, por ejemplo `proyectos/brazo-robotico/` (minúsculas, sin espacios ni tildes).
-2. Copia dentro el `proyecto.js` de `ejemplo-soporte` y cambia los textos.
+2. Copia dentro `plantillas/proyecto.js` (o `plantillas/catalogo.js` para el catálogo) con el nombre `proyecto.js` y cambia los textos.
 3. Sube las fotos a `proyectos/brazo-robotico/fotos/` y los STL a `proyectos/brazo-robotico/archivos/`.
 4. En `proyecto.js` escribe los nombres:
    ```js
