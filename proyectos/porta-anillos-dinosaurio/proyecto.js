@@ -1,0 +1,11 @@
+/* Producto del catálogo (desde Instagram) */
+PRISMA.proyecto({
+  titulo: "Porta anillos de dinosaurio",
+  categoria: "Catálogo",
+  fecha: "2025",
+  resumen: "Porta anillos con forma de dinosaurio de cuello largo.",
+  precio: "",
+  especificaciones: {"Colores": "Varios colores"},
+  fotos: ["1.jpg", "2.jpg", "3.jpg"],
+  videos: []
+});

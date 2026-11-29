@@ -7,4 +7,30 @@
    El orden de esta lista es el orden en que aparecen en la web.
    Ejemplo:  PRISMA.lista = ["brazo-robotico", "soporte-celular"];
    ============================================================ */
-PRISMA.lista = ["monitor-emg", "emblema-nissan"];
+PRISMA.lista = [
+  "monitor-emg",
+  "emblema-nissan",
+  "craneo-anatomico",
+  "craneo-minimalista",
+  "esqueleto-articulado",
+  "busto-medusa",
+  "bonsai-decorativo",
+  "tic-tac-toe",
+  "trofeo-chancla",
+  "base-gatito-echo-dot",
+  "base-gato-bigotes-echo-dot",
+  "panel-organizador",
+  "porta-gorras",
+  "soporte-audifonos",
+  "soporte-celular",
+  "llavero-placa",
+  "tiburon-articulado",
+  "llavero-esqueleto-tiburon",
+  "gatitos-flexibles",
+  "dinosaurio-tejido",
+  "macetero-dinosaurio",
+  "porta-lapices-dinosaurio",
+  "porta-celular-dinosaurio",
+  "llavero-dinosaurio",
+  "porta-anillos-dinosaurio"
+];

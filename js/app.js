@@ -219,7 +219,10 @@ $('layers').innerHTML = Array.from({length: 13}, (_, i) => {
 /* ---------- Carga de proyectos ---------- */
 const proyectos = [];
 let actual = '';
-PRISMA.proyecto = p => proyectos.push({ ...p, slug: actual });
+PRISMA.proyecto = p => {
+  const m = document.currentScript && document.currentScript.src.match(/proyectos\/([^/]+)\/proyecto\.js/);
+  proyectos.push({ ...p, slug: m ? decodeURIComponent(m[1]) : actual });
+};
 
 const cargar = src => new Promise(ok => {
   const s = document.createElement('script');
@@ -354,7 +357,8 @@ function abrir(slug) {
   const sp = Object.entries(p.especificaciones || {});
   $('f-specs').innerHTML = sp.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
   $('f-ctx-t').textContent = cg ? 'Descripción' : 'Contexto';
-  $('f-contexto').innerHTML = (p.contexto || []).map(t => `<p>${esc(t)}</p>`).join('') || '<p class="empty">Sin descripción todavía.</p>';
+  $('f-contexto').innerHTML = (p.contexto || []).map(t => `<p>${esc(t)}</p>`).join('');
+  $('f-contexto').closest('section').hidden = !(p.contexto || []).length;
   const comp = p.componentes || [];
   $('f-comp').innerHTML = comp.map(c => `<li>${esc(c)}</li>`).join('');
   $('f-comp-wrap').hidden = !comp.length;
@@ -408,7 +412,9 @@ window.addEventListener('hashchange', enrutar);
   // ?t cambia cada minuto: así un proyecto nuevo aparece sin esperar la caché del navegador
   const t = Math.floor(Date.now() / 60000);
   await cargar(`proyectos/lista.js?t=${t}`);
-  for (const slug of PRISMA.lista || []) { actual = slug; await cargar(`proyectos/${slug}/proyecto.js?t=${t}`); }
+  const orden = PRISMA.lista || [];
+  await Promise.all(orden.map(slug => cargar(`proyectos/${slug}/proyecto.js?t=${t}`)));   // todos a la vez
+  proyectos.sort((a, b) => orden.indexOf(a.slug) - orden.indexOf(b.slug));
   pintarLista(); enrutar();
 })();
 }
