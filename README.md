@@ -40,3 +40,7 @@ La primera foto de la lista es la portada del proyecto.
 ## Logo
 
 Reemplaza `assets/logo.png` con tu logo: PNG cuadrado de 512 × 512 px. La web lo usa en el menú, el pie de página y como icono de la pestaña.
+
+## Si un cambio no se ve
+
+GitHub Pages tarda 1 o 2 minutos en publicar y el navegador guarda copias viejas. Recarga con Ctrl + Shift + R (en celular, abre la web en una pestaña privada). Si cambiaste `css/style.css` o `js/app.js`, sube también el número después de `?v=` en `index.html`.
