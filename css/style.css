@@ -98,6 +98,27 @@ p{margin:0 0 1em;max-width:62ch}
 .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding-block:28px}
 .foot>*{margin:0}
 
+/* Correos */
+.mails{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px;max-width:520px}
+.mails li{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 16px;border:1px solid var(--line);border-radius:12px}
+.mails span{font-size:14px;color:var(--mute)}
+.mails a{font-weight:600;text-decoration:none;overflow-wrap:anywhere}.mails a:hover{color:var(--blue)}
+
+/* Menú hamburguesa (celular) */
+.menu{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0}
+.menu span{display:block;width:18px;height:2px;border-radius:2px;background:var(--ink);transition:transform .2s}
+.nav.abierto .menu span:first-child{transform:translateY(4px) rotate(45deg)}
+.nav.abierto .menu span:last-child{transform:translateY(-4px) rotate(-45deg)}
+@media(max-width:760px){
+  .nav{flex-wrap:nowrap}
+  .menu{display:flex}
+  .links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;padding:8px max(5vw,18px) 18px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 18px 30px -18px rgba(15,27,38,.25)}
+  .nav.abierto .links{display:flex}
+  .links a{padding:14px 4px;border-radius:0;font-size:18px;color:var(--ink);border-bottom:1px solid var(--line)}
+  .links a:last-child{border-bottom:0}
+  .links a:hover{background:none;color:var(--blue)}
+}
+
 /* Catálogo y videos dentro de la ficha */
 .consulta{display:grid;gap:4px;margin:4px 0 20px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--bg2)}
 .consulta strong{font-size:22px;font-weight:600;font-stretch:112%}
@@ -163,9 +184,7 @@ dialog h3{color:var(--blue);font-size:14px;font-weight:700;margin-bottom:12px}
   .portrait{max-width:220px}
   }
 @media(max-width:600px){
-  .links a{padding:8px 10px;font-size:14px}
   .s-body,.s-cols section,.s-files,.s-videos{padding:20px}
   .tabs{width:100%;flex-wrap:nowrap}.tabs button{flex:1;justify-content:center;padding:0 8px;font-size:14px}.tabs button span{display:none}
-  .links{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:100%}.links a{flex:none}
   dialog{width:100vw;max-height:100vh;height:100%;border-radius:0}
 }

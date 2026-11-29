@@ -22,6 +22,10 @@ PRISMA.sitio = {
   github: "https://github.com/prismalab-cr",
   makerworld: "https://makerworld.com/en/@PRIS_MALAB",
 
+  // Correos: aparecen en "Contacto". Deja "" para ocultar uno.
+  correoPrisma: "prismalab291@gmail.com",
+  correoPersonal: "lfernandezzamora2@gmail.com",
+
   sobreMi: [
     "Soy Luis Fernández, estudiante de Ingeniería Biomédica y técnico de servicio de campo en oftalmología en Diopsa.",
     "Mi trabajo diario es mantener equipos médicos funcionando con precisión. PRISMA nace de esa misma forma de trabajar: medir bien, documentar todo y fabricar piezas que cumplen."

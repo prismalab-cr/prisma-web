@@ -21,6 +21,17 @@ const canales = [
 ].filter(([, h]) => h);
 $('canales').innerHTML = canales.map(([t, h]) => `<a class="btn ghost" href="${esc(h)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('');
 
+const correos = [['PRISMA', S.correoPrisma], ['Personal', S.correoPersonal]].filter(([, c]) => c);
+$('correos').innerHTML = correos.map(([t, c]) => `<li><span>${esc(t)}</span><a href="mailto:${esc(c)}">${esc(c)}</a></li>`).join('');
+$('correos').hidden = !correos.length;
+
+/* ---------- Menú en celular ---------- */
+const menu = $('menu'), nav = document.querySelector('.nav');
+const abrirMenu = v => { nav.classList.toggle('abierto', v); menu.setAttribute('aria-expanded', v); menu.setAttribute('aria-label', v ? 'Cerrar menú' : 'Abrir menú'); };
+menu.addEventListener('click', () => abrirMenu(!nav.classList.contains('abierto')));
+$('links').addEventListener('click', e => { if (e.target.closest('a')) abrirMenu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') abrirMenu(false); });
+
 /* ---------- Capas de la pieza del inicio ---------- */
 $('layers').innerHTML = Array.from({length: 13}, (_, i) => {
   const y = 170 + i * 10;
