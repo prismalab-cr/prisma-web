@@ -13,6 +13,12 @@ $('frase').textContent = S.frase;
 $('intro').textContent = S.intro;
 $('cta-wa').href = WA;
 if (WA) $('fab-wa').href = WA; else $('fab-wa').hidden = true;
+const TITULO = document.title;
+// En celular el botón flotante espera a que pases la ilustración de la portada
+if ('IntersectionObserver' in window) {
+  const fab = $('fab-wa'), fig = document.querySelector('.hero-fig');
+  if (fig) new IntersectionObserver(([e]) => fab.classList.toggle('en-hero', e.isIntersecting), { threshold: 0.15 }).observe(fig);
+}
 $('sobre').innerHTML = S.sobreMi.map((p, i) => `<p${i ? '' : ' class="lead"'}>${esc(p)}</p>`).join('');
 
 
@@ -313,6 +319,7 @@ const dlg = $('ficha');
 function abrir(slug) {
   const p = proyectos.find(x => x.slug === slug); if (!p) return;
   const n = proyectos.indexOf(p) + 1;
+  document.title = `${p.titulo} · PRISMA Lab`;
   $('f-code').textContent = `PRS-${String(n).padStart(3, '0')} · ${p.fecha || ''}`;
   $('f-cat').textContent = p.borrador ? 'Borrador' : CATS.find(c => c.id === catDe(p)).nombre;
   $('f-titulo').textContent = p.titulo;
@@ -362,7 +369,7 @@ function abrir(slug) {
 const volver = () => { if (location.hash.startsWith('#p-')) location.hash = tab || 'trabajos'; };
 function cerrar() { if (dlg.open) dlg.close(); volver(); }
 $('cerrar').addEventListener('click', cerrar);
-dlg.addEventListener('close', () => { $('f-videos').innerHTML = ''; volver(); });
+dlg.addEventListener('close', () => { document.title = TITULO; $('f-videos').innerHTML = ''; volver(); });
 dlg.addEventListener('click', e => { if (e.target === dlg) cerrar(); });
 
 const slides = $('f-media');

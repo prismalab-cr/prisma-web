@@ -115,6 +115,8 @@ input,textarea{caret-color:var(--accent)}
 
 /* Filtros */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hero.band{padding-bottom:clamp(24px,3vw,48px)}
+#trabajos{padding-top:clamp(12px,2.5vw,40px)}
 .filterbar{position:sticky;top:80px;z-index:6;display:flex;margin-bottom:28px;pointer-events:none}
 .tabs{position:relative;display:inline-flex;gap:2px;padding:5px;border-radius:999px;pointer-events:auto}
 .tabs .ind{position:absolute;top:5px;bottom:5px;left:0;width:0;border-radius:999px;background:light-dark(#fff,rgba(255,255,255,.12));box-shadow:0 1px 1px rgba(15,27,38,.06),0 6px 16px -6px rgba(15,27,38,.25);transition:transform .5s var(--spring),width .5s var(--spring)}
@@ -198,6 +200,7 @@ input,textarea{caret-color:var(--accent)}
 .fab span{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .4s var(--spring)}
 .fab:focus-visible{gap:10px;padding:0 22px 0 17px;background-color:rgba(23,156,76,.9);transform:translateY(-3px)}
 .fab:focus-visible span{max-width:190px}@media (hover:hover) and (pointer:fine){.fab:hover{gap:10px;padding:0 22px 0 17px;background-color:rgba(23,156,76,.9);transform:translateY(-3px)}.fab:hover span{max-width:190px}}
+@media(max-width:760px){.fab{transition:gap .4s var(--spring),padding .4s var(--spring),transform .3s var(--ease),opacity .25s var(--ease),background-color .3s}.fab.en-hero{opacity:0;transform:translateY(12px) scale(.96);pointer-events:none}}
 @media(prefers-reduced-motion:reduce){.fab,.fab span{transition:none}}
 
 /* Ficha técnica */
