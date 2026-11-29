@@ -51,3 +51,9 @@ Reemplaza `assets/logo.png` con tu logo: PNG cuadrado de 512 × 512 px. La web l
 ## Si un cambio no se ve
 
 GitHub Pages tarda 1 o 2 minutos en publicar y el navegador guarda copias viejas. Recarga con Ctrl + Shift + R (en celular, abre la web en una pestaña privada). Si cambiaste `css/style.css` o `js/app.js`, sube también el número después de `?v=` en `index.html`.
+
+## Enlaces directos con foto (WhatsApp)
+
+Cada proyecto y producto tiene su enlace directo: `prismalabcr.com/p/<carpeta>/`. Al compartirlo, WhatsApp muestra la primera foto y el nombre.
+GitHub crea esas páginas solo cada vez que cambias algo en `proyectos/` (carpeta `p/`, no la edites a mano).
+El botón "Consultar por WhatsApp" ya incluye ese enlace en el mensaje.

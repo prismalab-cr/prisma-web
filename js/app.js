@@ -138,7 +138,9 @@ const esCatalogo = p => catDe(p) === 'catalogo';
 const waItem = p => {
   const base = p.whatsapp ? `https://wa.me/${String(p.whatsapp).replace(/\D/g, '')}` : S.whatsapp;
   if (!base) return '';
-  const msg = (S.mensajeCatalogo || 'Hola PRISMA, me interesa: {producto}').replace('{producto}', p.titulo);
+  const link = `${(S.url || location.origin).replace(/\/$/, '')}/p/${p.slug}/`;
+  let msg = (S.mensajeCatalogo || 'Hola PRISMA, me interesa: {producto}\n{link}').replace('{producto}', p.titulo);
+  msg = msg.includes('{link}') ? msg.replace('{link}', link) : `${msg}\n${link}`;
   return `${base}?text=${encodeURIComponent(msg)}`;
 };
 const portada = p => {

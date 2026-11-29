@@ -150,7 +150,7 @@ p{margin:0 0 1em;max-width:62ch}
 .clist a:hover{padding-left:10px}.clist a:hover .arr{transform:translate(2px,-2px);color:var(--ink)}
 
 @media(max-width:600px){
-  .filterbar{top:78px}.tabs{display:flex;width:100%}.tabs button{flex:1;padding:0 4px;font-size:13.5px;min-height:40px}
+  .filterbar{top:78px}.tabs{display:flex;width:100%;justify-content:space-between;gap:0}.tabs button{flex:0 1 auto;padding:0 clamp(8px,3vw,14px);font-size:13.5px;min-height:40px;white-space:nowrap}
 }
 /* Catálogo y videos dentro de la ficha */
 .consulta{display:grid;gap:4px;margin:4px 0 20px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--bg2)}
