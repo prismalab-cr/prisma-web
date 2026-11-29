@@ -15,22 +15,63 @@ if (WA) $('fab-wa').href = WA; else $('fab-wa').hidden = true;
 $('sobre').innerHTML = S.sobreMi.map((p, i) => `<p${i ? '' : ' class="lead"'}>${esc(p)}</p>`).join('');
 
 
+const flecha = '<svg class="arr" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const canales = [
-  ['WhatsApp', WA], ['Instagram', S.instagram],
-  ['LinkedIn', S.linkedin], ['GitHub', S.github], ['MakerWorld', S.makerworld]
-].filter(([, h]) => h);
-$('canales').innerHTML = canales.map(([t, h]) => `<a class="btn ghost" href="${esc(h)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('');
+  ['WhatsApp', 'Respuesta rápida', WA],
+  ['Instagram', 'Trabajos recientes', S.instagram],
+  ['LinkedIn', 'Perfil profesional', S.linkedin],
+  ['GitHub', 'Código de los proyectos', S.github],
+  ['MakerWorld', 'Modelos 3D', S.makerworld],
+  ['Correo PRISMA', S.correoPrisma, S.correoPrisma && 'mailto:' + S.correoPrisma],
+  ['Correo personal', S.correoPersonal, S.correoPersonal && 'mailto:' + S.correoPersonal]
+].filter(([, , h]) => h);
+$('canales').innerHTML = canales.map(([t, sub, h]) => `<li><a href="${esc(h)}"${h.startsWith('mailto:') ? '' : ' target="_blank" rel="noopener"'}>
+  <span class="c-t">${esc(t)}</span><span class="c-s">${esc(sub)}</span>${flecha}</a></li>`).join('');
 
-const correos = [['PRISMA', S.correoPrisma], ['Personal', S.correoPersonal]].filter(([, c]) => c);
-$('correos').innerHTML = correos.map(([t, c]) => `<li><span>${esc(t)}</span><a href="mailto:${esc(c)}">${esc(c)}</a></li>`).join('');
-$('correos').hidden = !correos.length;
-
-/* ---------- Menú en celular ---------- */
-const menu = $('menu'), nav = document.querySelector('.nav');
-const abrirMenu = v => { nav.classList.toggle('abierto', v); menu.setAttribute('aria-expanded', v); menu.setAttribute('aria-label', v ? 'Cerrar menú' : 'Abrir menú'); };
-menu.addEventListener('click', () => abrirMenu(!nav.classList.contains('abierto')));
+/* ---------- Menú lateral (se abre de derecha a izquierda, se cierra deslizando) ---------- */
+const menu = $('menu'), drawer = $('drawer'), scrim = $('scrim');
+if (WA) $('d-wa').href = WA; else $('d-wa').hidden = true;
+let menuAbierto = false;
+const abrirMenu = v => {
+  if (v === menuAbierto) return;
+  menuAbierto = v;
+  drawer.style.transform = '';
+  if (v) scrim.hidden = false;
+  requestAnimationFrame(() => {
+    document.body.classList.toggle('menu-abierto', v);
+    drawer.setAttribute('aria-hidden', !v);
+    menu.setAttribute('aria-expanded', v);
+  });
+  if (v) setTimeout(() => drawer.querySelector('a').focus({ preventScroll: true }), 250);
+  else { setTimeout(() => { if (!menuAbierto) scrim.hidden = true; }, 420); menu.focus({ preventScroll: true }); }
+};
+menu.addEventListener('click', () => abrirMenu(true));
+$('d-close').addEventListener('click', () => abrirMenu(false));
+scrim.addEventListener('click', () => abrirMenu(false));
 $('links').addEventListener('click', e => { if (e.target.closest('a')) abrirMenu(false); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') abrirMenu(false); });
+$('d-wa').addEventListener('click', () => abrirMenu(false));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && menuAbierto) abrirMenu(false); });
+
+/* Deslizar hacia la derecha para cerrar */
+let x0 = null, dx = 0, t0 = 0;
+drawer.addEventListener('pointerdown', e => {
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  x0 = e.clientX; dx = 0; t0 = performance.now();
+}, { passive: true });
+drawer.addEventListener('pointermove', e => {
+  if (x0 === null) return;
+  dx = Math.max(0, e.clientX - x0);
+  if (dx > 6) { drawer.classList.add('arrastrando'); drawer.style.transform = `translateX(${dx}px)`; scrim.style.opacity = String(Math.max(0, 1 - dx / drawer.offsetWidth)); }
+}, { passive: true });
+const soltar = () => {
+  if (x0 === null) return;
+  const v = dx / Math.max(1, performance.now() - t0);
+  drawer.classList.remove('arrastrando'); scrim.style.opacity = '';
+  if (dx > drawer.offsetWidth * 0.3 || (dx > 30 && v > 0.5)) abrirMenu(false); else drawer.style.transform = '';
+  x0 = null;
+};
+drawer.addEventListener('pointerup', soltar);
+drawer.addEventListener('pointercancel', soltar);
 
 /* ---------- Sonido de toque (muy suave, solo en elementos con data-tap) ---------- */
 const sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)');

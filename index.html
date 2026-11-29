@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=202611290126">
+<link rel="stylesheet" href="css/style.css?v=202611290137">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -29,15 +29,26 @@
     <img class="mark" src="assets/logo.png" alt="" onerror="this.onerror=null;this.src='assets/logo.svg'">
     <span>PRISMA <i>Lab</i></span>
   </a>
-  <button class="menu" id="menu" type="button" data-tap aria-expanded="false" aria-controls="links" aria-label="Abrir menú"><span></span><span></span></button>
-  <nav class="links" id="links" aria-label="Secciones">
+  <button class="menu" id="menu" type="button" data-tap aria-expanded="false" aria-controls="drawer" aria-label="Abrir menú"><span></span><span></span></button>
+</header>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Menú" aria-hidden="true">
+  <div class="d-top">
+    <span class="d-title">Menú</span>
+    <button class="d-close" id="d-close" type="button" data-tap aria-label="Cerrar menú">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <nav class="d-links" id="links" aria-label="Secciones">
     <a href="#personales" data-tap>Personales</a>
     <a href="#universidad" data-tap>Universidad</a>
     <a href="#catalogo" data-tap>Catálogo</a>
     <a href="#sobre-mi" data-tap>Sobre mí</a>
     <a href="#contacto" data-tap>Contacto</a>
   </nav>
-</header>
+  <a class="btn wa d-wa" id="d-wa" target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
+</aside>
 
 <main>
 <section id="inicio" class="hero band">
@@ -101,9 +112,8 @@
   <div class="c-copy">
     <h2>Contacto</h2>
     <p>¿Una pieza, una duda o una colaboración? Escríbeme.</p>
-    <div class="channels" id="canales"></div>
-    <ul class="mails" id="correos"></ul>
   </div>
+  <ul class="clist" id="canales"></ul>
 </section>
 </main>
 
@@ -148,7 +158,7 @@
   </div>
 </dialog>
 
-<script src="sitio.js?v=202611290126"></script>
-<script src="js/app.js?v=202611290126"></script>
+<script src="sitio.js?v=202611290137"></script>
+<script src="js/app.js?v=202611290137"></script>
 </body>
 </html>
