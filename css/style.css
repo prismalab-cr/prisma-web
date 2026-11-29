@@ -90,11 +90,11 @@ p{margin:0 0 1em;max-width:62ch}
 .foot>*{margin:0}
 
 /* Botón flotante de WhatsApp */
-.fab{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:0;height:56px;padding:0 16px;border-radius:999px;background:#1faa59;color:#fff;text-decoration:none;font-weight:600;box-shadow:0 10px 30px rgba(15,27,38,.22),0 2px 6px rgba(15,27,38,.12);transition:gap .25s,padding .25s,transform .2s}
-.fab svg{width:24px;height:24px;flex:none}
+.fab{position:fixed;right:max(22px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;justify-content:center;gap:0;min-width:58px;height:58px;padding:0 16px;border-radius:999px;background:#25d366;color:#fff;text-decoration:none;font-size:15px;font-weight:600;box-shadow:0 0 0 1px rgba(255,255,255,.25) inset,0 12px 28px -8px rgba(18,140,74,.55),0 3px 8px rgba(15,27,38,.12);transition:gap .25s,padding .25s,transform .2s,background .2s}
+.fab svg{width:26px;height:26px;flex:none;display:block}
 .fab span{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .25s}
-.fab:hover,.fab:focus-visible{gap:10px;padding:0 22px 0 18px;transform:translateY(-2px)}
-.fab:hover span,.fab:focus-visible span{max-width:90px}
+.fab:hover,.fab:focus-visible{gap:10px;padding:0 22px 0 17px;background:#179c4c;transform:translateY(-2px)}
+.fab:hover span,.fab:focus-visible span{max-width:190px}
 @media(prefers-reduced-motion:reduce){.fab,.fab span{transition:none}}
 
 /* Ficha técnica */
