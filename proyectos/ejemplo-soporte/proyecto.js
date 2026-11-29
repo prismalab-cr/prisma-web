@@ -17,7 +17,7 @@ PRISMA.proyecto({
   ],
   especificaciones: {
     "Material": "PETG",
-    "Impresora": "Bambu Lab A1 Combo",
+    "Proceso": "FDM",
     "Altura de capa": "0.2 mm",
     "Tiempo de impresión": "3 h"
   },
@@ -25,5 +25,6 @@ PRISMA.proyecto({
   videos: [],         // YouTube: ["https://youtu.be/XXXX"]  o mp4 corto en la carpeta fotos: ["video.mp4"]
   archivos: [],       // ej. [{ nombre: "soporte.stl", descripcion: "Pieza principal" }]
   github: "",         // ej. "https://github.com/usuario/proyecto"
+  makerworld: "",     // ej. "https://makerworld.com/es/models/123456"
   borrador: true      // quita esta línea (o pon false) cuando el proyecto esté listo
 });

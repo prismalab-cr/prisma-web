@@ -10,23 +10,19 @@ const peak = '<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#peak"/><
 $('frase').textContent = S.frase;
 $('intro').textContent = S.intro;
 $('cta-wa').href = S.whatsapp;
-$('cta-cv').href = S.cv;
 $('cta-in').href = S.linkedin;
 if (S.github) { $('cta-gh').href = S.github; $('cta-gh').hidden = false; }
+if (S.makerworld) { $('cta-mw').href = S.makerworld; $('cta-mw').hidden = false; }
 $('sobre').innerHTML = S.sobreMi.map((p, i) => `<p${i ? '' : ' class="lead"'}>${esc(p)}</p>`).join('');
 
-const total = S.equipos.filter(e => !e.proximamente).reduce((n, e) => n + e.cantidad, 0);
-$('equipos').innerHTML = S.equipos.map(e => `
-  <div><span class="n${e.proximamente ? ' soon' : ''}">${e.proximamente ? 'Próximamente' : esc(e.cantidad) + ' ×'}</span>
-  <b>${esc(e.nombre)}</b><span>${esc(e.uso)}</span></div>`).join('');
-$('equipos').setAttribute('aria-label', `El taller: ${total} equipos activos`);
 
 const canales = [
   S.whatsapp && ['btn wa', S.whatsapp, 'WhatsApp'],
   S.catalogo && ['btn', S.catalogo, 'Ver catálogo'],
   S.instagram && ['btn ghost', S.instagram, 'Instagram @prisma_lab_'],
   S.linkedin && ['btn ghost', S.linkedin, 'LinkedIn'],
-  S.github && ['btn ghost', S.github, 'GitHub']
+  S.github && ['btn ghost', S.github, 'GitHub'],
+  S.makerworld && ['btn ghost', S.makerworld, 'MakerWorld']
 ].filter(Boolean);
 $('canales').innerHTML = canales.map(([c, h, t]) => `<a class="${c}" href="${esc(h)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('');
 
@@ -104,6 +100,7 @@ function abrir(slug) {
       <span><b>${esc(a.nombre)}</b><br><span>${esc(a.descripcion || '')}</span></span><em>Descargar</em></a></li>`).join('')
     : '<li class="empty">Los archivos de este proyecto estarán disponibles pronto.</li>';
   $('f-gh').hidden = !p.github; if (p.github) $('f-gh').href = p.github;
+  $('f-mw').hidden = !p.makerworld; if (p.makerworld) $('f-mw').href = p.makerworld;
 
   if (!dlg.open) dlg.showModal();
   $('f-media').scrollLeft = 0; dlg.scrollTop = 0;

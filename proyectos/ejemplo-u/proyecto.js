@@ -13,11 +13,12 @@ PRISMA.proyecto({
   ],
   especificaciones: {
     "Material": "PLA",
-    "Impresora": "Bambu Lab X2D"
+    "Proceso": "FDM"
   },
   fotos: [],
   videos: [],
   archivos: [],
-  github: "",
+  github: "",         // ej. "https://github.com/usuario/proyecto"
+  makerworld: "",     // ej. "https://makerworld.com/es/models/123456"
   borrador: true
 });

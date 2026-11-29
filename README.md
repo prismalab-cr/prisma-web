@@ -6,10 +6,9 @@ La web no necesita instalar nada. Son archivos simples que puedes editar desde G
 
 | Quiero cambiar... | Archivo |
 |---|---|
-| Frase de inicio, Sobre mí, enlaces (WhatsApp, catálogo, Instagram, LinkedIn, GitHub), equipos | `sitio.js` |
+| Frase de inicio, Sobre mí, enlaces (WhatsApp, catálogo, Instagram, LinkedIn, GitHub, MakerWorld) | `sitio.js` |
 | Qué proyectos aparecen y en qué orden | `proyectos/lista.js` |
 | Textos, fotos, videos y STL de un proyecto | `proyectos/<carpeta>/proyecto.js` |
-| Tu CV | sube el PDF a `assets/` con el nombre `CV-Luis-Fernandez.pdf` |
 
 No necesitas tocar `index.html`, `css/` ni `js/`.
 
@@ -23,6 +22,8 @@ No necesitas tocar `index.html`, `css/` ni `js/`.
    fotos: ["frente.jpg", "detalle.jpg"],
    videos: ["https://youtu.be/XXXXXXXXXXX"],
    archivos: [{ nombre: "brazo.stl", descripcion: "Pieza principal" }],
+   makerworld: "https://makerworld.com/es/models/123456",
+   github: "https://github.com/usuario/brazo",
    ```
 5. Agrega `"brazo-robotico"` en `proyectos/lista.js`.
 6. Cuando esté listo, quita la línea `borrador: true`.
@@ -35,3 +36,7 @@ La primera foto de la lista es la portada del proyecto.
 - Videos: súbelos a YouTube (o un mp4 corto en la carpeta fotos) (puede ser "no listado") y pega el enlace. GitHub no acepta archivos de más de 100 MB.
 - Cuida las comas y comillas: cada línea termina en coma y los textos van entre comillas `"..."`.
 - Para probar en tu compu, abre `index.html` con doble clic.
+
+## Logo
+
+Reemplaza `assets/logo.png` con tu logo: PNG cuadrado de 512 × 512 px. La web lo usa en el menú, el pie de página y como icono de la pestaña.
