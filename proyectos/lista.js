@@ -8,5 +8,6 @@
 PRISMA.lista = [
   "ejemplo-soporte",
   "ejemplo-u",
-  "prueba-catalogo"
+  "prueba-catalogo",
+  "pepe-grillo"
 ];
