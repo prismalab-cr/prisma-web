@@ -22,8 +22,8 @@ PRISMA.proyecto({
     "Tiempo de impresión": "3 h"
   },
   fotos: ["f1e69fdc3946f0bd1ee41946dd5d1513.jpg"],          // ej. ["foto1.jpg", "foto2.jpg"]
-  videos: [],         // YouTube: ["https://youtu.be/XXXX"]  o mp4 corto en la carpeta fotos: ["video.mp4"]
-  archivos: [],       // ej. [{ nombre: "soporte.stl", descripcion: "Pieza principal" }]
+  videos: [""],         // YouTube: ["https://youtu.be/XXXX"]  o mp4 corto en la carpeta fotos: ["video.mp4"]
+  archivos: [""],       // ej. [{ nombre: "soporte.stl", descripcion: "Pieza principal" }]
   github: "",         // ej. "https://github.com/usuario/proyecto"
   makerworld: "",     // ej. "https://makerworld.com/es/models/123456"
         // quita esta línea (o pon false) cuando el proyecto esté listo
