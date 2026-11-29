@@ -9,7 +9,7 @@ PRISMA.sitio = {
   frase: "Impresión 3D y proyectos de ingeniería biomédica, hechos con precisión.",
   intro: "PRISMA Lab es mi taller de fabricación digital en Costa Rica. Aquí muestro piezas que he impreso, proyectos personales y de la universidad, y comparto los archivos STL gratis.",
 
-  whatsapp: "https://wa.me/qr/CYTXKQJQJ55AN1",
+  whatsapp: "https://wa.me/50685120433",   // formato: 506 + número, sin espacios ni +
   // Cuando tengas WhatsApp Business, pega aquí el enlace de tu catálogo (ej. https://wa.me/c/506XXXXXXXX).
   // Si lo dejas vacío, el botón de catálogo no aparece.
   catalogo: "",
