@@ -6,8 +6,8 @@
 window.PRISMA = window.PRISMA || { proyectos: [] };
 
 PRISMA.sitio = {
-  frase: "Impresión 3D y proyectos de ingeniería biomédica, hechos con precisión.",
-  intro: "PRISMA Lab es mi taller de fabricación digital en Costa Rica. Aquí muestro piezas que he impreso, proyectos personales y de la universidad, y comparto los archivos STL gratis.",
+  frase: "Impresión 3D con precisión de ingeniería biomédica.",
+  intro: "Proyectos, piezas a medida y archivos STL gratis. Hecho en Costa Rica.",
 
   whatsapp: "https://wa.me/50685120433",   // formato: 506 + número, sin espacios ni +
   mensajeWhatsApp: "Hola PRISMA, quiero cotizar una pieza",   // texto que aparece ya escrito al abrir el chat

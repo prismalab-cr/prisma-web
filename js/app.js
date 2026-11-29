@@ -32,6 +32,28 @@ menu.addEventListener('click', () => abrirMenu(!nav.classList.contains('abierto'
 $('links').addEventListener('click', e => { if (e.target.closest('a')) abrirMenu(false); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') abrirMenu(false); });
 
+/* ---------- Sonido de toque (muy suave, solo en elementos con data-tap) ---------- */
+const sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)');
+let audio = null;
+const tic = () => {
+  if (sinMovimiento.matches) return;
+  try {
+    if ('audioSession' in navigator) navigator.audioSession.type = 'ambient'; // respeta el modo silencio en iPhone
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    if (audio.state === 'suspended') audio.resume();
+    const t = audio.currentTime, o = audio.createOscillator(), g = audio.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(1650, t);
+    o.frequency.exponentialRampToValueAtTime(980, t + 0.05);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.035, t + 0.004);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
+    o.connect(g).connect(audio.destination);
+    o.start(t); o.stop(t + 0.08);
+  } catch {}
+};
+document.addEventListener('pointerdown', e => { if (e.target.closest('[data-tap]')) tic(); }, { passive: true });
+
 /* ---------- Capas de la pieza del inicio ---------- */
 $('layers').innerHTML = Array.from({length: 13}, (_, i) => {
   const y = 170 + i * 10;
@@ -85,21 +107,31 @@ const portada = p => {
   return id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : '';
 };
 
-let tab = '';
+/* Filtros: "Todo" + categorías. Control segmentado con indicador deslizante. */
+const FILTROS = [{ id: 'todo', nombre: 'Todo' }, ...CATS];
+let tab = 'todo';
+$('filtros').innerHTML = '<span class="ind" aria-hidden="true"></span>' + FILTROS.map(c =>
+  `<button type="button" role="tab" data-c="${c.id}" data-tap aria-selected="${c.id === tab}">${c.nombre}</button>`).join('');
+const moverInd = () => {
+  const b = $('filtros').querySelector('[aria-selected="true"]'), ind = $('filtros').querySelector('.ind');
+  if (!b) return;
+  ind.style.width = b.offsetWidth + 'px';
+  ind.style.transform = `translateX(${b.offsetLeft}px)`;
+};
+const roFiltros = new ResizeObserver(moverInd); roFiltros.observe($('filtros'));
+
 function pintarLista() {
-  if (!tab) tab = (CATS.find(c => proyectos.some(p => catDe(p) === c.id)) || CATS[0]).id;
-  $('filtros').innerHTML = CATS.map(c => {
-    const n = proyectos.filter(p => catDe(p) === c.id).length;
-    return `<button type="button" role="tab" data-c="${c.id}" aria-selected="${c.id === tab}">${c.nombre}<span>${n}</span></button>`;
-  }).join('');
-  const vis = proyectos.filter(p => catDe(p) === tab);
-  const cat = CATS.find(c => c.id === tab);
-  $('lista').innerHTML = vis.length ? vis.map(p => {
+  for (const b of $('filtros').querySelectorAll('button')) b.setAttribute('aria-selected', b.dataset.c === tab);
+  moverInd();
+  const vis = proyectos.filter(p => tab === 'todo' || catDe(p) === tab);
+  const cat = FILTROS.find(c => c.id === tab);
+  $('lista').innerHTML = vis.length ? vis.map((p, i) => {
     const n = proyectos.indexOf(p) + 1, img = portada(p), cg = esCatalogo(p), wa = cg && waItem(p);
-    const etiqueta = p.borrador ? 'Borrador' : cg ? (p.precio || 'Consultar precio') : (p.fecha || '');
-    return `<article class="card">
+    const nombreCat = CATS.find(c => c.id === catDe(p)).nombre;
+    const etiqueta = p.borrador ? 'Borrador' : cg ? (p.precio || 'Consultar precio') : tab === 'todo' ? nombreCat : (p.fecha || '');
+    return `<article class="card" style="--i:${Math.min(i, 8)}">
       <button type="button" class="open" data-s="${esc(p.slug)}" aria-label="Ver ${esc(p.titulo)}">
-        <div class="ph">${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : peak}</div>
+        <div class="ph">${img ? `<img src="${esc(img)}" alt="" loading="lazy" decoding="async">` : peak}</div>
         <div class="meta">
           <div class="row"><span>PRS-${String(n).padStart(3, '0')}</span><span class="${p.borrador ? 'draft' : cg ? 'price' : ''}">${esc(etiqueta)}</span></div>
           <h3>${esc(p.titulo)}</h3><p>${esc(p.resumen)}</p>
@@ -108,18 +140,18 @@ function pintarLista() {
       </button>
       ${wa ? `<a class="btn wa small" href="${esc(wa)}" target="_blank" rel="noopener">Consultar por WhatsApp</a>` : ''}
     </article>`;
-  }).join('') : `<p class="empty">Todavía no hay nada en ${esc(cat.nombre)}. Muy pronto.</p>`;
+  }).join('') : `<p class="empty">${tab === 'todo' ? 'Todavía no hay trabajos publicados.' : `Todavía no hay nada en ${esc(cat.nombre)}. Muy pronto.`}</p>`;
 }
-const elegir = id => { if (CATS.some(c => c.id === id)) { tab = id; pintarLista(); } };
+const elegir = id => { if (FILTROS.some(c => c.id === id)) { tab = id; pintarLista(); } };
 $('filtros').addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
+  const b = e.target.closest('button'); if (!b || b.dataset.c === tab) return;
   elegir(b.dataset.c);
   try { history.replaceState(null, '', '#' + b.dataset.c); } catch {}
 });
 $('filtros').addEventListener('keydown', e => {
   if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-  const i = CATS.findIndex(c => c.id === tab), j = (i + (e.key === 'ArrowRight' ? 1 : -1) + CATS.length) % CATS.length;
-  elegir(CATS[j].id); $('filtros').querySelector(`[data-c="${CATS[j].id}"]`).focus();
+  const i = FILTROS.findIndex(c => c.id === tab), j = (i + (e.key === 'ArrowRight' ? 1 : -1) + FILTROS.length) % FILTROS.length;
+  elegir(FILTROS[j].id); $('filtros').querySelector(`[data-c="${FILTROS[j].id}"]`).focus();
 });
 $('lista').addEventListener('click', e => {
   const c = e.target.closest('.open'); if (c) location.hash = 'p-' + c.dataset.s;
@@ -207,7 +239,7 @@ const enrutar = () => {
   const h = location.hash.slice(1);
   if (h.startsWith('p-')) return abrir(h.slice(2));
   if (dlg.open) dlg.close();
-  if (CATS.some(c => c.id === h)) { elegir(h); $('trabajos').scrollIntoView(); }
+  if (FILTROS.some(c => c.id === h)) { elegir(h); $('trabajos').scrollIntoView(); }
 };
 window.addEventListener('hashchange', enrutar);
 
