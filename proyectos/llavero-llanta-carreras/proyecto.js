@@ -2,6 +2,7 @@
 PRISMA.proyecto({
   titulo: "Llavero de llanta de carreras",
   categoria: "Catálogo",
+  tipo: "Llaveros",
   fecha: "2025",
   resumen: "Llavero con forma de llanta de auto de carreras, para llaves, bolso o mochila.",
   precio: "",

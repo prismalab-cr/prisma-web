@@ -2,6 +2,7 @@
 PRISMA.proyecto({
   titulo: "Porta anillos de dinosaurio",
   categoria: "Catálogo",
+  tipo: "Soportes",
   fecha: "2025",
   resumen: "Porta anillos con forma de dinosaurio de cuello largo.",
   precio: "",

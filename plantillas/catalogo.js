@@ -4,6 +4,7 @@
 PRISMA.proyecto({
   titulo: "Nombre del producto",
   categoria: "Catálogo",
+  tipo: "Llaveros",                 // filtro dentro del catálogo: Llaveros, Figuras, Decoración, Soportes, Juegos (o uno nuevo)
   resumen: "Descripción corta para la tarjeta.",
   precio: "₡5 000",                 // o déjalo "" para que diga "Precio a consultar"
   contexto: ["Descripción completa: medidas, colores disponibles, tiempo de entrega."],

@@ -2,6 +2,7 @@
 PRISMA.proyecto({
   titulo: "Imanes de llantas de carreras",
   categoria: "Catálogo",
+  tipo: "Decoración",
   fecha: "2025",
   resumen: "Imanes con forma de llanta de carreras para la refri o el escritorio.",
   precio: "",

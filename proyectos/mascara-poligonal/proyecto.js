@@ -2,6 +2,7 @@
 PRISMA.proyecto({
   titulo: "Máscara poligonal negra",
   categoria: "Catálogo",
+  tipo: "Figuras",
   fecha: "2025",
   resumen: "Máscara de tamaño adulto con diseño poligonal, para cosplay o decoración.",
   precio: "",

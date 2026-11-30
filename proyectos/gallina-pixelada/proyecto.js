@@ -2,6 +2,7 @@
 PRISMA.proyecto({
   titulo: "Gallina pixelada",
   categoria: "Catálogo",
+  tipo: "Figuras",
   fecha: "2025",
   resumen: "Gallina de estilo pixelado para decorar o regalar a fans de los videojuegos.",
   precio: "",

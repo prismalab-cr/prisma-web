@@ -2,6 +2,7 @@
 PRISMA.proyecto({
   titulo: "Cráneo minimalista",
   categoria: "Catálogo",
+  tipo: "Figuras",
   fecha: "2025",
   resumen: "Cráneo decorativo de líneas simples para escritorio, cuarto o librero.",
   precio: "",

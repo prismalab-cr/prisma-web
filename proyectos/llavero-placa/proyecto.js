@@ -2,6 +2,7 @@
 PRISMA.proyecto({
   titulo: "Llavero de placa personalizada",
   categoria: "Catálogo",
+  tipo: "Llaveros",
   fecha: "2025",
   resumen: "Llavero con forma de placa de Costa Rica, con el número o nombre que querás.",
   precio: "",

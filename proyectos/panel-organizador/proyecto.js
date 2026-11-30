@@ -2,6 +2,7 @@
 PRISMA.proyecto({
   titulo: "Panel organizador de pared",
   categoria: "Catálogo",
+  tipo: "Soportes",
   fecha: "2025",
   resumen: "Paneles perforados para ordenar herramientas, materiales o tu escritorio.",
   precio: "",

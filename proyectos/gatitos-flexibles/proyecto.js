@@ -2,6 +2,7 @@
 PRISMA.proyecto({
   titulo: "Gatitos flexibles",
   categoria: "Catálogo",
+  tipo: "Figuras",
   fecha: "2025",
   resumen: "Gatitos que se estiran al levantarlos, como un gato real relajado.",
   precio: "",

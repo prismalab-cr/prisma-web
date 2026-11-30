@@ -2,6 +2,7 @@
 PRISMA.proyecto({
   titulo: "Gatos pixelados articulados",
   categoria: "Catálogo",
+  tipo: "Figuras",
   fecha: "2025",
   resumen: "Gatos pequeños y articulados de estilo pixelado.",
   precio: "",

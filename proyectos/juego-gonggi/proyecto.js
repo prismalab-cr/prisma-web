@@ -2,6 +2,7 @@
 PRISMA.proyecto({
   titulo: "Juego de gonggi con estuche",
   categoria: "Catálogo",
+  tipo: "Juegos",
   fecha: "2025",
   resumen: "El juego tradicional coreano de piedritas, con su estuche.",
   precio: "",

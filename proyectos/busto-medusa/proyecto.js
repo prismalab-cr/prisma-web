@@ -2,6 +2,7 @@
 PRISMA.proyecto({
   titulo: "Busto de Medusa",
   categoria: "Catálogo",
+  tipo: "Figuras",
   fecha: "2025",
   resumen: "Busto mitológico muy detallado, en dos tamaños.",
   precio: "",

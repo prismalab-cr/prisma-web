@@ -2,6 +2,7 @@
 PRISMA.proyecto({
   titulo: "Tic Tac Toe",
   categoria: "Catálogo",
+  tipo: "Juegos",
   fecha: "2025",
   resumen: "El clásico juego de gato, listo para jugar o decorar.",
   precio: "",

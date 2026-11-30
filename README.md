@@ -72,3 +72,7 @@ No tienes que hacer nada al agregar proyectos: GitHub regenera solo `index.html`
 - Si algún día tienes un local fijo, pon la ciudad en `ubicacion` dentro de `sitio.js`.
 - Si cambias textos en tu compu, puedes correr `node scripts/generar-paginas.js` para ver el resultado antes de subir.
 - Después de que GitHub actualice estos archivos, haz `git pull` antes de tu siguiente cambio.
+
+## Filtro dentro del Catálogo
+
+Cada producto del catálogo tiene un campo `tipo` en su `proyecto.js`: `"Llaveros"`, `"Figuras"`, `"Decoración"`, `"Soportes"` o `"Juegos"`. Si escribes un tipo nuevo, aparece solo como filtro al final.

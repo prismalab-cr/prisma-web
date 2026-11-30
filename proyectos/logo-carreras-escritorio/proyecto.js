@@ -2,6 +2,7 @@
 PRISMA.proyecto({
   titulo: "Logo de carreras para escritorio",
   categoria: "Catálogo",
+  tipo: "Decoración",
   fecha: "2025",
   resumen: "Pieza decorativa con base para escritorio o repisa, para fans del automovilismo.",
   precio: "",

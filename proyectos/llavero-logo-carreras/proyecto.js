@@ -2,6 +2,7 @@
 PRISMA.proyecto({
   titulo: "Llavero de logo de carreras",
   categoria: "Catálogo",
+  tipo: "Llaveros",
   fecha: "2025",
   resumen: "Llavero para fans del automovilismo.",
   precio: "",

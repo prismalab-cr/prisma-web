@@ -283,10 +283,28 @@ const moverInd = () => {
 };
 const roFiltros = new ResizeObserver(moverInd); roFiltros.observe($('filtros'));
 
+/* Filtro por tipo dentro del Catálogo (campo "tipo" de cada producto) */
+const TIPOS = ['Llaveros', 'Figuras', 'Decoración', 'Soportes', 'Juegos'];
+let tipo = '';
+function pintarTipos() {
+  const caja = $('subfiltros');
+  const hay = [...new Set(proyectos.filter(p => esCatalogo(p) && p.tipo).map(p => p.tipo))]
+    .sort((a, b) => ((TIPOS.indexOf(a) + 1) || 99) - ((TIPOS.indexOf(b) + 1) || 99));
+  caja.hidden = tab !== 'catalogo' || hay.length < 2;
+  if (caja.hidden) { tipo = ''; return; }
+  if (!hay.includes(tipo)) tipo = '';
+  caja.innerHTML = ['', ...hay].map(t => `<button type="button" data-t="${esc(t)}" data-tap aria-pressed="${t === tipo}">${t ? esc(t) : 'Todo'}</button>`).join('');
+}
+$('subfiltros').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.dataset.t === tipo) return;
+  tipo = b.dataset.t; pintarLista();
+});
+
 function pintarLista() {
   for (const b of $('filtros').querySelectorAll('button')) b.setAttribute('aria-selected', b.dataset.c === tab);
   moverInd();
-  const vis = proyectos.filter(p => tab === 'todo' || catDe(p) === tab);
+  pintarTipos();
+  const vis = proyectos.filter(p => (tab === 'todo' || catDe(p) === tab) && (!tipo || p.tipo === tipo));
   const cat = FILTROS.find(c => c.id === tab);
   $('lista').innerHTML = vis.length ? vis.map((p, i) => {
     const n = proyectos.indexOf(p) + 1, img = portada(p), cg = esCatalogo(p), wa = cg && waItem(p);

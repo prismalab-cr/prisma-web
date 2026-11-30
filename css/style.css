@@ -119,6 +119,15 @@ input,textarea{caret-color:var(--accent)}
 .hero.band{padding-bottom:clamp(24px,3vw,48px)}
 #trabajos{padding-top:clamp(12px,2.5vw,40px)}
 .filterbar{position:sticky;top:80px;z-index:6;display:flex;margin-bottom:28px;pointer-events:none}
+.subfiltros{display:flex;gap:28px;margin:-6px 0 28px;padding:0 2px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.subfiltros::-webkit-scrollbar{display:none}
+.subfiltros button{position:relative;flex:none;padding:10px 0 12px;border:0;background:none;color:var(--mute);font:inherit;font-size:14px;font-weight:500;letter-spacing:.01em;cursor:pointer;transition:color .2s var(--ease)}
+.subfiltros button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .28s var(--ease)}
+.subfiltros button[aria-pressed=true]{color:var(--ink)}
+.subfiltros button[aria-pressed=true]::after{transform:scaleX(1)}
+.subfiltros button:focus-visible{outline-offset:2px;border-radius:4px}
+@media (hover:hover) and (pointer:fine){.subfiltros button:hover{color:var(--ink)}}
+@media(max-width:760px){.subfiltros{gap:22px;margin:-10px calc(var(--gut) * -1) 22px;padding:0 var(--gut);-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}}
 .tabs{position:relative;display:inline-flex;gap:2px;padding:5px;border-radius:999px;pointer-events:auto}
 .tabs .ind{position:absolute;top:5px;bottom:5px;left:0;width:0;border-radius:999px;background:light-dark(#fff,rgba(255,255,255,.12));box-shadow:0 1px 1px rgba(15,27,38,.06),0 6px 16px -6px rgba(15,27,38,.25);transition:transform .5s var(--spring),width .5s var(--spring)}
 .tabs button{position:relative;z-index:1;min-height:42px;padding:0 20px;border:0;border-radius:999px;background:none;color:var(--mute);font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:color .3s var(--ease);-webkit-tap-highlight-color:transparent}
