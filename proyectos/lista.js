@@ -34,6 +34,7 @@ PRISMA.lista = [
   "llavero-llanta-carreras",
   "imanes-llantas-carreras",
   "soporte-celular-asiento-carreras",
+  "portalapices-llantas-carreras",
   "logo-carreras-escritorio",
   "llavero-logo-carreras",
   "mapa-circuitos-2026",
