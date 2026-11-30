@@ -23,7 +23,6 @@ PRISMA.lista = [
   "soporte-celular",
   "llavero-placa",
   "tiburon-articulado",
-  "llavero-esqueleto-tiburon",
   "gatitos-flexibles",
   "dinosaurio-tejido",
   "macetero-dinosaurio",
