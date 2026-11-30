@@ -17,6 +17,7 @@ PRISMA.lista = [
   "trofeo-chancla",
   "base-gatito-echo-dot",
   "base-gato-bigotes-echo-dot",
+  "base-echo-dot-orejas",
   "panel-organizador",
   "porta-gorras",
   "soporte-audifonos",
