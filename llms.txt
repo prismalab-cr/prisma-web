@@ -16,9 +16,7 @@
 - [Emblema de reemplazo Nissan Frontier](https://prismalabcr.com/p/emblema-nissan/): Réplica del emblema de una Nissan Frontier, modelada en Fusion 360 e impresa en 3D para reponer el original.
 - [Cráneo anatómico](https://prismalabcr.com/p/craneo-anatomico/): Cráneo humano detallado, inspirado en la anatomía real. Para decorar o coleccionar.
 - [Cráneo minimalista](https://prismalabcr.com/p/craneo-minimalista/): Cráneo decorativo de líneas simples para escritorio, cuarto o librero.
-- [Esqueleto articulado](https://prismalabcr.com/p/esqueleto-articulado/): Esqueleto con brazos, piernas y cabeza que se mueven para posarlo como quieras.
 - [Busto de Medusa](https://prismalabcr.com/p/busto-medusa/): Busto mitológico muy detallado, en dos tamaños.
-- [Bonsái decorativo](https://prismalabcr.com/p/bonsai-decorativo/): Bonsái para escritorio, en el tamaño que necesites.
 - [Tic Tac Toe](https://prismalabcr.com/p/tic-tac-toe/): El clásico juego de gato, listo para jugar o decorar.
 - [Trofeo de la chancla](https://prismalabcr.com/p/trofeo-chancla/): Trofeo con chancla para la mejor mamá. Ideal para regalar y sacar una sonrisa.
 - [Base de gatito para Echo Dot](https://prismalabcr.com/p/base-gatito-echo-dot/): Base de gatito para el parlante Echo Dot (Alexa).
@@ -37,3 +35,19 @@
 - [Porta celular de dinosaurio](https://prismalabcr.com/p/porta-celular-dinosaurio/): Soporte para usar el celular en horizontal, con forma de dinosaurio.
 - [Llavero de dinosaurio con soporte](https://prismalabcr.com/p/llavero-dinosaurio/): Llavero de dinosaurio que también sostiene el celular en horizontal.
 - [Porta anillos de dinosaurio](https://prismalabcr.com/p/porta-anillos-dinosaurio/): Porta anillos con forma de dinosaurio de cuello largo.
+- [Llavero de llanta de carreras](https://prismalabcr.com/p/llavero-llanta-carreras/): Llavero con forma de llanta de auto de carreras, para llaves, bolso o mochila.
+- [Imanes de llantas de carreras](https://prismalabcr.com/p/imanes-llantas-carreras/): Imanes con forma de llanta de carreras para la refri o el escritorio.
+- [Soporte de celular tipo asiento de carreras](https://prismalabcr.com/p/soporte-celular-asiento-carreras/): Soporte de escritorio para el celular con forma de asiento de auto de carreras.
+- [Logo de carreras para escritorio](https://prismalabcr.com/p/logo-carreras-escritorio/): Pieza decorativa con base para escritorio o repisa, para fans del automovilismo.
+- [Llavero de logo de carreras](https://prismalabcr.com/p/llavero-logo-carreras/): Llavero para fans del automovilismo.
+- [Mapa de circuitos 2026](https://prismalabcr.com/p/mapa-circuitos-2026/): Placa decorativa con los circuitos de la temporada 2026.
+- [Gallina pixelada](https://prismalabcr.com/p/gallina-pixelada/): Gallina de estilo pixelado para decorar o regalar a fans de los videojuegos.
+- [Panda pixelado](https://prismalabcr.com/p/panda-pixelado/): Panda de estilo pixelado, perfecto para decorar o regalar.
+- [Gatos pixelados articulados](https://prismalabcr.com/p/gatos-pixelados-articulados/): Gatos pequeños y articulados de estilo pixelado.
+- [Llavero de dinamita pixelada](https://prismalabcr.com/p/llavero-dinamita-pixelada/): Llavero en forma de bloque de dinamita pixelado.
+- [Llavero de esqueleto pixelado](https://prismalabcr.com/p/llavero-esqueleto-pixelado/): Esqueleto pixelado y articulado para llevar en tus llaves.
+- [Llaveros de guardias con figuras](https://prismalabcr.com/p/llaveros-guardias-figuras/): Llaveros de guardias de traje rojo con máscara de círculo, triángulo o cuadrado.
+- [Juego de gonggi con estuche](https://prismalabcr.com/p/juego-gonggi/): El juego tradicional coreano de piedritas, con su estuche.
+- [Set de llaves con cerradura](https://prismalabcr.com/p/set-llaves-cerradura/): Tres llaves con símbolos de triángulo, cuadrado y círculo, más su cerradura.
+- [Máscara poligonal negra](https://prismalabcr.com/p/mascara-poligonal/): Máscara de tamaño adulto con diseño poligonal, para cosplay o decoración.
+- [Cuchillo decorativo de colores](https://prismalabcr.com/p/cuchillo-decorativo/): Cuchillo de utilería en colores vivos, para coleccionar o cosplay.
