@@ -46,5 +46,6 @@ PRISMA.lista = [
   "juego-gonggi",
   "set-llaves-cerradura",
   "mascara-poligonal",
-  "cuchillo-decorativo"
+  "cuchillo-decorativo",
+  "esfera-dorada-alada"
 ];
