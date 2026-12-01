@@ -10,6 +10,7 @@
 PRISMA.lista = [
   "monitor-emg",
   "protesis-hallux",
+  "protesis-dedo-indice",
   "control-motores-protesis",
   "comunicador-eog",
   "detector-caidas",
