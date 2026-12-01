@@ -6,7 +6,6 @@ PRISMA.proyecto({
   titulo: "Nombre del proyecto",
   categoria: "Personal",            // "Personal" o "Universidad"
   fecha: "2025",
-  mes: 6,                           // mes del 1 al 12; en Universidad ordena de lo más reciente a lo más antiguo
   areas: ["Electrónica"],           // filtros de Universidad: Impresión 3D, Electrónica, Programación, Biomecánica, Control automático
   resumen: "Qué es y para qué sirve, en una o dos líneas.",
   contexto: [

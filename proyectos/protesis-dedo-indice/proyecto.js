@@ -5,7 +5,6 @@ PRISMA.proyecto({
   categoria: "Universidad",
   tipo: "Diseño 3D",
   fecha: "2024",
-  mes: 12,
   areas: ["Biomecánica", "Impresión 3D"],
   resumen: "Prótesis mecánica de dedo índice impresa en 3D, hecha de cinco piezas que encajan sin tornillos y se pueden reemplazar una por una si se dañan.",
   contexto: [

@@ -319,10 +319,9 @@ $('subfiltros').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || b.dataset.t === tipo) return;
   tipo = b.dataset.t; pintarLista();
 });
-/* Universidad va por fecha, de lo más reciente a lo más antiguo, con el año como separador */
+/* Universidad va por año, de lo más reciente a lo más antiguo, y dentro de cada año por orden alfabético */
 const anio = p => parseInt(String(p.fecha || '').match(/\d{4}/), 10) || 0;
-const cuando = p => anio(p) * 100 + (Number(p.mes) || 0);
-const porFecha = ps => ps.map((p, i) => [p, i]).sort((a, b) => cuando(b[0]) - cuando(a[0]) || a[1] - b[1]).map(x => x[0]);
+const porFecha = ps => [...ps].sort((a, b) => anio(b) - anio(a) || a.titulo.localeCompare(b.titulo, 'es', { sensitivity: 'base' }));
 
 /* Tarjetas: se muestran de a dos filas y el botón "Ver más" agrega las siguientes.
    Todas siguen enlazadas en el HTML de la página para Google. */

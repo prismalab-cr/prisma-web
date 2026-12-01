@@ -4,7 +4,6 @@ PRISMA.proyecto({
   titulo: "Prótesis biomecánica del hallux",
   categoria: "Universidad",
   fecha: "2025",
-  mes: 4,
   areas: ["Biomecánica"],
   resumen: "Prótesis modular del dedo gordo del pie para personas con amputación por diabetes, con análisis de cargas, planos y piezas diseñadas en CAD.",
   contexto: [

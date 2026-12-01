@@ -5,7 +5,6 @@ PRISMA.proyecto({
   categoria: "Universidad",
   tipo: "Electrónica",
   fecha: "2025",
-  mes: 3,
   areas: ["Electrónica"],
   resumen: "Prototipo que registra los movimientos de los ojos con electrooculografía para que personas con ELA puedan comunicarse sin mover el cuerpo.",
   contexto: [

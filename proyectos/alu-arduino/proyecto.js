@@ -5,7 +5,6 @@ PRISMA.proyecto({
   categoria: "Universidad",
   tipo: "Electrónica",
   fecha: "2025",
-  mes: 5,
   areas: ["Electrónica", "Programación"],
   resumen: "Unidad aritmético-lógica que suma, resta, multiplica y divide dos números de 4 bits ingresados con DIP switches y muestra el resultado en binario con LEDs.",
   contexto: [

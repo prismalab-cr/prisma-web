@@ -5,7 +5,6 @@ PRISMA.proyecto({
   categoria: "Universidad",
   tipo: "Electrónica",
   fecha: "2025",
-  mes: 7,
   areas: ["Electrónica"],
   resumen: "Alarma de luz con un fotorresistor, un transistor BC547 y un buzzer: suena cuando entra luz, simulada en Multisim y armada en protoboard.",
   contexto: [

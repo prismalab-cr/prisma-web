@@ -76,7 +76,6 @@ PRISMA.proyecto({
   categoria: "Universidad",
   tipo: "Control automático",
   fecha: "2025",
-  mes: 12,
   areas: ["Control automático", "Programación"],
   resumen: "Controlador difuso tipo Mamdani que ajusta la tasa de ultrafiltración según la presión arterial media para evitar la hipotensión durante la hemodiálisis, simulado en MATLAB y Simulink y comparado con un PID.",
   contexto: [
@@ -148,7 +147,6 @@ PRISMA.proyecto({
   categoria: "Universidad",
   tipo: "Control automático",
   fecha: "2025",
-  mes: 10,
   areas: ["Control automático", "Impresión 3D", "Electrónica"],
   resumen: "Prototipo impreso en 3D que muestra cómo se mueve el líquido entre el tronco, los brazos y las piernas durante la ultrafiltración, con su modelo matemático, función de transferencia y simulación en MATLAB y Simulink.",
   contexto: [
@@ -237,7 +235,6 @@ PRISMA.proyecto({
   titulo: "Monitor de actividad muscular EMG",
   categoria: "Universidad",
   fecha: "2026",
-  mes: 8,
   areas: ["Electrónica", "Impresión 3D", "Programación"],
   resumen: "Dispositivo portátil que mide la actividad eléctrica del músculo con electrodos de superficie y un ESP32, en una carcasa impresa en 3D.",
   contexto: [
@@ -302,7 +299,6 @@ PRISMA.proyecto({
   categoria: "Universidad",
   tipo: "Electrónica",
   fecha: "2025",
-  mes: 12,
   areas: ["Electrónica", "Programación"],
   resumen: "Medidor de pulso por fotopletismografía: un LED infrarrojo y un fototransistor detectan el latido, un LM358 amplifica la señal y un Arduino calcula los BPM y los muestra en una pantalla LCD.",
   contexto: [
@@ -355,7 +351,6 @@ PRISMA.proyecto({
   titulo: "Prótesis biomecánica del hallux",
   categoria: "Universidad",
   fecha: "2025",
-  mes: 4,
   areas: ["Biomecánica"],
   resumen: "Prótesis modular del dedo gordo del pie para personas con amputación por diabetes, con análisis de cargas, planos y piezas diseñadas en CAD.",
   contexto: [
@@ -416,7 +411,6 @@ PRISMA.proyecto({
   categoria: "Universidad",
   tipo: "Diseño 3D",
   fecha: "2024",
-  mes: 12,
   areas: ["Biomecánica", "Impresión 3D"],
   resumen: "Prótesis mecánica de dedo índice impresa en 3D, hecha de cinco piezas que encajan sin tornillos y se pueden reemplazar una por una si se dañan.",
   contexto: [
@@ -468,7 +462,6 @@ PRISMA.proyecto({
   categoria: "Universidad",
   tipo: "Dispositivo médico",
   fecha: "2024",
-  mes: 12,
   areas: ["Biomecánica", "Impresión 3D", "Electrónica"],
   resumen: "Prótesis externa impresa en 3D para quien perdió las falanges medial y distal del índice, movida por un motor y un cable, con su plan de registro, riesgos y calidad.",
   contexto: [
@@ -523,7 +516,6 @@ PRISMA.proyecto({
   categoria: "Universidad",
   tipo: "Electrónica",
   fecha: "2025",
-  mes: 8,
   areas: ["Electrónica", "Impresión 3D", "Programación"],
   resumen: "Circuito lógico que coordina cuatro motores de una línea de prótesis con reglas de seguridad y apagado global, simulado con compuertas y llevado a un panel con Arduino.",
   contexto: [
@@ -594,7 +586,6 @@ PRISMA.proyecto({
   categoria: "Universidad",
   tipo: "Electrónica",
   fecha: "2025",
-  mes: 3,
   areas: ["Electrónica"],
   resumen: "Prototipo que registra los movimientos de los ojos con electrooculografía para que personas con ELA puedan comunicarse sin mover el cuerpo.",
   contexto: [
@@ -642,7 +633,6 @@ PRISMA.proyecto({
   categoria: "Universidad",
   tipo: "Electrónica",
   fecha: "2025",
-  mes: 8,
   areas: ["Electrónica", "Programación"],
   resumen: "Detector de caídas con Arduino UNO para pacientes con problemas neuromusculares: alerta con LED y buzzer, pide confirmación y guarda el historial en la EEPROM.",
   contexto: [
@@ -695,7 +685,6 @@ PRISMA.proyecto({
   categoria: "Universidad",
   tipo: "Electrónica",
   fecha: "2025",
-  mes: 7,
   areas: ["Electrónica", "Programación"],
   resumen: "Sistema con Arduino UNO que vigila pulso, temperatura y respuesta galvánica de la piel, avisa cuando algo sale de rango y guarda cada evento en la EEPROM.",
   contexto: [
@@ -750,7 +739,6 @@ PRISMA.proyecto({
   categoria: "Universidad",
   tipo: "Electrónica",
   fecha: "2025",
-  mes: 6,
   areas: ["Electrónica", "Programación"],
   resumen: "Sistema con Arduino UNO que clasifica la temperatura corporal en hipotermia, normal o fiebre con LEDs y buzzer, y calcula el promedio de las últimas lecturas.",
   contexto: [
@@ -802,7 +790,6 @@ PRISMA.proyecto({
   categoria: "Universidad",
   tipo: "Electrónica",
   fecha: "2025",
-  mes: 5,
   areas: ["Electrónica", "Programación"],
   resumen: "Unidad aritmético-lógica que suma, resta, multiplica y divide dos números de 4 bits ingresados con DIP switches y muestra el resultado en binario con LEDs.",
   contexto: [
@@ -852,7 +839,6 @@ PRISMA.proyecto({
   categoria: "Universidad",
   tipo: "Electrónica",
   fecha: "2025",
-  mes: 7,
   areas: ["Electrónica"],
   resumen: "Alarma de luz con un fotorresistor, un transistor BC547 y un buzzer: suena cuando entra luz, simulada en Multisim y armada en protoboard.",
   contexto: [
@@ -897,7 +883,6 @@ PRISMA.proyecto({
   categoria: "Universidad",
   tipo: "Programación",
   fecha: "2024",
-  mes: 8,
   areas: ["Programación"],
   resumen: "Guía de 28 páginas para aprender Python desde cero: algoritmos, pseudocódigo, diagramas de flujo, variables, condiciones, funciones, listas, ciclos y manejo de errores. PDF gratis.",
   contexto: [

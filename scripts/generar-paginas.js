@@ -140,7 +140,7 @@ const waProducto = p => {
 const AREAS = ['Impresión 3D', 'Electrónica', 'Programación', 'Biomecánica', 'Control automático'];
 const areasDe = p => Array.isArray(p.areas) ? p.areas : p.tipo ? [p.tipo] : [];
 const anio = p => parseInt(String(p.fecha || '').match(/\d{4}/), 10) || 0;
-const porFecha = ps => ps.map((p, i) => [p, i]).sort((a, b) => (anio(b[0]) * 100 + (+b[0].mes || 0)) - (anio(a[0]) * 100 + (+a[0].mes || 0)) || a[1] - b[1]).map(x => x[0]);
+const porFecha = ps => [...ps].sort((a, b) => anio(b) - anio(a) || a.titulo.localeCompare(b.titulo, 'es', { sensitivity: 'base' }));
 const tarjeta = (p, i = 9, u = false) => {
   const f0 = (p.fotos || []).filter(fArch)[0], f = fArch(f0);
   const vid = (p.videos || []).map(v => yt(typeof v === 'string' ? v : v && v.url)).find(Boolean);
@@ -339,7 +339,7 @@ if (catalogo.length) {
   }
 }
 
-// Universidad: de lo más reciente a lo más antiguo, separado por año y con filtro por área
+// Universidad: por año (lo más reciente primero), en orden alfabético dentro de cada año y con filtro por área
 const universidadHtml = ps => {
   const orden = porFecha(ps), hay = AREAS.filter(a => orden.some(p => areasDe(p).includes(a)));
   const filtro = hay.length > 1 ? `<div class="subfiltros" role="group" aria-label="Área" id="u-areas">${['', ...hay].map(a => `<button type="button" data-t="${esc(a)}" aria-pressed="${!a}">${a ? esc(a) : 'Todo'}</button>`).join('')}</div>` : '';

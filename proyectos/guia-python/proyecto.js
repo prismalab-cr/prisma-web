@@ -5,7 +5,6 @@ PRISMA.proyecto({
   categoria: "Universidad",
   tipo: "Programación",
   fecha: "2024",
-  mes: 8,
   areas: ["Programación"],
   resumen: "Guía de 28 páginas para aprender Python desde cero: algoritmos, pseudocódigo, diagramas de flujo, variables, condiciones, funciones, listas, ciclos y manejo de errores. PDF gratis.",
   contexto: [

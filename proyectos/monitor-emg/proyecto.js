@@ -4,7 +4,6 @@ PRISMA.proyecto({
   titulo: "Monitor de actividad muscular EMG",
   categoria: "Universidad",
   fecha: "2026",
-  mes: 8,
   areas: ["Electrónica", "Impresión 3D", "Programación"],
   resumen: "Dispositivo portátil que mide la actividad eléctrica del músculo con electrodos de superficie y un ESP32, en una carcasa impresa en 3D.",
   contexto: [
