@@ -201,9 +201,11 @@ const pagina = ({ ruta, titulo, desc, imagen, imagenAlt, tipoOg = 'website', dat
 ${m ? `<meta property="og:image:secure_url" content="${esc(abs(im))}">\n<meta property="og:image:type" content="${m.tipo}">\n<meta property="og:image:width" content="${m.w}">\n<meta property="og:image:height" content="${m.h}">\n` : ''}<meta property="og:image:alt" content="${esc(imagenAlt || titulo)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="${esc(abs(im))}">
-<link rel="icon" href="/assets/logo-mark.svg" type="image/svg+xml">
-<link rel="icon" href="/assets/logo.png" type="image/png">
-<link rel="apple-touch-icon" href="/assets/logo.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="/assets/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0e0f10" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="/assets/fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
