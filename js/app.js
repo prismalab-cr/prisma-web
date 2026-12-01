@@ -317,13 +317,9 @@ $('subfiltros').addEventListener('click', e => {
   tipo = b.dataset.t; pintarLista();
 });
 
-function pintarLista() {
-  for (const b of $('filtros').querySelectorAll('button')) b.setAttribute('aria-selected', b.dataset.c === tab);
-  moverInd();
-  pintarTipos();
-  const vis = proyectos.filter(p => (tab === 'todo' || catDe(p) === tab) && (!tipo || p.tipo === tipo));
-  const cat = FILTROS.find(c => c.id === tab);
-  $('lista').innerHTML = vis.length ? vis.map((p, i) => {
+/* Tarjetas: se muestran de a dos filas y el botón "Ver más" agrega las siguientes.
+   Todas siguen enlazadas en el HTML de la página para Google. */
+const tarjeta = (p, i) => {
     const n = proyectos.indexOf(p) + 1, img = portada(p), cg = esCatalogo(p), wa = cg && waItem(p);
     const nombreCat = CATS.find(c => c.id === catDe(p)).nombre;
     const etiqueta = p.borrador ? 'Borrador' : cg ? (p.precio || 'Consultar precio') : tab === 'todo' ? nombreCat : (p.fecha || '');
@@ -338,8 +334,35 @@ function pintarLista() {
       </a>
       ${wa ? `<a class="btn wa small" href="${esc(wa)}" target="_blank" rel="noopener">Consultar por WhatsApp</a>` : ''}
     </article>`;
-  }).join('') : `<p class="empty">${tab === 'todo' ? 'Todavía no hay trabajos publicados.' : `Todavía no hay nada en ${esc(cat.nombre)}. Muy pronto.`}</p>`;
+  };
+let vis = [], mostrar = 0;
+const porTanda = () => {
+  const cols = getComputedStyle($('lista')).gridTemplateColumns.split(' ').filter(Boolean).length || 1;
+  return cols === 1 ? 6 : cols * 2;
+};
+const pintarMas = () => {
+  const quedan = vis.length - mostrar;
+  $('ver-mas').hidden = quedan <= 0;
+  $('ver-mas').textContent = `Ver más · ${quedan}`;
+};
+function pintarLista() {
+  for (const b of $('filtros').querySelectorAll('button')) b.setAttribute('aria-selected', b.dataset.c === tab);
+  moverInd();
+  pintarTipos();
+  vis = proyectos.filter(p => (tab === 'todo' || catDe(p) === tab) && (!tipo || p.tipo === tipo));
+  mostrar = Math.min(vis.length, porTanda());
+  const cat = FILTROS.find(c => c.id === tab);
+  $('lista').innerHTML = vis.length ? vis.slice(0, mostrar).map(tarjeta).join('') : `<p class="empty">${tab === 'todo' ? 'Todavía no hay trabajos publicados.' : `Todavía no hay nada en ${esc(cat.nombre)}. Muy pronto.`}</p>`;
+  pintarMas();
 }
+$('ver-mas').addEventListener('click', () => {
+  const desde = mostrar;
+  mostrar = Math.min(vis.length, mostrar + porTanda());
+  $('lista').insertAdjacentHTML('beforeend', vis.slice(desde, mostrar).map((p, i) => tarjeta(p, i + 3)).join(''));
+  pintarMas();
+  const primera = $('lista').children[desde];
+  if (primera) primera.querySelector('.open').focus({ preventScroll: true });
+});
 const elegir = id => { if (FILTROS.some(c => c.id === id)) { tab = id; pintarLista(); } };
 $('filtros').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || b.dataset.c === tab) return;

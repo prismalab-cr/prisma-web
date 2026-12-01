@@ -285,3 +285,7 @@ dialog h3{color:var(--mute);font-size:12px;font-weight:600;letter-spacing:.08em;
 .r blockquote::before{content:"“";display:block;font-size:40px;line-height:.6;color:var(--accent);margin-bottom:6px}
 .r figcaption{margin-top:auto;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px;color:var(--mute)}
 .r figcaption b{color:var(--ink);font-weight:600;width:100%}
+/* Las tarjetas fuera de pantalla no se dibujan hasta acercarse: menos trabajo al cargar */
+.card{content-visibility:auto;contain-intrinsic-size:auto 420px}
+.mas{display:flex;justify-content:center;margin-top:32px}
+.mas .btn{min-width:180px}
