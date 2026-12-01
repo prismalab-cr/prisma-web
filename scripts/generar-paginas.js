@@ -125,7 +125,9 @@ const tarjeta = (p, i = 9) => {
     `<div class="meta"><div class="row"><span>${codigo(p)}</span><span>${esc(etiqueta)}</span></div>` +
     `<h3>${esc(p.titulo)}</h3><p>${esc(p.resumen || '')}</p></div></a></article>`;
 };
-const rejilla = ps => `<div class="grid-p">${ps.map(tarjeta).join('\n')}</div>`;
+const rejilla = (ps, mas) => `<div class="grid-p"${mas && ps.length > mas ? ` data-mas="${mas}"` : ''}>${ps.map(tarjeta).join('\n')}</div>`;
+// "Ver más": muestra de a 12 tarjetas. Sin JavaScript (y para Google) se ven todas.
+const verMas = `<script>for(const g of document.querySelectorAll('.grid-p[data-mas]')){const c=[...g.children],n=+g.dataset.mas,w=document.createElement('div'),b=document.createElement('button');c.slice(n).forEach(x=>x.hidden=true);b.type='button';b.className='btn ghost';w.className='mas';w.append(b);g.after(w);const up=()=>{const q=c.filter(x=>x.hidden).length;b.textContent='Ver más · '+q;if(!q)w.remove()};up();b.onclick=()=>{const h=c.filter(x=>x.hidden);h.slice(0,n).forEach(x=>x.hidden=false);if(h[0])h[0].querySelector('a').focus({preventScroll:true});up()}}</script>`;
 
 const migas = items => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList',
   itemListElement: items.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: abs(u) })) });
@@ -193,7 +195,7 @@ ${datos.filter(Boolean).map(ld).join('\n')}
 ${cuerpo}
 </main>
 ${pie}
-${WA ? `<a class="fab" href="${esc(WA)}" target="_blank" rel="noopener" aria-label="Cotizar por WhatsApp">${waIcon}<span>Cotizar por WhatsApp</span></a>` : ''}
+${cuerpo.includes('data-mas=') ? verMas + '\n' : ''}${WA ? `<a class="fab" href="${esc(WA)}" target="_blank" rel="noopener" aria-label="Cotizar por WhatsApp">${waIcon}<span>Cotizar por WhatsApp</span></a>` : ''}
 </body>
 </html>
 `;
@@ -291,7 +293,7 @@ if (catalogo.length) {
   <h1>Catálogo de impresión 3D</h1>
   <p class="lead">Piezas impresas en 3D a pedido en Costa Rica: llaveros, figuras, decoración, soportes y juegos. Cada producto se hace cuando lo pides, así que puedes consultar colores y medidas por WhatsApp.</p>
 </div>
-<section class="band pg-list">${tiposNav(ruta)}${rejilla(catalogo)}</section>` }));
+<section class="band pg-list">${tiposNav(ruta)}${rejilla(catalogo, 12)}</section>` }));
   urls.push(base + ruta);
 
   for (const t of tiposHay) {
@@ -304,7 +306,7 @@ if (catalogo.length) {
   <h1>${esc(info.h1)}</h1>
   ${info.intro ? `<p class="lead">${esc(info.intro)}</p>` : ''}
 </div>
-<section class="band pg-list">${tiposNav(rt)}${rejilla(ps)}</section>` }));
+<section class="band pg-list">${tiposNav(rt)}${rejilla(ps, 12)}</section>` }));
     urls.push(base + rt);
   }
 }
@@ -320,7 +322,7 @@ if (proyectosTodos.length) {
   <h1>Proyectos de ingeniería e impresión 3D</h1>
   <p class="lead">Lo que diseño y fabrico fuera del catálogo: dispositivos de ingeniería biomédica de la universidad y piezas propias. Cuando se puede, dejo los archivos gratis para que los imprimas.</p>
 </div>
-${grupos.map(([n, ps]) => `<section class="band pg-list"><h2 class="h-sec">${n}</h2>${rejilla(ps)}</section>`).join('\n')}` }));
+${grupos.map(([n, ps]) => `<section class="band pg-list"><h2 class="h-sec">${n}</h2>${rejilla(ps, 12)}</section>`).join('\n')}` }));
   urls.push(base + ruta);
 }
 
