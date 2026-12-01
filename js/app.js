@@ -421,6 +421,8 @@ function abrir(slug) {
   $('f-contexto').closest('section').hidden = !(p.contexto || []).length;
   const comp = p.componentes || [];
   $('f-comp').innerHTML = comp.map(c => `<li>${c && typeof c === 'object' ? `<div><b>${esc(c.nombre)}</b>${c.funcion ? `<span>${esc(c.funcion)}</span>` : ''}</div>` : esc(c)}</li>`).join('');
+  const rt = resTitulo(p);
+  $('f-res-wrap').hidden = !rt; $('f-res-t').textContent = rt; $('f-res').innerHTML = rt ? resultadosHtml(p) : '';
   mostrarCodigo(p);
   $('f-comp-wrap').hidden = !comp.length;
   const fl = p.archivos || [], ln = (p.enlaces || []).filter(e => e && /^https:\/\//.test(e.url || ''));
@@ -438,10 +440,19 @@ function abrir(slug) {
 }
 /* Código: se descarga solo al abrir la ficha y se guarda para la próxima vez */
 const textos = new Map();
-const resaltar = t => { let o = '', i = 0;
-  t.replace(/("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|(^[ \t]*#\w+)/gm, (m, str, com, dir, off) => {
+// MATLAB (.m) comenta con %; Arduino y C con // y /* */
+const RX_C = /("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|(^[ \t]*#\w+)/gm;
+const RX_M = /("[^"\n]*")|(%[^\n]*)/gm;
+const resaltar = (t, a = '') => { let o = '', i = 0;
+  t.replace(/\.m$/i.test(a) ? RX_M : RX_C, (m, str, com, dir, off) => {
     o += esc(t.slice(i, off)) + `<span class="${str ? 'k-s' : com ? 'k-c' : 'k-d'}">${esc(m)}</span>`; i = off + m.length; return m; });
   return o + esc(t.slice(i)); };
+// Logros (lista) y comparación (tabla { titulo, columnas, filas, nota })
+const resTitulo = p => { const l = (p.logros || []).filter(Boolean).length, c = ((p.comparacion || {}).filas || []).length; return l && c ? 'Logros y comparación' : l ? 'Logros' : c ? 'Comparación' : ''; };
+const resultadosHtml = p => {
+  const l = (p.logros || []).filter(Boolean), c = p.comparacion || {}, fl = (c.filas || []).filter(f => Array.isArray(f));
+  const tabla = fl.length ? `<figure class="cmp">${c.titulo ? `<figcaption>${esc(c.titulo)}</figcaption>` : ''}<div class="cmp-s" tabindex="0"><table>${(c.columnas || []).length ? `<thead><tr>${c.columnas.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>` : ''}<tbody>${fl.map(f => `<tr>${f.map((v, i) => i ? `<td>${esc(v)}</td>` : `<th scope="row">${esc(v)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>${c.nota ? `<p class="code-nota">${esc(c.nota)}</p>` : ''}</figure>` : '';
+  return l.length || tabla ? `<div class="res">${l.length ? `<ul class="logros">${l.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${tabla}</div>` : ''; };
 function mostrarCodigo(p) {
   const cs = (p.codigo || []).filter(c => c && c.archivo), box = $('f-src');
   $('f-src-wrap').hidden = !cs.length; box.innerHTML = '';
@@ -456,7 +467,7 @@ function mostrarCodigo(p) {
     box.innerHTML = rs.map(([c, u, t]) => {
       const txt = t == null ? null : t.replace(/\r\n?/g, '\n').replace(/\s+$/, '');
       return `${c.nota ? `<p class="code-nota">${esc(c.nota)}</p>` : ''}<figure class="code-b"><figcaption><span><b>${esc(c.archivo)}</b>${c.titulo ? ` · ${esc(c.titulo)}` : ''}${txt ? ` · ${txt.split('\n').length} líneas` : ''}</span><a href="${esc(u)}" download>Descargar</a></figcaption>` +
-        (txt ? `<pre tabindex="0"><code>${resaltar(txt)}</code></pre>` : '<p class="code-nota">No se pudo cargar el código. Usa el botón Descargar.</p>') + '</figure>';
+        (txt ? `<pre tabindex="0"><code>${resaltar(txt, c.archivo)}</code></pre>` : '<p class="code-nota">No se pudo cargar el código. Usa el botón Descargar.</p>') + '</figure>';
     }).join('');
   });
 }

@@ -51,15 +51,24 @@ const abs = r => /^https?:/.test(r) ? r : base + r;
 // Componentes: texto simple o { nombre, funcion }
 const compHtml = c => c && typeof c === 'object' ? `<div><b>${esc(c.nombre)}</b>${c.funcion ? `<span>${esc(c.funcion)}</span>` : ''}</div>` : esc(c);
 // Código: se lee de proyectos/<carpeta>/codigo/ y se colorean comentarios, textos y #include
-const resaltar = t => { let o = '', i = 0;
-  t.replace(/("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|(^[ \t]*#\w+)/gm, (m, str, com, dir, off) => {
+// MATLAB (.m) comenta con %; Arduino y C con // y /* */
+const RX_C = /("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|(^[ \t]*#\w+)/gm;
+const RX_M = /("[^"\n]*")|(%[^\n]*)/gm;
+const resaltar = (t, a = '') => { let o = '', i = 0;
+  t.replace(/\.m$/i.test(a) ? RX_M : RX_C, (m, str, com, dir, off) => {
     o += esc(t.slice(i, off)) + `<span class="${str ? 'k-s' : com ? 'k-c' : 'k-d'}">${esc(m)}</span>`; i = off + m.length; return m; });
   return o + esc(t.slice(i)); };
+// Logros (lista) y comparación (tabla { titulo, columnas, filas, nota })
+const resTitulo = p => { const l = (p.logros || []).filter(Boolean).length, c = ((p.comparacion || {}).filas || []).length; return l && c ? 'Logros y comparación' : l ? 'Logros' : c ? 'Comparación' : ''; };
+const resultadosHtml = p => {
+  const l = (p.logros || []).filter(Boolean), c = p.comparacion || {}, fl = (c.filas || []).filter(f => Array.isArray(f));
+  const tabla = fl.length ? `<figure class="cmp">${c.titulo ? `<figcaption>${esc(c.titulo)}</figcaption>` : ''}<div class="cmp-s" tabindex="0"><table>${(c.columnas || []).length ? `<thead><tr>${c.columnas.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>` : ''}<tbody>${fl.map(f => `<tr>${f.map((v, i) => i ? `<td>${esc(v)}</td>` : `<th scope="row">${esc(v)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>${c.nota ? `<p class="code-nota">${esc(c.nota)}</p>` : ''}</figure>` : '';
+  return l.length || tabla ? `<div class="res">${l.length ? `<ul class="logros">${l.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${tabla}</div>` : ''; };
 const bloquesCodigo = p => (p.codigo || []).filter(c => c && c.archivo).map(c => {
   const f = path.join(raiz, 'proyectos', p.slug, 'codigo', c.archivo);
   if (!fs.existsSync(f)) { console.warn(`Falta proyectos/${p.slug}/codigo/${c.archivo}`); return ''; }
   const txt = fs.readFileSync(f, 'utf8').replace(/\r\n?/g, '\n').replace(/\s+$/, '');
-  return `${c.nota ? `<p class="code-nota">${esc(c.nota)}</p>` : ''}<figure class="code-b"><figcaption><span><b>${esc(c.archivo)}</b>${c.titulo ? ` · ${esc(c.titulo)}` : ''} · ${txt.split('\n').length} líneas</span><a href="/proyectos/${p.slug}/codigo/${encodeURIComponent(c.archivo)}" download>Descargar</a></figcaption><pre tabindex="0"><code>${resaltar(txt)}</code></pre></figure>`;
+  return `${c.nota ? `<p class="code-nota">${esc(c.nota)}</p>` : ''}<figure class="code-b"><figcaption><span><b>${esc(c.archivo)}</b>${c.titulo ? ` · ${esc(c.titulo)}` : ''} · ${txt.split('\n').length} líneas</span><a href="/proyectos/${p.slug}/codigo/${encodeURIComponent(c.archivo)}" download>Descargar</a></figcaption><pre tabindex="0"><code>${resaltar(txt, c.archivo)}</code></pre></figure>`;
 }).join('');
 
 // Tamaño de una foto JPG, PNG o WEBP (para que el navegador reserve el espacio y LinkedIn/WhatsApp sepan mostrarla)
@@ -282,6 +291,7 @@ ${(p.contexto || []).length || (p.componentes || []).length ? `<section class="b
   ${(p.contexto || []).length ? `<div><h2 class="h-sec">${cg ? 'Detalles' : 'Contexto'}</h2><div class="prose">${p.contexto.map(t => `<p>${esc(t)}</p>`).join('')}</div></div>` : ''}
   ${(p.componentes || []).length ? `<div><h2 class="h-sec">Componentes</h2><ol class="bom">${p.componentes.map(c => `<li>${compHtml(c)}</li>`).join('')}</ol></div>` : ''}
 </section>` : ''}
+${resTitulo(p) ? `<section class="band pg-sec"><h2 class="h-sec">${resTitulo(p)}</h2>${resultadosHtml(p)}</section>` : ''}
 ${codigoHtml ? `<section class="band pg-sec"><h2 class="h-sec">Código</h2><div class="codigo">${codigoHtml}</div></section>` : ''}
 ${vids.length ? `<section class="band pg-sec"><h2 class="h-sec">Videos</h2><div class="videos">${vids.map(v => `<figure class="vid"><a class="frame play" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener" aria-label="Ver ${esc(v.titulo || 'el video')} en YouTube"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="pbtn" aria-hidden="true"></span></a>${v.titulo || v.descripcion ? `<figcaption>${v.titulo ? `<b>${esc(v.titulo)}</b>` : ''}${v.descripcion ? `<span>${esc(v.descripcion)}</span>` : ''}</figcaption>` : ''}</figure>`).join('')}</div></section>` : ''}
 ${relacionados.length ? `<section class="band pg-sec tint"><div class="sec-head"><h2>${cg ? (porTipo ? `Más ${esc(tipo.toLowerCase())}` : 'Más del catálogo') : 'Otros proyectos'}</h2><a class="more" href="${cg ? (porTipo ? tipoUrl(tipo) : '/catalogo/') : '/proyectos/'}">Ver todo${flecha}</a></div>${rejilla(relacionados)}</section>` : ''}`;

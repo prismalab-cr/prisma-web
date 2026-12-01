@@ -70,7 +70,9 @@
 
 ## Proyectos
 
+- [Lógica difusa para la estabilidad hemodinámica en hemodiálisis](https://prismalabcr.com/p/logica-difusa-hemodialisis/): Controlador difuso tipo Mamdani que ajusta la tasa de ultrafiltración según la presión arterial media para evitar la hipotensión durante la hemodiálisis, simulado en MATLAB y Simulink y comparado con un PID.
 - [Monitor de actividad muscular EMG](https://prismalabcr.com/p/monitor-emg/): Dispositivo portátil que mide la actividad eléctrica del músculo con electrodos de superficie y un ESP32, en una carcasa impresa en 3D.
+- [Medidor de frecuencia cardíaca con LM358 y Arduino](https://prismalabcr.com/p/medidor-frecuencia-cardiaca/): Medidor de pulso por fotopletismografía: un LED infrarrojo y un fototransistor detectan el latido, un LM358 amplifica la señal y un Arduino calcula los BPM y los muestra en una pantalla LCD.
 - [Prótesis biomecánica del hallux](https://prismalabcr.com/p/protesis-hallux/): Prótesis modular del dedo gordo del pie para personas con amputación por diabetes, con análisis de cargas, planos y piezas diseñadas en CAD.
 - [Prótesis modular de dedo índice](https://prismalabcr.com/p/protesis-dedo-indice/): Prótesis mecánica de dedo índice impresa en 3D, hecha de cinco piezas que encajan sin tornillos y se pueden reemplazar una por una si se dañan.
 - [Phalan-MD, prótesis de falange del índice](https://prismalabcr.com/p/phalan-md/): Prótesis externa impresa en 3D para quien perdió las falanges medial y distal del índice, movida por un motor y un cable, con su plan de registro, riesgos y calidad.
