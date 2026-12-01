@@ -72,4 +72,10 @@
 
 - [Monitor de actividad muscular EMG](https://prismalabcr.com/p/monitor-emg/): Dispositivo portátil que mide la actividad eléctrica del músculo con electrodos de superficie y un ESP32, en una carcasa impresa en 3D.
 - [Prótesis biomecánica del hallux](https://prismalabcr.com/p/protesis-hallux/): Prótesis modular del dedo gordo del pie para personas con amputación por diabetes, con análisis de cargas, planos y piezas diseñadas en CAD.
+- [Comunicador por movimiento ocular (EOG)](https://prismalabcr.com/p/comunicador-eog/): Prototipo que registra los movimientos de los ojos con electrooculografía para que personas con ELA puedan comunicarse sin mover el cuerpo.
+- [Detector de caídas con pantalla LCD](https://prismalabcr.com/p/detector-caidas/): Detector de caídas con Arduino UNO para pacientes con problemas neuromusculares: alerta con LED y buzzer, pide confirmación y guarda el historial en la EEPROM.
+- [Recordatorio de medicamentos por signos vitales](https://prismalabcr.com/p/recordatorio-medicamentos/): Sistema con Arduino UNO que vigila pulso, temperatura y respuesta galvánica de la piel, avisa cuando algo sale de rango y guarda cada evento en la EEPROM.
+- [Monitor de temperatura corporal](https://prismalabcr.com/p/monitor-temperatura-corporal/): Sistema con Arduino UNO que clasifica la temperatura corporal en hipotermia, normal o fiebre con LEDs y buzzer, y calcula el promedio de las últimas lecturas.
+- [ALU de 4 bits con Arduino UNO](https://prismalabcr.com/p/alu-arduino/): Unidad aritmético-lógica que suma, resta, multiplica y divide dos números de 4 bits ingresados con DIP switches y muestra el resultado en binario con LEDs.
+- [Alarma con fotorresistor (LDR)](https://prismalabcr.com/p/alarma-luz-ldr/): Alarma de luz con un fotorresistor, un transistor BC547 y un buzzer: suena cuando entra luz, simulada en Multisim y armada en protoboard.
 - [Emblema de reemplazo Nissan Frontier](https://prismalabcr.com/p/emblema-nissan/): Réplica del emblema de una Nissan Frontier, modelada en Fusion 360 e impresa en 3D para reponer el original.

@@ -48,6 +48,19 @@ const fotoRel = (p, f) => `/proyectos/${p.slug}/fotos/${encodeURIComponent(f)}`;
 const miniRel = (p, f) => /\.webp$/i.test(f) && fs.existsSync(path.join(raiz, 'proyectos', p.slug, 'fotos', 'mini', f))
   ? `/proyectos/${p.slug}/fotos/mini/${encodeURIComponent(f)}` : fotoRel(p, f);
 const abs = r => /^https?:/.test(r) ? r : base + r;
+// Componentes: texto simple o { nombre, funcion }
+const compHtml = c => c && typeof c === 'object' ? `<div><b>${esc(c.nombre)}</b>${c.funcion ? `<span>${esc(c.funcion)}</span>` : ''}</div>` : esc(c);
+// Código: se lee de proyectos/<carpeta>/codigo/ y se colorean comentarios, textos y #include
+const resaltar = t => { let o = '', i = 0;
+  t.replace(/("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|(^[ \t]*#\w+)/gm, (m, str, com, dir, off) => {
+    o += esc(t.slice(i, off)) + `<span class="${str ? 'k-s' : com ? 'k-c' : 'k-d'}">${esc(m)}</span>`; i = off + m.length; return m; });
+  return o + esc(t.slice(i)); };
+const bloquesCodigo = p => (p.codigo || []).filter(c => c && c.archivo).map(c => {
+  const f = path.join(raiz, 'proyectos', p.slug, 'codigo', c.archivo);
+  if (!fs.existsSync(f)) { console.warn(`Falta proyectos/${p.slug}/codigo/${c.archivo}`); return ''; }
+  const txt = fs.readFileSync(f, 'utf8').replace(/\r\n?/g, '\n').replace(/\s+$/, '');
+  return `${c.nota ? `<p class="code-nota">${esc(c.nota)}</p>` : ''}<figure class="code-b"><figcaption><span><b>${esc(c.archivo)}</b>${c.titulo ? ` · ${esc(c.titulo)}` : ''} · ${txt.split('\n').length} líneas</span><a href="/proyectos/${p.slug}/codigo/${encodeURIComponent(c.archivo)}" download>Descargar</a></figcaption><pre tabindex="0"><code>${resaltar(txt)}</code></pre></figure>`;
+}).join('');
 
 // Tamaño de una foto JPG, PNG o WEBP (para que el navegador reserve el espacio y LinkedIn/WhatsApp sepan mostrarla)
 const medidas = archivo => { try {
@@ -250,12 +263,13 @@ for (const p of lista) {
   const relacion = cg ? catalogo.filter(q => q !== p && (!tipo || q.tipo === tipo)) : proyectosTodos.filter(q => q !== p);
   const porTipo = cg && tipo && relacion.length >= 2;
   const relacionados = (relacion.length >= 2 ? relacion : (cg ? catalogo : lista).filter(q => q !== p)).slice(0, 4);
+  const codigoHtml = bloquesCodigo(p);
   const enlaces = `${p.makerworld ? `<a class="btn ghost" href="${esc(p.makerworld)}" target="_blank" rel="noopener">Ver en MakerWorld</a>` : ''}`;
   const cuerpo = `<div class="band pg-top">${migasHtml(camino)}</div>
 <article class="band prod">
   <div class="pm">${principal}${resto ? `<div class="pm-more">${resto}</div>` : ''}</div>
   <div class="pi">
-    <p class="kicker"><span>${codigo(p)}</span><span>${esc(cg ? 'Catálogo' : catNombre(p))}</span>${tipo ? `<span>${esc(tipo)}</span>` : p.fecha ? `<span>${esc(p.fecha)}</span>` : ''}</p>
+    <p class="kicker"><span>${codigo(p)}</span><span>${esc(cg ? 'Catálogo' : catNombre(p))}</span>${tipo ? `<span>${esc(tipo)}</span>` : `${p.tipo ? `<span>${esc(p.tipo)}</span>` : ''}${p.fecha ? `<span>${esc(p.fecha)}</span>` : ''}`}</p>
     <h1>${esc(p.titulo)}</h1>
     ${p.resumen ? `<p class="lead">${esc(p.resumen)}</p>` : ''}
     ${cg ? `<div class="consulta${p.precio || p.hechoPor ? '' : ' solo'}">${p.precio ? `<strong>${esc(p.precio)}</strong>` : ''}${p.hechoPor ? `<span>Hecho por ${esc(p.hechoPor)}</span>` : ''}${wa ? `<a class="btn wa" href="${esc(wa)}" target="_blank" rel="noopener">Consultar por WhatsApp</a>` : ''}</div>`
@@ -266,8 +280,9 @@ for (const p of lista) {
 </article>
 ${(p.contexto || []).length || (p.componentes || []).length ? `<section class="band pg-cols">
   ${(p.contexto || []).length ? `<div><h2 class="h-sec">${cg ? 'Detalles' : 'Contexto'}</h2><div class="prose">${p.contexto.map(t => `<p>${esc(t)}</p>`).join('')}</div></div>` : ''}
-  ${(p.componentes || []).length ? `<div><h2 class="h-sec">Componentes</h2><ol class="bom">${p.componentes.map(c => `<li>${esc(c)}</li>`).join('')}</ol></div>` : ''}
+  ${(p.componentes || []).length ? `<div><h2 class="h-sec">Componentes</h2><ol class="bom">${p.componentes.map(c => `<li>${compHtml(c)}</li>`).join('')}</ol></div>` : ''}
 </section>` : ''}
+${codigoHtml ? `<section class="band pg-sec"><h2 class="h-sec">Código</h2><div class="codigo">${codigoHtml}</div></section>` : ''}
 ${vids.length ? `<section class="band pg-sec"><h2 class="h-sec">Videos</h2><div class="videos">${vids.map(v => `<figure class="vid"><a class="frame play" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener" aria-label="Ver ${esc(v.titulo || 'el video')} en YouTube"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="pbtn" aria-hidden="true"></span></a>${v.titulo || v.descripcion ? `<figcaption>${v.titulo ? `<b>${esc(v.titulo)}</b>` : ''}${v.descripcion ? `<span>${esc(v.descripcion)}</span>` : ''}</figcaption>` : ''}</figure>`).join('')}</div></section>` : ''}
 ${relacionados.length ? `<section class="band pg-sec tint"><div class="sec-head"><h2>${cg ? (porTipo ? `Más ${esc(tipo.toLowerCase())}` : 'Más del catálogo') : 'Otros proyectos'}</h2><a class="more" href="${cg ? (porTipo ? tipoUrl(tipo) : '/catalogo/') : '/proyectos/'}">Ver todo${flecha}</a></div>${rejilla(relacionados)}</section>` : ''}`;
   escribir(ruta, pagina({ ruta, titulo, desc, imagen, imagenAlt: f0 ? fTexto(fotos[0], p) : p.titulo, tipoOg: cg ? 'product' : 'article', datos: [datos, migas(camino)], cuerpo, actual: cg ? '/catalogo/' : '/proyectos/' }));

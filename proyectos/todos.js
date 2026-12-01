@@ -12,6 +12,12 @@
 PRISMA.lista = [
   "monitor-emg",
   "protesis-hallux",
+  "comunicador-eog",
+  "detector-caidas",
+  "recordatorio-medicamentos",
+  "monitor-temperatura-corporal",
+  "alu-arduino",
+  "alarma-luz-ldr",
   "emblema-nissan",
   "craneo-anatomico",
   "craneo-minimalista",
@@ -172,6 +178,297 @@ PRISMA.proyecto({
     { foto: "fuerzas-maximas.webp", texto: "Diagrama de cuerpo libre con los valores máximos" },
     { foto: "distribucion-cargas.webp", texto: "Distribución de cargas sobre la prótesis" }
   ]
+});
+
+;
+PRISMA._carpeta = "comunicador-eog";
+/* Sistema de comunicación por electrooculografía (EOG)
+   Proyecto final del Laboratorio de Fisiología Molecular y Celular (ULACIT, marzo 2025). */
+PRISMA.proyecto({
+  titulo: "Comunicador por movimiento ocular (EOG)",
+  categoria: "Universidad",
+  tipo: "Electrónica",
+  fecha: "2025",
+  resumen: "Prototipo que registra los movimientos de los ojos con electrooculografía para que personas con ELA puedan comunicarse sin mover el cuerpo.",
+  contexto: [
+    "La esclerosis lateral amiotrófica (ELA) daña las neuronas motoras y, con el tiempo, quita la capacidad de hablar y de moverse. En la mayoría de los casos la persona conserva el control de los ojos, y este proyecto aprovecha eso.",
+    "La electrooculografía mide el potencial eléctrico entre la córnea y la retina. Con electrodos junto a los ojos, cada mirada a un lado produce un cambio de voltaje que se puede leer. La meta es que la persona elija letras, palabras o símbolos en una interfaz digital.",
+    "El circuito tiene cinco etapas. Primero un amplificador de instrumentación capta la pequeña diferencia de potencial entre los electrodos. Luego un filtro pasa altas de 5 Hz quita el voltaje constante y estabiliza la línea base, y un pasa bajas de 10 Hz quita el ruido de alta frecuencia; ambos llevan una etapa de ganancia.",
+    "Después, un filtro de muesca elimina los 60 Hz de la red eléctrica, un sumador inversor sube la señal a un rango positivo para no dañar el Arduino, y un seguidor inversor la vuelve a poner en su sentido original. El Arduino lee el resultado y lo grafica.",
+    "En las pruebas la señal tenía ruido eléctrico y muscular, pero los patrones eran claros: mirar a la derecha da un pico positivo, mirar a la izquierda un pico negativo y la mirada fija deja la señal estable. Eso basta para una interfaz de «sí» o «no» o para navegar un menú.",
+    "El circuito se basó en un modelo de Tinkercad de P4H Bionics. Proyecto en equipo de cinco estudiantes; es un prototipo académico y no un dispositivo médico."
+  ],
+  componentes: [
+    { nombre: "Electrodos de superficie (3)", funcion: "Dos junto a los ojos (izquierdo y derecho) captan la señal y uno en la frente sirve de referencia." },
+    { nombre: "Amplificadores operacionales TL084 (2)", funcion: "Forman el amplificador de instrumentación, los filtros, el sumador y el seguidor." },
+    { nombre: "Baterías de 9 V (2)", funcion: "Alimentan los amplificadores, sin conexión a la red eléctrica." },
+    { nombre: "Resistencias", funcion: "Fijan la ganancia y las frecuencias de corte de cada etapa." },
+    { nombre: "Capacitores", funcion: "Forman los filtros pasa altas, pasa bajas y de muesca." },
+    { nombre: "Diodo", funcion: "Forma parte de las etapas finales que acondicionan la señal." },
+    { nombre: "Placa compatible con Arduino UNO", funcion: "Lee la señal analógica en A0 y la grafica en la computadora." },
+    { nombre: "Protoboard y cables", funcion: "Conectan el circuito sin soldar." }
+  ],
+  especificaciones: {
+    "Curso": "Laboratorio de Fisiología Molecular y Celular, ULACIT",
+    "Señal": "Electrooculografía (EOG)",
+    "Filtros": "Pasa altas 5 Hz, pasa bajas 10 Hz y muesca 60 Hz",
+    "Amplificadores": "2 × TL084",
+    "Alimentación": "2 × 9 V",
+    "Lectura": "Arduino, entrada analógica A0",
+    "Equipo": "5 estudiantes"
+  },
+  fotos: [
+    { foto: "circuito-protoboard.webp", texto: "Circuito EOG en protoboard junto a la placa compatible con Arduino" },
+    { foto: "prueba-eog.webp", texto: "Prueba con electrodos en el rostro y la señal en la computadora (rostro difuminado)" },
+    { foto: "senal-eog.webp", texto: "Señal EOG graficada: los picos marcan las miradas a la derecha y a la izquierda" }
+  ],
+  videos: [],
+  archivos: []
+});
+
+;
+PRISMA._carpeta = "detector-caidas";
+/* Detector de caídas para pacientes con problemas neuromusculares
+   Taller práctico 4 de Microprocesadores (ULACIT, Ingeniería Biomédica, 2025). */
+PRISMA.proyecto({
+  titulo: "Detector de caídas con pantalla LCD",
+  categoria: "Universidad",
+  tipo: "Electrónica",
+  fecha: "2025",
+  resumen: "Detector de caídas con Arduino UNO para pacientes con problemas neuromusculares: alerta con LED y buzzer, pide confirmación y guarda el historial en la EEPROM.",
+  contexto: [
+    "Taller práctico del curso de Microprocesadores. El sistema final usaría un acelerómetro; en el prototipo un potenciómetro simula la señal de caída.",
+    "Si la lectura pasa de 800 y se mantiene así medio segundo, el sistema lo toma como una caída: enciende el LED y el buzzer y en la pantalla aparece «Posible caída! Confirma con OK».",
+    "Si la persona presiona OK dentro de un segundo, el evento se guarda como «Todo en orden». Si no responde, se guarda como estado MAL para que alguien la revise.",
+    "Cada evento guarda el tiempo desde el arranque y su estado. La EEPROM funciona como un buffer circular de 20 eventos con un encabezado que lleva el índice y la cantidad, así siempre quedan los más recientes aunque se vaya la luz.",
+    "Una pantalla LCD de 16×2 con I2C muestra los mensajes en tiempo real, y el segundo botón recorre el historial del más antiguo al más reciente. Trabajo en equipo de tres estudiantes."
+  ],
+  componentes: [
+    { nombre: "Arduino UNO", funcion: "Detecta la caída, controla las alertas y guarda los eventos." },
+    { nombre: "Potenciómetro (A0)", funcion: "Simula la señal del acelerómetro que indicaría una caída." },
+    { nombre: "Pantalla LCD 16×2 con módulo I2C", funcion: "Muestra el estado y el historial de eventos." },
+    { nombre: "Buzzer (D2)", funcion: "Alarma sonora cuando se detecta una caída." },
+    { nombre: "LED (D3)", funcion: "Alarma visual mientras el evento está activo." },
+    { nombre: "Botón OK (D4)", funcion: "La persona confirma que está bien." },
+    { nombre: "Botón historial (D5)", funcion: "Muestra los eventos guardados en la pantalla y en el monitor serial." },
+    { nombre: "Resistencias", funcion: "Limitan la corriente del LED y fijan el nivel de los botones." },
+    { nombre: "Protoboard y cables", funcion: "Conectan el circuito sin soldar." }
+  ],
+  especificaciones: {
+    "Curso": "Microprocesadores, ULACIT",
+    "Placa": "Arduino UNO",
+    "Detección": "Lectura mayor a 800 durante 0,5 s",
+    "Tiempo de respuesta": "1 s para confirmar",
+    "Memoria": "EEPROM, buffer circular de 20 eventos",
+    "Pantalla": "LCD 16×2 por I2C",
+    "Lenguaje": "C++ (Arduino)"
+  },
+  fotos: [
+    { foto: "posible-caida.webp", texto: "La pantalla pide confirmar con OK después de detectar una posible caída" },
+    { foto: "sistema-listo.webp", texto: "Pantalla de inicio: sistema listo" },
+    { foto: "todo-en-orden.webp", texto: "Caída confirmada a tiempo: todo en orden" },
+    { foto: "no-respondio.webp", texto: "Sin respuesta a tiempo: el evento queda en estado MAL" },
+    { foto: "evento-mal.webp", texto: "Historial de la EEPROM mostrando el evento 19 en estado MAL" }
+  ],
+  codigo: [
+    { archivo: "detector-caidas.ino", titulo: "Estructura del programa", nota: "El informe solo incluye partes del código. Aquí está lo que aparece; las funciones marcadas con { ... } se explican en el informe pero su contenido no se publicó." }
+  ],
+  videos: [],
+  archivos: []
+});
+
+;
+PRISMA._carpeta = "recordatorio-medicamentos";
+/* Recordatorio de medicamentos según condiciones fisiológicas
+   Taller práctico 3 de Microprocesadores (ULACIT, Ingeniería Biomédica, 2025). */
+PRISMA.proyecto({
+  titulo: "Recordatorio de medicamentos por signos vitales",
+  categoria: "Universidad",
+  tipo: "Electrónica",
+  fecha: "2025",
+  resumen: "Sistema con Arduino UNO que vigila pulso, temperatura y respuesta galvánica de la piel, avisa cuando algo sale de rango y guarda cada evento en la EEPROM.",
+  contexto: [
+    "Taller práctico del curso de Microprocesadores. La idea es recordarle a la persona que tome su medicamento cuando el cuerpo muestra una condición anómala.",
+    "Se simulan tres señales: dos potenciómetros hacen de frecuencia cardíaca y temperatura, y una fotorresistencia hace de respuesta galvánica de la piel (GSP).",
+    "Cada 0,5 segundos el programa revisa los rangos: fiebre por encima de 38,0 °C, pulso menor a 50 o mayor a 100 ppm, y estrés cuando la GSP baja de 400. Cada condición tiene su LED y cualquiera de ellas enciende el buzzer.",
+    "Con tres botones la persona confirma la alarma, la ignora o consulta el historial en el monitor serial. Cada evento guarda su tipo, los valores de pulso, temperatura y GSP, y si se confirmó o se ignoró.",
+    "Los eventos se guardan en la EEPROM, así que se conservan aunque el Arduino se reinicie. Caben 20; al llegar al límite se vuelve a escribir desde el inicio. El código usa dos clases, Evento y SistemaMonitoreo. Trabajo en equipo de tres estudiantes."
+  ],
+  componentes: [
+    { nombre: "Arduino UNO", funcion: "Lee las señales, decide las alarmas y guarda los eventos en su EEPROM." },
+    { nombre: "Potenciómetro de pulso (A0)", funcion: "Simula la frecuencia cardíaca, de 1 a 200 ppm." },
+    { nombre: "Potenciómetro de temperatura (A1)", funcion: "Simula la temperatura corporal, de 35,0 a 42,0 °C." },
+    { nombre: "Fotorresistencia (A2)", funcion: "Simula la respuesta galvánica de la piel (GSP)." },
+    { nombre: "LED de pulso (D3)", funcion: "Se enciende con el pulso fuera de rango." },
+    { nombre: "LED de temperatura (D4)", funcion: "Se enciende con fiebre." },
+    { nombre: "LED de GSP (D5)", funcion: "Se enciende con estrés." },
+    { nombre: "Buzzer (D6)", funcion: "Alarma sonora mientras alguna señal esté fuera de rango." },
+    { nombre: "Botón confirmar (D7)", funcion: "Guarda la alarma como confirmada." },
+    { nombre: "Botón ignorar (D8)", funcion: "Guarda la alarma como ignorada." },
+    { nombre: "Botón mostrar (D9)", funcion: "Imprime los eventos guardados en el monitor serial." },
+    { nombre: "Resistencias", funcion: "Limitan la corriente de los LEDs y forman el divisor de la fotorresistencia." },
+    { nombre: "Protoboard y cables", funcion: "Conectan el circuito sin soldar." }
+  ],
+  especificaciones: {
+    "Curso": "Microprocesadores, ULACIT",
+    "Placa": "Arduino UNO",
+    "Señales": "Pulso, temperatura y GSP (simuladas)",
+    "Revisión": "Cada 0,5 s",
+    "Memoria": "EEPROM, 20 eventos de 8 bytes",
+    "Simulación": "Tinkercad",
+    "Lenguaje": "C++ (Arduino), con clases"
+  },
+  fotos: [
+    { foto: "circuito-fisico.webp", texto: "Circuito armado con Arduino, dos potenciómetros, fotorresistencia, LEDs y botones" },
+    { foto: "alarma-encendida.webp", texto: "Prueba con los LEDs de alarma encendidos" },
+    { foto: "circuito-tinkercad.webp", texto: "Circuito del sistema en Tinkercad" }
+  ],
+  codigo: [
+    { archivo: "recordatorio-medicamentos.ino", titulo: "Programa completo" }
+  ],
+  videos: [],
+  archivos: []
+});
+
+;
+PRISMA._carpeta = "monitor-temperatura-corporal";
+/* Monitor de temperatura corporal con Arduino UNO
+   Taller práctico 2 de Microprocesadores (ULACIT, Ingeniería Biomédica, 2025). */
+PRISMA.proyecto({
+  titulo: "Monitor de temperatura corporal",
+  categoria: "Universidad",
+  tipo: "Electrónica",
+  fecha: "2025",
+  resumen: "Sistema con Arduino UNO que clasifica la temperatura corporal en hipotermia, normal o fiebre con LEDs y buzzer, y calcula el promedio de las últimas lecturas.",
+  contexto: [
+    "Taller práctico del curso de Microprocesadores. Un potenciómetro conectado a A0 hace de sensor y el programa convierte su lectura a una temperatura entre 30,0 y 42,0 °C.",
+    "Según el valor, el sistema marca tres estados: hipotermia por debajo de 36,5 °C (LED amarillo), normal entre 36,5 y 37,7 °C (LED verde) y fiebre por encima de 37,7 °C (LED rojo).",
+    "Con fiebre o hipotermia suena un buzzer a 1 kHz, siempre que el interruptor deslizante lo tenga habilitado. Así se puede silenciar la alarma sin apagar el monitor.",
+    "Cada medio segundo se guarda una lectura en un arreglo circular de 10 valores. Al presionar el botón, el monitor serial muestra el promedio de esas lecturas.",
+    "El código está organizado en dos clases: Temperatura, que escala la lectura a grados Celsius, y Alarmas, que maneja los LEDs y el buzzer. Trabajo en equipo de tres estudiantes."
+  ],
+  componentes: [
+    { nombre: "Arduino UNO", funcion: "Lee el sensor, decide el estado y controla las alertas." },
+    { nombre: "Potenciómetro", funcion: "Simula el sensor de temperatura en la entrada A0 (30 a 42 °C)." },
+    { nombre: "LED rojo (D4)", funcion: "Indica fiebre." },
+    { nombre: "LED amarillo (D5)", funcion: "Indica hipotermia." },
+    { nombre: "LED verde (D6)", funcion: "Indica temperatura normal." },
+    { nombre: "Buzzer piezoeléctrico (D7)", funcion: "Alarma sonora cuando la temperatura sale del rango normal." },
+    { nombre: "Interruptor deslizante (D2)", funcion: "Habilita o silencia el buzzer." },
+    { nombre: "Botón pulsador (D3)", funcion: "Muestra en el monitor serial el promedio de las últimas 10 lecturas." },
+    { nombre: "Resistencias", funcion: "Limitan la corriente de los LEDs." },
+    { nombre: "Protoboard y cables", funcion: "Conectan el circuito sin soldar." }
+  ],
+  especificaciones: {
+    "Curso": "Microprocesadores, ULACIT",
+    "Placa": "Arduino UNO",
+    "Rango simulado": "30,0 a 42,0 °C",
+    "Rango normal": "36,5 a 37,7 °C",
+    "Lecturas": "Cada 0,5 s, promedio de 10",
+    "Simulación": "Tinkercad",
+    "Lenguaje": "C++ (Arduino), con clases"
+  },
+  fotos: [
+    { foto: "circuito-fisico.webp", texto: "Monitor de temperatura armado en protoboard con Arduino UNO" },
+    { foto: "prueba-potenciometro.webp", texto: "Prueba girando el potenciómetro para cambiar la temperatura simulada" },
+    { foto: "circuito-tinkercad.webp", texto: "Circuito en Tinkercad con LEDs, buzzer, interruptor y botón" }
+  ],
+  codigo: [
+    { archivo: "monitor-temperatura.ino", titulo: "Programa completo" }
+  ],
+  videos: [],
+  archivos: []
+});
+
+;
+PRISMA._carpeta = "alu-arduino";
+/* ALU de 4 bits con Arduino UNO
+   Taller práctico 1 de Microprocesadores (ULACIT, Ingeniería Biomédica, mayo 2025). */
+PRISMA.proyecto({
+  titulo: "ALU de 4 bits con Arduino UNO",
+  categoria: "Universidad",
+  tipo: "Electrónica",
+  fecha: "2025",
+  resumen: "Unidad aritmético-lógica que suma, resta, multiplica y divide dos números de 4 bits ingresados con DIP switches y muestra el resultado en binario con LEDs.",
+  contexto: [
+    "Taller práctico del curso de Microprocesadores para entender cómo funciona una ALU, la parte del procesador que hace las operaciones aritméticas y lógicas.",
+    "Dos DIP switches de 4 posiciones ingresan los números A y B en binario, de 0 a 15. Un tercer DIP switch de 2 posiciones elige una de cuatro operaciones: suma, resta, multiplicación o división.",
+    "El Arduino lee los interruptores, arma cada número con desplazamiento de bits, ejecuta la operación y enciende 4 LEDs con el resultado en binario. Cada operación también se imprime en el monitor serial.",
+    "Si el resultado no cabe en 4 bits (mayor a 15 o negativo) o se intenta dividir entre cero, los LEDs parpadean tres veces como alerta.",
+    "El circuito se diseñó y probó primero en Tinkercad y luego se armó en protoboard. Trabajo en equipo de tres estudiantes."
+  ],
+  componentes: [
+    { nombre: "Arduino UNO", funcion: "Ejecuta el programa: lee las entradas, calcula y enciende los LEDs." },
+    { nombre: "DIP switch de 4 posiciones (A)", funcion: "Ingresa el primer número en binario, de 0 a 15." },
+    { nombre: "DIP switch de 4 posiciones (B)", funcion: "Ingresa el segundo número en binario, de 0 a 15." },
+    { nombre: "DIP switch de 2 posiciones", funcion: "Selecciona la operación: suma, resta, multiplicación o división." },
+    { nombre: "LEDs (4)", funcion: "Muestran el resultado en binario y parpadean cuando hay un error." },
+    { nombre: "Resistencias", funcion: "Limitan la corriente de los LEDs y fijan el nivel de las entradas de los interruptores." },
+    { nombre: "Protoboard y cables", funcion: "Conectan todo el circuito sin soldar." }
+  ],
+  especificaciones: {
+    "Curso": "Microprocesadores, ULACIT",
+    "Placa": "Arduino UNO",
+    "Entradas": "2 números de 4 bits y 2 bits de operación",
+    "Salida": "4 LEDs en binario y monitor serial",
+    "Simulación": "Tinkercad",
+    "Lenguaje": "C++ (Arduino)"
+  },
+  fotos: [
+    { foto: "circuito-fisico.webp", texto: "ALU armada en protoboard con Arduino UNO, DIP switches y LEDs encendidos" },
+    { foto: "circuito-tinkercad.webp", texto: "Circuito de la ALU en Tinkercad con el monitor serial" },
+    { foto: "operaciones-serial.webp", texto: "Monitor serial con suma, resta y división de A = 1 y B = 1" },
+    { foto: "resultado-excede.webp", texto: "Suma de 9 + 9: el resultado pasa de 15 y los LEDs avisan con parpadeo" },
+    { foto: "esquematico.webp", texto: "Esquemático del circuito generado en Tinkercad" }
+  ],
+  codigo: [
+    { archivo: "alu-arduino.ino", titulo: "Programa completo" }
+  ],
+  videos: [],
+  archivos: []
+});
+
+;
+PRISMA._carpeta = "alarma-luz-ldr";
+/* Alarma con fotorresistor (LDR)
+   Aplicación práctica 2 (ULACIT, Ingeniería Biomédica, julio 2025). */
+PRISMA.proyecto({
+  titulo: "Alarma con fotorresistor (LDR)",
+  categoria: "Universidad",
+  tipo: "Electrónica",
+  fecha: "2025",
+  resumen: "Alarma de luz con un fotorresistor, un transistor BC547 y un buzzer: suena cuando entra luz, simulada en Multisim y armada en protoboard.",
+  contexto: [
+    "Aplicación práctica basada en el experimento «The Cookie Jar Alarm» del libro A Beginner's Guide to Circuits (Dahl, 2018): una alarma que suena cuando alguien abre un frasco y entra luz.",
+    "El fotorresistor (LDR) y una resistencia de 1 kΩ forman un divisor de tensión que polariza la base del transistor. A oscuras el LDR tiene unos 200 kΩ y la base recibe cerca de 0,04 V, muy poco para encender el transistor.",
+    "Con luz el LDR baja a unos 10 kΩ o menos y la base recibe cerca de 0,8 V. Al pasar de 0,7 V el transistor conduce, la corriente pasa por el buzzer y suena la alarma.",
+    "El circuito se simuló en Multisim, con un potenciómetro en lugar del LDR para variar la luz, y se midieron voltajes y corrientes con sondas. Luego se armó en una protoboard pequeña con batería de 9 V.",
+    "En la práctica se midieron 4,2 V donde la simulación daba 4,5 V, un error del 6,67 %. Trabajo en equipo de siete estudiantes."
+  ],
+  componentes: [
+    { nombre: "Fotorresistor (LDR)", funcion: "Cambia su resistencia con la luz: unos 200 kΩ a oscuras y 10 kΩ o menos con luz." },
+    { nombre: "Resistencia de 1 kΩ", funcion: "Forma el divisor de tensión con el LDR para polarizar la base." },
+    { nombre: "Transistor NPN BC547", funcion: "Funciona como interruptor: deja pasar corriente al buzzer cuando hay luz." },
+    { nombre: "Buzzer activo", funcion: "Suena cuando el transistor conduce." },
+    { nombre: "Batería de 9 V", funcion: "Alimenta todo el circuito." },
+    { nombre: "Protoboard y cables", funcion: "Conectan el circuito sin soldar." }
+  ],
+  especificaciones: {
+    "Carrera": "Ingeniería Biomédica, ULACIT",
+    "Alimentación": "9 V",
+    "Transistor": "BC547 (NPN)",
+    "Encendido": "Base por encima de 0,7 V",
+    "Simulación": "Multisim",
+    "Error medido": "6,67 % en voltaje",
+    "Equipo": "7 estudiantes"
+  },
+  fotos: [
+    { foto: "circuito-protoboard.webp", texto: "Alarma armada en protoboard con LDR, transistor BC547 y buzzer" },
+    { foto: "diagrama-multisim.webp", texto: "Diagrama del circuito en Multisim" },
+    { foto: "mediciones-multisim.webp", texto: "Simulación en Multisim con sondas de voltaje y corriente" }
+  ],
+  videos: [],
+  archivos: []
 });
 
 ;

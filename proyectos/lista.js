@@ -10,6 +10,12 @@
 PRISMA.lista = [
   "monitor-emg",
   "protesis-hallux",
+  "comunicador-eog",
+  "detector-caidas",
+  "recordatorio-medicamentos",
+  "monitor-temperatura-corporal",
+  "alu-arduino",
+  "alarma-luz-ldr",
   "emblema-nissan",
   "craneo-anatomico",
   "craneo-minimalista",

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es-CR" prefix="og: https://ogp.me/ns#">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recordatorio de medicamentos por signos vitales · Proyecto universitario | PRISMA Lab CR</title>
+<meta name="description" content="Sistema con Arduino UNO que vigila pulso, temperatura y respuesta galvánica de la piel, avisa cuando algo sale de rango y guarda cada evento en la EEPROM. Proyecto de PRISMA Lab CR, Costa Rica.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://prismalabcr.com/p/recordatorio-medicamentos/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_CR">
+<meta property="og:site_name" content="PRISMA Lab CR">
+<meta property="og:title" content="Recordatorio de medicamentos por signos vitales · Proyecto universitario | PRISMA Lab CR">
+<meta property="og:description" content="Sistema con Arduino UNO que vigila pulso, temperatura y respuesta galvánica de la piel, avisa cuando algo sale de rango y guarda cada evento en la EEPROM. Proyecto de PRISMA Lab CR, Costa Rica.">
+<meta property="og:url" content="https://prismalabcr.com/p/recordatorio-medicamentos/">
+<meta property="og:image" content="https://prismalabcr.com/proyectos/recordatorio-medicamentos/fotos/og.jpg">
+<meta property="og:image:secure_url" content="https://prismalabcr.com/proyectos/recordatorio-medicamentos/fotos/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="832">
+<meta property="og:image:height" content="806">
+<meta property="og:image:alt" content="Circuito armado con Arduino, dos potenciómetros, fotorresistencia, LEDs y botones">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://prismalabcr.com/proyectos/recordatorio-medicamentos/fotos/og.jpg">
+<link rel="icon" href="/assets/logo-mark.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/logo.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/logo.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0f10" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="/assets/fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=202612011831">
+<link rel="stylesheet" href="/css/paginas.css?v=202612011831">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","@id":"https://prismalabcr.com/p/recordatorio-medicamentos/#item","name":"Recordatorio de medicamentos por signos vitales","description":"Sistema con Arduino UNO que vigila pulso, temperatura y respuesta galvánica de la piel, avisa cuando algo sale de rango y guarda cada evento en la EEPROM.","url":"https://prismalabcr.com/p/recordatorio-medicamentos/","image":["https://prismalabcr.com/proyectos/recordatorio-medicamentos/fotos/circuito-fisico.webp","https://prismalabcr.com/proyectos/recordatorio-medicamentos/fotos/alarma-encendida.webp","https://prismalabcr.com/proyectos/recordatorio-medicamentos/fotos/circuito-tinkercad.webp"],"inLanguage":"es-CR","creator":{"@id":"https://prismalabcr.com/#prisma"},"dateCreated":"2025","genre":"Universidad","additionalProperty":[{"@type":"PropertyValue","name":"Curso","value":"Microprocesadores, ULACIT"},{"@type":"PropertyValue","name":"Placa","value":"Arduino UNO"},{"@type":"PropertyValue","name":"Señales","value":"Pulso, temperatura y GSP (simuladas)"},{"@type":"PropertyValue","name":"Revisión","value":"Cada 0,5 s"},{"@type":"PropertyValue","name":"Memoria","value":"EEPROM, 20 eventos de 8 bytes"},{"@type":"PropertyValue","name":"Simulación","value":"Tinkercad"},{"@type":"PropertyValue","name":"Lenguaje","value":"C++ (Arduino), con clases"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://prismalabcr.com/"},{"@type":"ListItem","position":2,"name":"Proyectos","item":"https://prismalabcr.com/proyectos/"},{"@type":"ListItem","position":3,"name":"Recordatorio de medicamentos por signos vitales","item":"https://prismalabcr.com/p/recordatorio-medicamentos/"}]}</script>
+</head>
+<body class="pg">
+<header class="nav">
+  <a class="brand" href="/" aria-label="PRISMA Lab CR, inicio"><img class="wm wm-l" src="/assets/logo-header.png" width="446" height="52" alt="PRISMA Lab CR" draggable="false"><img class="wm wm-d" src="/assets/logo-header-dark.png" width="446" height="52" alt="" aria-hidden="true" draggable="false"></a>
+  <nav class="pnav" aria-label="Secciones"><a href="/catalogo/">Catálogo</a><a href="/proyectos/" aria-current="page">Proyectos</a><a href="/contacto/">Contacto</a></nav>
+</header>
+<main>
+<div class="band pg-top"><nav class="crumbs" aria-label="Estás en"><a href="/">Inicio</a><span aria-hidden="true">/</span><a href="/proyectos/">Proyectos</a><span aria-hidden="true">/</span><span aria-current="page">Recordatorio de medicamentos por signos vitales</span></nav></div>
+<article class="band prod">
+  <div class="pm"><figure class="pm-main"><img src="/proyectos/recordatorio-medicamentos/fotos/circuito-fisico.webp" alt="Circuito armado con Arduino, dos potenciómetros, fotorresistencia, LEDs y botones" width="832" height="806" fetchpriority="high" decoding="async"></figure><div class="pm-more"><figure><img src="/proyectos/recordatorio-medicamentos/fotos/mini/alarma-encendida.webp" alt="Prueba con los LEDs de alarma encendidos" width="600" height="800" loading="lazy" decoding="async"></figure><figure><img src="/proyectos/recordatorio-medicamentos/fotos/mini/circuito-tinkercad.webp" alt="Circuito del sistema en Tinkercad" width="800" height="295" loading="lazy" decoding="async"></figure></div></div>
+  <div class="pi">
+    <p class="kicker"><span>PRS-005</span><span>Universidad</span><span>Electrónica</span><span>2025</span></p>
+    <h1>Recordatorio de medicamentos por signos vitales</h1>
+    <p class="lead">Sistema con Arduino UNO que vigila pulso, temperatura y respuesta galvánica de la piel, avisa cuando algo sale de rango y guarda cada evento en la EEPROM.</p>
+    <div class="cta"><a class="btn" href="https://wa.me/50685120433?text=Hola%20PRISMA%20Lab%20CR%2C%20quiero%20cotizar%20una%20pieza" target="_blank" rel="noopener">Cotizar algo similar</a></div>
+    <h2 class="h-sec">Especificaciones</h2><dl class="specs"><dt>Curso</dt><dd>Microprocesadores, ULACIT</dd><dt>Placa</dt><dd>Arduino UNO</dd><dt>Señales</dt><dd>Pulso, temperatura y GSP (simuladas)</dd><dt>Revisión</dt><dd>Cada 0,5 s</dd><dt>Memoria</dt><dd>EEPROM, 20 eventos de 8 bytes</dd><dt>Simulación</dt><dd>Tinkercad</dd><dt>Lenguaje</dt><dd>C++ (Arduino), con clases</dd></dl>
+    
+  </div>
+</article>
+<section class="band pg-cols">
+  <div><h2 class="h-sec">Contexto</h2><div class="prose"><p>Taller práctico del curso de Microprocesadores. La idea es recordarle a la persona que tome su medicamento cuando el cuerpo muestra una condición anómala.</p><p>Se simulan tres señales: dos potenciómetros hacen de frecuencia cardíaca y temperatura, y una fotorresistencia hace de respuesta galvánica de la piel (GSP).</p><p>Cada 0,5 segundos el programa revisa los rangos: fiebre por encima de 38,0 °C, pulso menor a 50 o mayor a 100 ppm, y estrés cuando la GSP baja de 400. Cada condición tiene su LED y cualquiera de ellas enciende el buzzer.</p><p>Con tres botones la persona confirma la alarma, la ignora o consulta el historial en el monitor serial. Cada evento guarda su tipo, los valores de pulso, temperatura y GSP, y si se confirmó o se ignoró.</p><p>Los eventos se guardan en la EEPROM, así que se conservan aunque el Arduino se reinicie. Caben 20; al llegar al límite se vuelve a escribir desde el inicio. El código usa dos clases, Evento y SistemaMonitoreo. Trabajo en equipo de tres estudiantes.</p></div></div>
+  <div><h2 class="h-sec">Componentes</h2><ol class="bom"><li><div><b>Arduino UNO</b><span>Lee las señales, decide las alarmas y guarda los eventos en su EEPROM.</span></div></li><li><div><b>Potenciómetro de pulso (A0)</b><span>Simula la frecuencia cardíaca, de 1 a 200 ppm.</span></div></li><li><div><b>Potenciómetro de temperatura (A1)</b><span>Simula la temperatura corporal, de 35,0 a 42,0 °C.</span></div></li><li><div><b>Fotorresistencia (A2)</b><span>Simula la respuesta galvánica de la piel (GSP).</span></div></li><li><div><b>LED de pulso (D3)</b><span>Se enciende con el pulso fuera de rango.</span></div></li><li><div><b>LED de temperatura (D4)</b><span>Se enciende con fiebre.</span></div></li><li><div><b>LED de GSP (D5)</b><span>Se enciende con estrés.</span></div></li><li><div><b>Buzzer (D6)</b><span>Alarma sonora mientras alguna señal esté fuera de rango.</span></div></li><li><div><b>Botón confirmar (D7)</b><span>Guarda la alarma como confirmada.</span></div></li><li><div><b>Botón ignorar (D8)</b><span>Guarda la alarma como ignorada.</span></div></li><li><div><b>Botón mostrar (D9)</b><span>Imprime los eventos guardados en el monitor serial.</span></div></li><li><div><b>Resistencias</b><span>Limitan la corriente de los LEDs y forman el divisor de la fotorresistencia.</span></div></li><li><div><b>Protoboard y cables</b><span>Conectan el circuito sin soldar.</span></div></li></ol></div>
+</section>
+<section class="band pg-sec"><h2 class="h-sec">Código</h2><div class="codigo"><figure class="code-b"><figcaption><span><b>recordatorio-medicamentos.ino</b> · Programa completo · 234 líneas</span><a href="/proyectos/recordatorio-medicamentos/codigo/recordatorio-medicamentos.ino" download>Descargar</a></figcaption><pre tabindex="0"><code><span class="k-c">// Recordatorio de medicamentos según condiciones fisiológicas (Arduino UNO)</span>
+<span class="k-c">// Vigila pulso, temperatura y GSP; si algo sale de rango suena la alarma</span>
+<span class="k-c">// y el evento se guarda en la EEPROM como confirmado o ignorado.</span>
+
+<span class="k-d">#include</span> &lt;EEPROM.h&gt;
+
+<span class="k-c">// Pines</span>
+const int LED_PULSO = 3;          <span class="k-c">// LED para pulsos fuera de rango</span>
+const int LED_TEMP = 4;           <span class="k-c">// LED para fiebre</span>
+const int LED_GSP = 5;            <span class="k-c">// LED para estrés</span>
+const int BUZZER = 6;             <span class="k-c">// Buzzer</span>
+
+const int BOTON_CONFIRMAR = 7;    <span class="k-c">// Confirmar alarma</span>
+const int BOTON_IGNORAR = 8;      <span class="k-c">// Ignorar alarma</span>
+const int BOTON_MOSTRAR = 9;      <span class="k-c">// Mostrar eventos</span>
+
+const int POT_PULSO = A0;         <span class="k-c">// Potenciómetro simula pulsos</span>
+const int POT_TEMP = A1;          <span class="k-c">// Potenciómetro simula temperatura</span>
+const int PHOTO_GSP = A2;         <span class="k-c">// Fotoresistor simula GSP</span>
+
+<span class="k-c">// Umbrales</span>
+const float TEMP_UMBRAL = 38.0;
+const int PULSO_MAX = 100;
+const int PULSO_MIN = 50;
+const int GSP_UMBRAL = 400;
+
+<span class="k-c">// EEPROM</span>
+const int MAX_EVENTOS = 20;
+const int TAM_EVENTO = 8;
+
+<span class="k-c">// Enumeraciones</span>
+enum TipoEvento { NING=0, FIEBRE=1, TAQUICARDIA=2, ESTRES=3 };
+enum EstadoAlarma { NINGUNO=0, CONFIRMADO=1, IGNORADO=2 };
+
+<span class="k-c">// Evento</span>
+class Evento {
+  public:
+    byte tipo;
+    int pulso;
+    int temp;   <span class="k-c">// temperatura *10</span>
+    int gsp;
+    byte estado;
+
+    Evento() {
+      tipo = NING;
+      pulso = 0;
+      temp = 0;
+      gsp = 0;
+      estado = NINGUNO;
+    }
+
+    Evento(byte t, int p, int tp, int g, byte e) {
+      tipo = t;
+      pulso = p;
+      temp = tp;
+      gsp = g;
+      estado = e;
+    }
+};
+
+<span class="k-c">// Sistema</span>
+class SistemaMonitoreo {
+  private:
+    Evento eventos[MAX_EVENTOS];
+    int eventosGuardados;
+
+  public:
+    SistemaMonitoreo() {
+      eventosGuardados = 0;
+      cargarEventosDesdeEEPROM();
+    }
+
+    void leerSensores(float &amp;temp, int &amp;pulso, int &amp;gsp) {
+      pulso = map(analogRead(POT_PULSO), 0, 1023, 1, 200);
+      temp = map(analogRead(POT_TEMP), 0, 1023, 350, 420) / 10.0;
+      gsp = analogRead(PHOTO_GSP);
+    }
+
+    void guardarEvento(byte tipo, int pulso, int temp, int gsp, byte estado) {
+      <span class="k-c">// Si ya llegamos a 20 eventos, volvemos a escribir desde el inicio</span>
+      if (eventosGuardados &gt;= MAX_EVENTOS) {
+        eventosGuardados = 0;
+      }
+
+      Evento ev(tipo, pulso, temp, gsp, estado);
+      eventos[eventosGuardados] = ev;
+
+      int addr = eventosGuardados * TAM_EVENTO;
+
+      EEPROM.update(addr, ev.tipo);
+      EEPROM.update(addr+1, highByte(ev.pulso));
+      EEPROM.update(addr+2, lowByte(ev.pulso));
+      EEPROM.update(addr+3, highByte(ev.temp));
+      EEPROM.update(addr+4, lowByte(ev.temp));
+      EEPROM.update(addr+5, highByte(ev.gsp));
+      EEPROM.update(addr+6, lowByte(ev.gsp));
+      EEPROM.update(addr+7, ev.estado);
+
+      eventosGuardados++;
+    }
+
+    void cargarEventosDesdeEEPROM() {
+      eventosGuardados = 0;
+      for (int i=0; i&lt;MAX_EVENTOS; i++) {
+        int addr = i * TAM_EVENTO;
+        byte t = EEPROM.read(addr);
+        if (t == NING) break;
+        int pulso = (EEPROM.read(addr+1) &lt;&lt; 8) | EEPROM.read(addr+2);
+        int temp = (EEPROM.read(addr+3) &lt;&lt; 8) | EEPROM.read(addr+4);
+        int gsp = (EEPROM.read(addr+5) &lt;&lt; 8) | EEPROM.read(addr+6);
+        byte est = EEPROM.read(addr+7);
+        eventos[i] = Evento(t, pulso, temp, gsp, est);
+        eventosGuardados++;
+      }
+    }
+
+    void mostrarEventosSerial() {
+      Serial.println(<span class="k-s">&quot;\n=== EVENTOS ALMACENADOS ===&quot;</span>);
+      if (eventosGuardados == 0) {
+        Serial.println(<span class="k-s">&quot;No hay eventos.&quot;</span>);
+        return;
+      }
+      for (int i=0; i&lt;eventosGuardados; i++) {
+        Serial.print(<span class="k-s">&quot;Tipo: &quot;</span>);
+        if (eventos[i].tipo == FIEBRE) Serial.print(<span class="k-s">&quot;Fiebre&quot;</span>);
+        else if (eventos[i].tipo == TAQUICARDIA) Serial.print(<span class="k-s">&quot;Taquicardia&quot;</span>);
+        else if (eventos[i].tipo == ESTRES) Serial.print(<span class="k-s">&quot;Estres&quot;</span>);
+
+        Serial.print(<span class="k-s">&quot; | ppm: &quot;</span>);
+        Serial.print(eventos[i].pulso);
+
+        Serial.print(<span class="k-s">&quot;, temperatura: &quot;</span>);
+        Serial.print(eventos[i].temp/10.0);
+
+        Serial.print(<span class="k-s">&quot;, GSP: &quot;</span>);
+        Serial.print(eventos[i].gsp);
+
+        Serial.print(<span class="k-s">&quot; | Estado: &quot;</span>);
+        if (eventos[i].estado == CONFIRMADO) Serial.println(<span class="k-s">&quot;Confirmado&quot;</span>);
+        else if (eventos[i].estado == IGNORADO) Serial.println(<span class="k-s">&quot;Ignorado&quot;</span>);
+        else Serial.println(<span class="k-s">&quot;Ninguno&quot;</span>);
+      }
+    }
+};
+
+SistemaMonitoreo sistema;
+
+<span class="k-c">// Variables globales</span>
+float ultimaTemp = 0;
+int ultimoPulso = 0;
+int ultimoGsp = 0;
+bool alarmaActiva = false;
+byte alarmaTipo = NING;
+
+<span class="k-c">// Estados anteriores botones</span>
+int lastConfirmar = HIGH;
+int lastIgnorar = HIGH;
+int lastMostrar = HIGH;
+
+void setup() {
+  Serial.begin(9600);
+
+  pinMode(LED_PULSO, OUTPUT);
+  pinMode(LED_TEMP, OUTPUT);
+  pinMode(LED_GSP, OUTPUT);
+  pinMode(BUZZER, OUTPUT);
+
+  pinMode(BOTON_CONFIRMAR, INPUT_PULLUP);
+  pinMode(BOTON_IGNORAR, INPUT_PULLUP);
+  pinMode(BOTON_MOSTRAR, INPUT_PULLUP);
+
+  Serial.println(<span class="k-s">&quot;Sistema iniciado.&quot;</span>);
+}
+
+void loop() {
+  static unsigned long lastCheck = 0;
+  unsigned long ahora = millis();
+
+  <span class="k-c">// Leer sensores y actualizar LEDs cada 0.5s</span>
+  if (ahora - lastCheck &gt;= 500) {
+    lastCheck = ahora;
+
+    sistema.leerSensores(ultimaTemp, ultimoPulso, ultimoGsp);
+
+    <span class="k-c">// Verificar si cada señal está fuera de rango</span>
+    bool pulsoFuera = (ultimoPulso &gt; PULSO_MAX || ultimoPulso &lt; PULSO_MIN);
+    bool tempFuera = (ultimaTemp &gt; TEMP_UMBRAL);
+    bool gspFuera = (ultimoGsp &lt; GSP_UMBRAL);
+
+    digitalWrite(LED_PULSO, pulsoFuera ? HIGH : LOW);
+    digitalWrite(LED_TEMP, tempFuera ? HIGH : LOW);
+    digitalWrite(LED_GSP, gspFuera ? HIGH : LOW);
+
+    <span class="k-c">// Buzzer se enciende si cualquiera está fuera de rango</span>
+    if (pulsoFuera || tempFuera || gspFuera) {
+      alarmaActiva = true;
+      if (tempFuera)       alarmaTipo = FIEBRE;
+      else if (pulsoFuera) alarmaTipo = TAQUICARDIA;
+      else if (gspFuera)   alarmaTipo = ESTRES;
+      digitalWrite(BUZZER, HIGH);
+    } else {
+      alarmaActiva = false;
+      alarmaTipo = NING;
+      digitalWrite(BUZZER, LOW);
+    }
+  }
+
+  <span class="k-c">// Leer botones</span>
+  int btnConfirmar = digitalRead(BOTON_CONFIRMAR);
+  int btnIgnorar = digitalRead(BOTON_IGNORAR);
+  int btnMostrar = digitalRead(BOTON_MOSTRAR);
+
+  <span class="k-c">// Confirmar</span>
+  if (alarmaActiva &amp;&amp; btnConfirmar == LOW &amp;&amp; lastConfirmar == HIGH) {
+    sistema.guardarEvento(alarmaTipo, ultimoPulso, (int)(ultimaTemp*10), ultimoGsp, CONFIRMADO);
+    Serial.println(<span class="k-s">&quot;Alarma confirmada y guardada.&quot;</span>);
+  }
+
+  <span class="k-c">// Ignorar</span>
+  if (alarmaActiva &amp;&amp; btnIgnorar == LOW &amp;&amp; lastIgnorar == HIGH) {
+    sistema.guardarEvento(alarmaTipo, ultimoPulso, (int)(ultimaTemp*10), ultimoGsp, IGNORADO);
+    Serial.println(<span class="k-s">&quot;Alarma ignorada y guardada.&quot;</span>);
+  }
+
+  <span class="k-c">// Mostrar eventos</span>
+  if (btnMostrar == LOW &amp;&amp; lastMostrar == HIGH) {
+    sistema.mostrarEventosSerial();
+  }
+
+  <span class="k-c">// Actualizar estados anteriores</span>
+  lastConfirmar = btnConfirmar;
+  lastIgnorar = btnIgnorar;
+  lastMostrar = btnMostrar;
+}</code></pre></figure></div></section>
+
+<section class="band pg-sec tint"><div class="sec-head"><h2>Otros proyectos</h2><a class="more" href="/proyectos/">Ver todo<svg class="arr" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div class="grid-p"><article class="card"><a class="open" href="/p/monitor-emg/"><div class="ph"><img src="/proyectos/monitor-emg/fotos/mini/monitor-emg.webp" alt="Monitor EMG impreso en blanco con el cable de tres electrodos conectado" width="800" height="600" loading="eager" decoding="async"></div><div class="meta"><div class="row"><span>PRS-001</span><span>Universidad</span></div><h3>Monitor de actividad muscular EMG</h3><p>Dispositivo portátil que mide la actividad eléctrica del músculo con electrodos de superficie y un ESP32, en una carcasa impresa en 3D.</p></div></a></article>
+<article class="card"><a class="open" href="/p/protesis-hallux/"><div class="ph"><img src="/proyectos/protesis-hallux/fotos/mini/ensamble.webp" alt="Render de la prótesis del hallux ensamblada" width="800" height="600" loading="eager" decoding="async"></div><div class="meta"><div class="row"><span>PRS-002</span><span>Universidad</span></div><h3>Prótesis biomecánica del hallux</h3><p>Prótesis modular del dedo gordo del pie para personas con amputación por diabetes, con análisis de cargas, planos y piezas diseñadas en CAD.</p></div></a></article>
+<article class="card"><a class="open" href="/p/comunicador-eog/"><div class="ph"><img src="/proyectos/comunicador-eog/fotos/mini/circuito-protoboard.webp" alt="Circuito EOG en protoboard junto a la placa compatible con Arduino" width="800" height="600" loading="eager" decoding="async"></div><div class="meta"><div class="row"><span>PRS-003</span><span>Universidad</span></div><h3>Comunicador por movimiento ocular (EOG)</h3><p>Prototipo que registra los movimientos de los ojos con electrooculografía para que personas con ELA puedan comunicarse sin mover el cuerpo.</p></div></a></article>
+<article class="card"><a class="open" href="/p/detector-caidas/"><div class="ph"><img src="/proyectos/detector-caidas/fotos/mini/posible-caida.webp" alt="La pantalla pide confirmar con OK después de detectar una posible caída" width="800" height="600" loading="lazy" decoding="async"></div><div class="meta"><div class="row"><span>PRS-004</span><span>Universidad</span></div><h3>Detector de caídas con pantalla LCD</h3><p>Detector de caídas con Arduino UNO para pacientes con problemas neuromusculares: alerta con LED y buzzer, pide confirmación y guarda el historial en la EEPROM.</p></div></a></article></div></section>
+</main>
+<footer class="foot band pfoot">
+  <div class="pf-top"><a class="brand" href="/" aria-label="PRISMA Lab CR, inicio"><img class="wm wm-l" src="/assets/logo-header.png" width="446" height="52" alt="PRISMA Lab CR" draggable="false"><img class="wm wm-d" src="/assets/logo-header-dark.png" width="446" height="52" alt="" aria-hidden="true" draggable="false"></a><nav class="pf-links" aria-label="Páginas"><div><b>Catálogo</b><a href="/catalogo/">Todo el catálogo</a><a href="/catalogo/llaveros/">Llaveros</a><a href="/catalogo/figuras/">Figuras</a><a href="/catalogo/decoracion/">Decoración</a><a href="/catalogo/soportes/">Soportes</a><a href="/catalogo/juegos/">Juegos</a></div><div><b>PRISMA Lab CR</b><a href="/proyectos/">Proyectos</a><a href="/#sobre-mi">Sobre mí</a><a href="/contacto/">Contacto</a></div></nav></div>
+  <span>© 2026 PRISMA Lab CR · Impresión 3D hecha en Costa Rica</span>
+</footer>
+<a class="fab" href="https://wa.me/50685120433?text=Hola%20PRISMA%20Lab%20CR%2C%20quiero%20cotizar%20una%20pieza" target="_blank" rel="noopener" aria-label="Cotizar por WhatsApp"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>Cotizar por WhatsApp</span></a>
+</body>
+</html>

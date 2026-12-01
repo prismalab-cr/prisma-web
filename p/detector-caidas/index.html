@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es-CR" prefix="og: https://ogp.me/ns#">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detector de caídas con pantalla LCD · Proyecto universitario | PRISMA Lab CR</title>
+<meta name="description" content="Detector de caídas con Arduino UNO para pacientes con problemas neuromusculares: alerta con LED y buzzer, pide confirmación y guarda el historial en la EEPROM. Proyecto de PRISMA Lab CR, Costa Rica.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://prismalabcr.com/p/detector-caidas/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_CR">
+<meta property="og:site_name" content="PRISMA Lab CR">
+<meta property="og:title" content="Detector de caídas con pantalla LCD · Proyecto universitario | PRISMA Lab CR">
+<meta property="og:description" content="Detector de caídas con Arduino UNO para pacientes con problemas neuromusculares: alerta con LED y buzzer, pide confirmación y guarda el historial en la EEPROM. Proyecto de PRISMA Lab CR, Costa Rica.">
+<meta property="og:url" content="https://prismalabcr.com/p/detector-caidas/">
+<meta property="og:image" content="https://prismalabcr.com/proyectos/detector-caidas/fotos/og.jpg">
+<meta property="og:image:secure_url" content="https://prismalabcr.com/proyectos/detector-caidas/fotos/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="677">
+<meta property="og:image:alt" content="La pantalla pide confirmar con OK después de detectar una posible caída">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://prismalabcr.com/proyectos/detector-caidas/fotos/og.jpg">
+<link rel="icon" href="/assets/logo-mark.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/logo.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/logo.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0f10" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="/assets/fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=202612011831">
+<link rel="stylesheet" href="/css/paginas.css?v=202612011831">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","@id":"https://prismalabcr.com/p/detector-caidas/#item","name":"Detector de caídas con pantalla LCD","description":"Detector de caídas con Arduino UNO para pacientes con problemas neuromusculares: alerta con LED y buzzer, pide confirmación y guarda el historial en la EEPROM.","url":"https://prismalabcr.com/p/detector-caidas/","image":["https://prismalabcr.com/proyectos/detector-caidas/fotos/posible-caida.webp","https://prismalabcr.com/proyectos/detector-caidas/fotos/sistema-listo.webp","https://prismalabcr.com/proyectos/detector-caidas/fotos/todo-en-orden.webp","https://prismalabcr.com/proyectos/detector-caidas/fotos/no-respondio.webp","https://prismalabcr.com/proyectos/detector-caidas/fotos/evento-mal.webp"],"inLanguage":"es-CR","creator":{"@id":"https://prismalabcr.com/#prisma"},"dateCreated":"2025","genre":"Universidad","additionalProperty":[{"@type":"PropertyValue","name":"Curso","value":"Microprocesadores, ULACIT"},{"@type":"PropertyValue","name":"Placa","value":"Arduino UNO"},{"@type":"PropertyValue","name":"Detección","value":"Lectura mayor a 800 durante 0,5 s"},{"@type":"PropertyValue","name":"Tiempo de respuesta","value":"1 s para confirmar"},{"@type":"PropertyValue","name":"Memoria","value":"EEPROM, buffer circular de 20 eventos"},{"@type":"PropertyValue","name":"Pantalla","value":"LCD 16×2 por I2C"},{"@type":"PropertyValue","name":"Lenguaje","value":"C++ (Arduino)"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://prismalabcr.com/"},{"@type":"ListItem","position":2,"name":"Proyectos","item":"https://prismalabcr.com/proyectos/"},{"@type":"ListItem","position":3,"name":"Detector de caídas con pantalla LCD","item":"https://prismalabcr.com/p/detector-caidas/"}]}</script>
+</head>
+<body class="pg">
+<header class="nav">
+  <a class="brand" href="/" aria-label="PRISMA Lab CR, inicio"><img class="wm wm-l" src="/assets/logo-header.png" width="446" height="52" alt="PRISMA Lab CR" draggable="false"><img class="wm wm-d" src="/assets/logo-header-dark.png" width="446" height="52" alt="" aria-hidden="true" draggable="false"></a>
+  <nav class="pnav" aria-label="Secciones"><a href="/catalogo/">Catálogo</a><a href="/proyectos/" aria-current="page">Proyectos</a><a href="/contacto/">Contacto</a></nav>
+</header>
+<main>
+<div class="band pg-top"><nav class="crumbs" aria-label="Estás en"><a href="/">Inicio</a><span aria-hidden="true">/</span><a href="/proyectos/">Proyectos</a><span aria-hidden="true">/</span><span aria-current="page">Detector de caídas con pantalla LCD</span></nav></div>
+<article class="band prod">
+  <div class="pm"><figure class="pm-main"><img src="/proyectos/detector-caidas/fotos/posible-caida.webp" alt="La pantalla pide confirmar con OK después de detectar una posible caída" width="1270" height="716" fetchpriority="high" decoding="async"></figure><div class="pm-more"><figure><img src="/proyectos/detector-caidas/fotos/mini/sistema-listo.webp" alt="Pantalla de inicio: sistema listo" width="800" height="451" loading="lazy" decoding="async"></figure><figure><img src="/proyectos/detector-caidas/fotos/mini/todo-en-orden.webp" alt="Caída confirmada a tiempo: todo en orden" width="800" height="451" loading="lazy" decoding="async"></figure><figure><img src="/proyectos/detector-caidas/fotos/mini/no-respondio.webp" alt="Sin respuesta a tiempo: el evento queda en estado MAL" width="800" height="451" loading="lazy" decoding="async"></figure><figure><img src="/proyectos/detector-caidas/fotos/mini/evento-mal.webp" alt="Historial de la EEPROM mostrando el evento 19 en estado MAL" width="800" height="451" loading="lazy" decoding="async"></figure></div></div>
+  <div class="pi">
+    <p class="kicker"><span>PRS-004</span><span>Universidad</span><span>Electrónica</span><span>2025</span></p>
+    <h1>Detector de caídas con pantalla LCD</h1>
+    <p class="lead">Detector de caídas con Arduino UNO para pacientes con problemas neuromusculares: alerta con LED y buzzer, pide confirmación y guarda el historial en la EEPROM.</p>
+    <div class="cta"><a class="btn" href="https://wa.me/50685120433?text=Hola%20PRISMA%20Lab%20CR%2C%20quiero%20cotizar%20una%20pieza" target="_blank" rel="noopener">Cotizar algo similar</a></div>
+    <h2 class="h-sec">Especificaciones</h2><dl class="specs"><dt>Curso</dt><dd>Microprocesadores, ULACIT</dd><dt>Placa</dt><dd>Arduino UNO</dd><dt>Detección</dt><dd>Lectura mayor a 800 durante 0,5 s</dd><dt>Tiempo de respuesta</dt><dd>1 s para confirmar</dd><dt>Memoria</dt><dd>EEPROM, buffer circular de 20 eventos</dd><dt>Pantalla</dt><dd>LCD 16×2 por I2C</dd><dt>Lenguaje</dt><dd>C++ (Arduino)</dd></dl>
+    
+  </div>
+</article>
+<section class="band pg-cols">
+  <div><h2 class="h-sec">Contexto</h2><div class="prose"><p>Taller práctico del curso de Microprocesadores. El sistema final usaría un acelerómetro; en el prototipo un potenciómetro simula la señal de caída.</p><p>Si la lectura pasa de 800 y se mantiene así medio segundo, el sistema lo toma como una caída: enciende el LED y el buzzer y en la pantalla aparece «Posible caída! Confirma con OK».</p><p>Si la persona presiona OK dentro de un segundo, el evento se guarda como «Todo en orden». Si no responde, se guarda como estado MAL para que alguien la revise.</p><p>Cada evento guarda el tiempo desde el arranque y su estado. La EEPROM funciona como un buffer circular de 20 eventos con un encabezado que lleva el índice y la cantidad, así siempre quedan los más recientes aunque se vaya la luz.</p><p>Una pantalla LCD de 16×2 con I2C muestra los mensajes en tiempo real, y el segundo botón recorre el historial del más antiguo al más reciente. Trabajo en equipo de tres estudiantes.</p></div></div>
+  <div><h2 class="h-sec">Componentes</h2><ol class="bom"><li><div><b>Arduino UNO</b><span>Detecta la caída, controla las alertas y guarda los eventos.</span></div></li><li><div><b>Potenciómetro (A0)</b><span>Simula la señal del acelerómetro que indicaría una caída.</span></div></li><li><div><b>Pantalla LCD 16×2 con módulo I2C</b><span>Muestra el estado y el historial de eventos.</span></div></li><li><div><b>Buzzer (D2)</b><span>Alarma sonora cuando se detecta una caída.</span></div></li><li><div><b>LED (D3)</b><span>Alarma visual mientras el evento está activo.</span></div></li><li><div><b>Botón OK (D4)</b><span>La persona confirma que está bien.</span></div></li><li><div><b>Botón historial (D5)</b><span>Muestra los eventos guardados en la pantalla y en el monitor serial.</span></div></li><li><div><b>Resistencias</b><span>Limitan la corriente del LED y fijan el nivel de los botones.</span></div></li><li><div><b>Protoboard y cables</b><span>Conectan el circuito sin soldar.</span></div></li></ol></div>
+</section>
+<section class="band pg-sec"><h2 class="h-sec">Código</h2><div class="codigo"><p class="code-nota">El informe solo incluye partes del código. Aquí está lo que aparece; las funciones marcadas con { ... } se explican en el informe pero su contenido no se publicó.</p><figure class="code-b"><figcaption><span><b>detector-caidas.ino</b> · Estructura del programa · 103 líneas</span><a href="/proyectos/detector-caidas/codigo/detector-caidas.ino" download>Descargar</a></figcaption><pre tabindex="0"><code><span class="k-c">// Detector de caídas con Arduino UNO, LCD I2C y EEPROM</span>
+<span class="k-c">// Fragmentos tal como aparecen en el informe. Las funciones marcadas</span>
+<span class="k-c">// con { ... } se describen en el informe pero su cuerpo no se incluyó.</span>
+
+<span class="k-c">// 1. Librerías y configuración inicial</span>
+<span class="k-d">#include</span> &lt;Wire.h&gt;              <span class="k-c">// comunicación I2C, usada para el LCD</span>
+<span class="k-d">#include</span> &lt;LiquidCrystal_I2C.h&gt; <span class="k-c">// control de un LCD con interfaz I2C</span>
+<span class="k-d">#include</span> &lt;EEPROM.h&gt;            <span class="k-c">// datos que se guardan aunque el Arduino se apague</span>
+
+const int potPin    = A0;      <span class="k-c">// potenciómetro que simula el sensor de caída</span>
+const int buzzerPin = 2;
+const int ledPin    = 3;
+const int btnOK     = 4;       <span class="k-c">// activo en LOW</span>
+const int btnShow   = 5;       <span class="k-c">// activo en LOW</span>
+
+const int UMBRAL_CAIDA = 800;
+const unsigned long TIEMPO_CAIDA     = 500;  <span class="k-c">// ms para confirmar caída</span>
+const unsigned long TIEMPO_RESPUESTA = 1000; <span class="k-c">// ms para responder</span>
+
+<span class="k-c">// 2. Estructuras guardadas en la EEPROM</span>
+struct Evento {
+  uint32_t t_s;      <span class="k-c">// segundos desde arranque</span>
+  uint8_t  conDanio; <span class="k-c">// 1=MAL, 0=OK</span>
+  uint8_t  _pad[3];  <span class="k-c">// padding -&gt; 8 bytes</span>
+};
+
+struct Header {
+  uint32_t magic;    <span class="k-c">// 0xBEEFCAFE</span>
+  uint16_t version;  <span class="k-c">// 1</span>
+  uint16_t capacity; <span class="k-c">// SIEMPRE 20</span>
+  uint16_t writeIdx; <span class="k-c">// 0..19 (próximo a escribir)</span>
+  uint16_t count;    <span class="k-c">// 0..20 (cuántos válidos)</span>
+};
+
+const uint32_t MAGIC          = 0xBEEFCAFE;
+const uint16_t VERSION        = 1;
+const uint16_t CAPACITY_FIXED = 20;
+
+const size_t HDR_ADDR     = 0;
+const size_t HDR_SIZE     = sizeof(Header);
+const size_t BASE_ADDR    = HDR_SIZE; <span class="k-c">// inicio de eventos</span>
+const size_t BYTES_NEEDED = HDR_SIZE + CAPACITY_FIXED * sizeof(Evento);
+
+Header hdr;
+
+<span class="k-c">// 3. Pantalla LCD</span>
+LiquidCrystal_I2C* lcd = nullptr; <span class="k-c">// se crea cuando se encuentra la pantalla</span>
+bool lcd_ok = false;
+uint8_t lcd_addr = 0;
+
+void lcdMsg(const String&amp; l1, const String&amp; l2 = <span class="k-s">&quot;&quot;</span>) { ... } <span class="k-c">// mensaje en LCD y Serial</span>
+bool detectLCD(uint8_t &amp;addr_out) { ... }                   <span class="k-c">// busca la dirección I2C del LCD</span>
+void initLCD() { ... }                                      <span class="k-c">// inicializa la pantalla</span>
+
+<span class="k-c">// 4. Funciones EEPROM</span>
+size_t recAddr(uint16_t idx) { return BASE_ADDR + (size_t)idx * sizeof(Evento); }
+
+void eepromWriteHeader() { EEPROM.put(HDR_ADDR, hdr); }
+void eepromReadHeader()  { EEPROM.get(HDR_ADDR, hdr); }
+void eepromWriteEvento(uint16_t idx, const Evento &amp;ev) { EEPROM.put(recAddr(idx), ev); }
+void eepromReadEvento(uint16_t idx, Evento &amp;ev)        { EEPROM.get(recAddr(idx), ev); }
+
+void eepromInitFixed20() { ... } <span class="k-c">// prepara el buffer circular de 20 eventos</span>
+
+<span class="k-c">// 5. Estado de ejecución</span>
+bool posibleCaida = false;
+bool eventoActivo = false;
+unsigned long tiempoCaida = 0;
+unsigned long tiempoEvento = 0;
+
+<span class="k-c">// 6. Lógica de eventos</span>
+void guardarEvento(bool conDanio) { ... }   <span class="k-c">// guarda tiempo y estado (OK/MAL)</span>
+void activarEvento(int lecturaPot) { ... }  <span class="k-c">// enciende LED y buzzer</span>
+void apagarAlarma() { ... }                 <span class="k-c">// apaga buzzer y LED</span>
+void mostrarEventos() { ... }               <span class="k-c">// historial, del más antiguo al más reciente</span>
+
+<span class="k-c">// 7. Setup</span>
+void setup() {
+  Serial.begin(9600);
+  Wire.begin();
+
+  if (detectLCD(lcd_addr)) { initLCD(); lcdMsg(<span class="k-s">&quot;Sistema listo&quot;</span>); }
+
+  eepromInitFixed20();
+
+  pinMode(buzzerPin, OUTPUT);
+  pinMode(ledPin, OUTPUT);
+  pinMode(btnOK, INPUT);
+  pinMode(btnShow, INPUT);
+}
+
+<span class="k-c">// 8. Loop principal</span>
+void loop() {
+  int lectura = analogRead(potPin);
+  unsigned long ahora = millis();
+
+  if (lectura &gt; UMBRAL_CAIDA) { ... }  <span class="k-c">// si se mantiene 0.5 s, activa el evento</span>
+  else { posibleCaida = false; }
+
+  if (eventoActivo) { ... }            <span class="k-c">// espera OK; si no responde a tiempo, marca MAL</span>
+
+  if (digitalRead(btnShow) == LOW) { mostrarEventos(); delay(500); }
+}</code></pre></figure></div></section>
+
+<section class="band pg-sec tint"><div class="sec-head"><h2>Otros proyectos</h2><a class="more" href="/proyectos/">Ver todo<svg class="arr" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div class="grid-p"><article class="card"><a class="open" href="/p/monitor-emg/"><div class="ph"><img src="/proyectos/monitor-emg/fotos/mini/monitor-emg.webp" alt="Monitor EMG impreso en blanco con el cable de tres electrodos conectado" width="800" height="600" loading="eager" decoding="async"></div><div class="meta"><div class="row"><span>PRS-001</span><span>Universidad</span></div><h3>Monitor de actividad muscular EMG</h3><p>Dispositivo portátil que mide la actividad eléctrica del músculo con electrodos de superficie y un ESP32, en una carcasa impresa en 3D.</p></div></a></article>
+<article class="card"><a class="open" href="/p/protesis-hallux/"><div class="ph"><img src="/proyectos/protesis-hallux/fotos/mini/ensamble.webp" alt="Render de la prótesis del hallux ensamblada" width="800" height="600" loading="eager" decoding="async"></div><div class="meta"><div class="row"><span>PRS-002</span><span>Universidad</span></div><h3>Prótesis biomecánica del hallux</h3><p>Prótesis modular del dedo gordo del pie para personas con amputación por diabetes, con análisis de cargas, planos y piezas diseñadas en CAD.</p></div></a></article>
+<article class="card"><a class="open" href="/p/comunicador-eog/"><div class="ph"><img src="/proyectos/comunicador-eog/fotos/mini/circuito-protoboard.webp" alt="Circuito EOG en protoboard junto a la placa compatible con Arduino" width="800" height="600" loading="eager" decoding="async"></div><div class="meta"><div class="row"><span>PRS-003</span><span>Universidad</span></div><h3>Comunicador por movimiento ocular (EOG)</h3><p>Prototipo que registra los movimientos de los ojos con electrooculografía para que personas con ELA puedan comunicarse sin mover el cuerpo.</p></div></a></article>
+<article class="card"><a class="open" href="/p/recordatorio-medicamentos/"><div class="ph"><img src="/proyectos/recordatorio-medicamentos/fotos/mini/circuito-fisico.webp" alt="Circuito armado con Arduino, dos potenciómetros, fotorresistencia, LEDs y botones" width="800" height="600" loading="lazy" decoding="async"></div><div class="meta"><div class="row"><span>PRS-005</span><span>Universidad</span></div><h3>Recordatorio de medicamentos por signos vitales</h3><p>Sistema con Arduino UNO que vigila pulso, temperatura y respuesta galvánica de la piel, avisa cuando algo sale de rango y guarda cada evento en la EEPROM.</p></div></a></article></div></section>
+</main>
+<footer class="foot band pfoot">
+  <div class="pf-top"><a class="brand" href="/" aria-label="PRISMA Lab CR, inicio"><img class="wm wm-l" src="/assets/logo-header.png" width="446" height="52" alt="PRISMA Lab CR" draggable="false"><img class="wm wm-d" src="/assets/logo-header-dark.png" width="446" height="52" alt="" aria-hidden="true" draggable="false"></a><nav class="pf-links" aria-label="Páginas"><div><b>Catálogo</b><a href="/catalogo/">Todo el catálogo</a><a href="/catalogo/llaveros/">Llaveros</a><a href="/catalogo/figuras/">Figuras</a><a href="/catalogo/decoracion/">Decoración</a><a href="/catalogo/soportes/">Soportes</a><a href="/catalogo/juegos/">Juegos</a></div><div><b>PRISMA Lab CR</b><a href="/proyectos/">Proyectos</a><a href="/#sobre-mi">Sobre mí</a><a href="/contacto/">Contacto</a></div></nav></div>
+  <span>© 2026 PRISMA Lab CR · Impresión 3D hecha en Costa Rica</span>
+</footer>
+<a class="fab" href="https://wa.me/50685120433?text=Hola%20PRISMA%20Lab%20CR%2C%20quiero%20cotizar%20una%20pieza" target="_blank" rel="noopener" aria-label="Cotizar por WhatsApp"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>Cotizar por WhatsApp</span></a>
+</body>
+</html>
