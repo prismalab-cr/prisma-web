@@ -423,13 +423,15 @@ function abrir(slug) {
   $('f-comp').innerHTML = comp.map(c => `<li>${c && typeof c === 'object' ? `<div><b>${esc(c.nombre)}</b>${c.funcion ? `<span>${esc(c.funcion)}</span>` : ''}</div>` : esc(c)}</li>`).join('');
   mostrarCodigo(p);
   $('f-comp-wrap').hidden = !comp.length;
-  const fl = p.archivos || [];
-  $('f-files-wrap').hidden = !fl.length && !p.makerworld;
-  $('f-files-wrap').querySelector('h3').textContent = fl.length && fl.every(a => !/\.(stl|3mf|step|stp|obj)$/i.test(a.nombre)) ? 'Descargas' : 'Archivos STL gratis';
+  const fl = p.archivos || [], ln = (p.enlaces || []).filter(e => e && /^https:\/\//.test(e.url || ''));
+  $('f-files-wrap').hidden = !fl.length && !p.makerworld && !ln.length;
+  $('f-files-wrap').querySelector('h3').textContent = !fl.length ? 'Enlaces' : fl.every(a => !/\.(stl|3mf|step|stp|obj)$/i.test(a.nombre)) ? 'Descargas' : 'Archivos STL gratis';
+  $('f-files').hidden = !fl.length && ln.length > 0;
   $('f-files').innerHTML = fl.length ? fl.map(a => `<li><a href="${esc(ruta(p, 'archivos/' + a.nombre))}" download>
       <span><b>${esc(a.nombre)}</b><br><span>${esc(a.descripcion || '')}</span></span><em>Descargar</em></a></li>`).join('')
     : '<li class="empty">Los archivos de este proyecto estarán disponibles pronto.</li>';
   $('f-mw').hidden = !p.makerworld; if (p.makerworld) $('f-mw').href = p.makerworld;
+  $('f-links').innerHTML = ln.map(e => `<a class="btn ghost" href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.texto || 'Ver enlace')}</a>`).join('');
 
   if (!dlg.open) { dlg.showModal(); dlg.focus({ preventScroll: true }); }
   $('f-media').scrollLeft = 0; dlg.scrollTop = 0;
