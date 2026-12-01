@@ -299,29 +299,37 @@ const moverInd = () => {
 };
 const roFiltros = new ResizeObserver(moverInd); roFiltros.observe($('filtros'));
 
-/* Filtro por tipo dentro del Catálogo (campo "tipo" de cada producto) */
+/* Subfiltros: por tipo en el Catálogo (campo "tipo") y por área en Universidad (campo "areas") */
 const TIPOS = ['Llaveros', 'Figuras', 'Decoración', 'Soportes', 'Juegos'];
+const AREAS = ['Impresión 3D', 'Electrónica', 'Programación', 'Biomecánica', 'Control automático'];
+const areasDe = p => Array.isArray(p.areas) ? p.areas : p.tipo ? [p.tipo] : [];
+const orden = lista => (a, b) => ((lista.indexOf(a) + 1) || 99) - ((lista.indexOf(b) + 1) || 99);
 let tipo = '';
 function pintarTipos() {
-  const caja = $('subfiltros');
-  const hay = [...new Set(proyectos.filter(p => esCatalogo(p) && p.tipo).map(p => p.tipo))]
-    .sort((a, b) => ((TIPOS.indexOf(a) + 1) || 99) - ((TIPOS.indexOf(b) + 1) || 99));
-  caja.hidden = tab !== 'catalogo' || hay.length < 2;
-  if (caja.hidden) { tipo = ''; return; }
+  const caja = $('subfiltros'), u = tab === 'universidad';
+  const hay = tab === 'catalogo' ? [...new Set(proyectos.filter(p => esCatalogo(p) && p.tipo).map(p => p.tipo))].sort(orden(TIPOS))
+    : u ? [...new Set(proyectos.filter(p => catDe(p) === 'universidad').flatMap(areasDe))].sort(orden(AREAS)) : [];
+  caja.hidden = hay.length < 2;
+  if (caja.hidden) { tipo = ''; caja.innerHTML = ''; return; }
   if (!hay.includes(tipo)) tipo = '';
+  caja.setAttribute('aria-label', u ? 'Área' : 'Tipo de producto');
   caja.innerHTML = ['', ...hay].map(t => `<button type="button" data-t="${esc(t)}" data-tap aria-pressed="${t === tipo}">${t ? esc(t) : 'Todo'}</button>`).join('');
 }
 $('subfiltros').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || b.dataset.t === tipo) return;
   tipo = b.dataset.t; pintarLista();
 });
+/* Universidad va por fecha, de lo más reciente a lo más antiguo, con el año como separador */
+const anio = p => parseInt(String(p.fecha || '').match(/\d{4}/), 10) || 0;
+const cuando = p => anio(p) * 100 + (Number(p.mes) || 0);
+const porFecha = ps => ps.map((p, i) => [p, i]).sort((a, b) => cuando(b[0]) - cuando(a[0]) || a[1] - b[1]).map(x => x[0]);
 
 /* Tarjetas: se muestran de a dos filas y el botón "Ver más" agrega las siguientes.
    Todas siguen enlazadas en el HTML de la página para Google. */
 const tarjeta = (p, i) => {
     const n = proyectos.indexOf(p) + 1, img = portada(p), cg = esCatalogo(p), wa = cg && waItem(p);
     const nombreCat = CATS.find(c => c.id === catDe(p)).nombre;
-    const etiqueta = p.borrador ? 'Borrador' : cg ? (p.precio || p.tipo || '') : tab === 'todo' ? nombreCat : (p.fecha || '');
+    const etiqueta = p.borrador ? 'Borrador' : cg ? (p.precio || p.tipo || '') : tab === 'todo' ? nombreCat : tab === 'universidad' ? (areasDe(p)[0] || p.fecha || '') : (p.fecha || '');
     return `<article class="card" style="--i:${Math.min(i, 8)}">
       <a class="open" href="p/${esc(p.slug)}/" data-s="${esc(p.slug)}">
         <div class="ph">${img ? `<img src="${esc(img)}" alt="" width="800" height="600" loading="${i < 3 ? 'eager' : 'lazy'}" decoding="async">` : peak}</div>
@@ -335,6 +343,12 @@ const tarjeta = (p, i) => {
     </article>`;
   };
 let vis = [], mostrar = 0;
+// En Universidad se agrega el año antes de la primera tarjeta de cada año
+const tarjetas = (desde, hasta) => vis.slice(desde, hasta).map((p, i) => {
+  const j = desde + i, a = anio(p);
+  const sep = tab === 'universidad' && a && (j === 0 || anio(vis[j - 1]) !== a) ? `<h3 class="anio">${a}</h3>` : '';
+  return sep + tarjeta(p, desde ? i + 3 : j);
+}).join('');
 const porTanda = () => {
   const cols = getComputedStyle($('lista')).gridTemplateColumns.split(' ').filter(Boolean).length || 1;
   return cols === 1 ? 6 : cols * 2;
@@ -348,18 +362,20 @@ function pintarLista() {
   for (const b of $('filtros').querySelectorAll('button')) b.setAttribute('aria-selected', b.dataset.c === tab);
   moverInd();
   pintarTipos();
-  vis = proyectos.filter(p => (tab === 'todo' || catDe(p) === tab) && (!tipo || p.tipo === tipo));
+  const u = tab === 'universidad';
+  vis = proyectos.filter(p => (tab === 'todo' || catDe(p) === tab) && (!tipo || (u ? areasDe(p).includes(tipo) : p.tipo === tipo)));
+  if (u) vis = porFecha(vis);
   mostrar = Math.min(vis.length, porTanda());
   const cat = FILTROS.find(c => c.id === tab);
-  $('lista').innerHTML = vis.length ? vis.slice(0, mostrar).map(tarjeta).join('') : `<p class="empty">${tab === 'todo' ? 'Todavía no hay trabajos publicados.' : `Todavía no hay nada en ${esc(cat.nombre)}. Muy pronto.`}</p>`;
+  $('lista').innerHTML = vis.length ? tarjetas(0, mostrar) : `<p class="empty">${tab === 'todo' ? 'Todavía no hay trabajos publicados.' : `Todavía no hay nada en ${esc(cat.nombre)}. Muy pronto.`}</p>`;
   pintarMas();
 }
 $('ver-mas').addEventListener('click', () => {
   const desde = mostrar;
   mostrar = Math.min(vis.length, mostrar + porTanda());
-  $('lista').insertAdjacentHTML('beforeend', vis.slice(desde, mostrar).map((p, i) => tarjeta(p, i + 3)).join(''));
+  $('lista').insertAdjacentHTML('beforeend', tarjetas(desde, mostrar));
   pintarMas();
-  const primera = $('lista').children[desde];
+  const primera = $('lista').querySelectorAll('.card')[desde];
   if (primera) primera.querySelector('.open').focus({ preventScroll: true });
 });
 const elegir = id => { if (FILTROS.some(c => c.id === id)) { tab = id; pintarLista(); } };

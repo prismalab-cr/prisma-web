@@ -5,6 +5,8 @@ PRISMA.proyecto({
   categoria: "Universidad",
   tipo: "Control automático",
   fecha: "2025",
+  mes: 10,
+  areas: ["Control automático", "Impresión 3D", "Electrónica"],
   resumen: "Prototipo impreso en 3D que muestra cómo se mueve el líquido entre el tronco, los brazos y las piernas durante la ultrafiltración, con su modelo matemático, función de transferencia y simulación en MATLAB y Simulink.",
   contexto: [
     "En la enfermedad renal crónica los riñones pierden poco a poco la capacidad de filtrar desechos y exceso de líquido, y el paciente depende de la diálisis. En la hemodiálisis la máquina extrae ese líquido con una tasa de ultrafiltración, UFR(t). Este taller buscó entender esa extracción como un sistema de control y representarla con un prototipo físico.",

@@ -5,6 +5,8 @@ PRISMA.proyecto({
   categoria: "Universidad",
   tipo: "Electrónica",
   fecha: "2025",
+  mes: 6,
+  areas: ["Electrónica", "Programación"],
   resumen: "Sistema con Arduino UNO que clasifica la temperatura corporal en hipotermia, normal o fiebre con LEDs y buzzer, y calcula el promedio de las últimas lecturas.",
   contexto: [
     "Taller práctico del curso de Microprocesadores. Un potenciómetro conectado a A0 hace de sensor y el programa convierte su lectura a una temperatura entre 30,0 y 42,0 °C.",

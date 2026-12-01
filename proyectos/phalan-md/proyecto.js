@@ -5,6 +5,8 @@ PRISMA.proyecto({
   categoria: "Universidad",
   tipo: "Dispositivo médico",
   fecha: "2024",
+  mes: 12,
+  areas: ["Biomecánica", "Impresión 3D", "Electrónica"],
   resumen: "Prótesis externa impresa en 3D para quien perdió las falanges medial y distal del índice, movida por un motor y un cable, con su plan de registro, riesgos y calidad.",
   contexto: [
     "Phalan-MD toma su nombre de las falanges medial y distal, las dos que reemplaza. Es una prótesis externa para el dedo índice, izquierdo o derecho: se pone y se quita sin implante y busca devolver el agarre y la manipulación de objetos.",

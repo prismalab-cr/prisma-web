@@ -5,6 +5,8 @@ PRISMA.proyecto({
   categoria: "Universidad",
   tipo: "Electrónica",
   fecha: "2025",
+  mes: 8,
+  areas: ["Electrónica", "Impresión 3D", "Programación"],
   resumen: "Circuito lógico que coordina cuatro motores de una línea de prótesis con reglas de seguridad y apagado global, simulado con compuertas y llevado a un panel con Arduino.",
   contexto: [
     "Proyecto final del curso Aplicaciones de Electrónica Digital. La línea simulada tiene cuatro motores: cinta transportadora (M1), bomba de lubricación (M2), sierra láser (M3) y pulidora (M4), controlados con cuatro interruptores (S1 a S4).",

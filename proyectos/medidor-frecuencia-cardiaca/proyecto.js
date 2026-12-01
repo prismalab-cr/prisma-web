@@ -5,6 +5,8 @@ PRISMA.proyecto({
   categoria: "Universidad",
   tipo: "Electrónica",
   fecha: "2025",
+  mes: 12,
+  areas: ["Electrónica", "Programación"],
   resumen: "Medidor de pulso por fotopletismografía: un LED infrarrojo y un fototransistor detectan el latido, un LM358 amplifica la señal y un Arduino calcula los BPM y los muestra en una pantalla LCD.",
   contexto: [
     "Proyecto final del curso Circuitos Integrados Lineales. El objetivo fue entender por dentro lo que hacen los sensores de pulso comerciales: captar una señal fisiológica muy débil, acondicionarla con amplificadores operacionales y convertirla en un número de pulsaciones por minuto.",

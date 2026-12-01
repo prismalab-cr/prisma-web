@@ -5,6 +5,8 @@ PRISMA.proyecto({
   categoria: "Universidad",
   tipo: "Electrónica",
   fecha: "2025",
+  mes: 7,
+  areas: ["Electrónica"],
   resumen: "Alarma de luz con un fotorresistor, un transistor BC547 y un buzzer: suena cuando entra luz, simulada en Multisim y armada en protoboard.",
   contexto: [
     "Aplicación práctica basada en el experimento «The Cookie Jar Alarm» del libro A Beginner's Guide to Circuits (Dahl, 2018): una alarma que suena cuando alguien abre un frasco y entra luz.",
