@@ -5,6 +5,7 @@ PRISMA.proyecto({
   categoria: "Universidad",
   tipo: "Control automático",
   fecha: "2025",
+  areas: ["Control automático", "Programación"],
   resumen: "Controlador difuso tipo Mamdani que ajusta la tasa de ultrafiltración según la presión arterial media para evitar la hipotensión durante la hemodiálisis, simulado en MATLAB y Simulink y comparado con un PID.",
   contexto: [
     "Proyecto del curso Circuitos de Control Automático. Durante la hemodiálisis la máquina extrae líquido con una tasa de ultrafiltración (UFR). Si extrae demasiado rápido, baja el volumen de sangre, cae la presión arterial media (PAM = GC × Rp) y el paciente puede tener una hipotensión.",

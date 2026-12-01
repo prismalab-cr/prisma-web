@@ -137,12 +137,16 @@ const waProducto = p => {
   return `${b}?text=${encodeURIComponent(msg)}`;
 };
 
-const tarjeta = (p, i = 9) => {
+const AREAS = ['Impresión 3D', 'Electrónica', 'Programación', 'Biomecánica', 'Control automático'];
+const areasDe = p => Array.isArray(p.areas) ? p.areas : p.tipo ? [p.tipo] : [];
+const anio = p => parseInt(String(p.fecha || '').match(/\d{4}/), 10) || 0;
+const porFecha = ps => [...ps].sort((a, b) => anio(b) - anio(a) || a.titulo.localeCompare(b.titulo, 'es', { sensitivity: 'base' }));
+const tarjeta = (p, i = 9, u = false) => {
   const f0 = (p.fotos || []).filter(fArch)[0], f = fArch(f0);
   const vid = (p.videos || []).map(v => yt(typeof v === 'string' ? v : v && v.url)).find(Boolean);
   const src = f ? miniRel(p, f) : vid ? `https://i.ytimg.com/vi/${vid}/hqdefault.jpg` : '';
-  const etiqueta = esCatalogo(p) ? (p.tipo || 'Catálogo') : catNombre(p);
-  return `<article class="card"><a class="open" href="/p/${p.slug}/">` +
+  const etiqueta = esCatalogo(p) ? (p.tipo || 'Catálogo') : u ? (areasDe(p)[0] || p.fecha || '') : catNombre(p);
+  return `<article class="card"${u ? ` data-areas="${esc(areasDe(p).join('|'))}"` : ''}><a class="open" href="/p/${p.slug}/">` +
     `<div class="ph">${src ? `<img src="${src}" alt="${esc(f ? fTexto(f0, p) : p.titulo)}" width="800" height="600" loading="${i < 3 ? 'eager' : 'lazy'}" decoding="async">` : ''}</div>` +
     `<div class="meta"><div class="row"><span>${codigo(p)}</span><span>${esc(etiqueta)}</span></div>` +
     `<h3>${esc(p.titulo)}</h3><p>${esc(p.resumen || '')}</p></div></a></article>`;
@@ -335,6 +339,15 @@ if (catalogo.length) {
   }
 }
 
+// Universidad: por año (lo más reciente primero), en orden alfabético dentro de cada año y con filtro por área
+const universidadHtml = ps => {
+  const orden = porFecha(ps), hay = AREAS.filter(a => orden.some(p => areasDe(p).includes(a)));
+  const filtro = hay.length > 1 ? `<div class="subfiltros" role="group" aria-label="Área" id="u-areas">${['', ...hay].map(a => `<button type="button" data-t="${esc(a)}" aria-pressed="${!a}">${a ? esc(a) : 'Todo'}</button>`).join('')}</div>` : '';
+  const cards = orden.map((p, i) => `${anio(p) && (!i || anio(orden[i - 1]) !== anio(p)) ? `<h3 class="anio">${anio(p)}</h3>` : ''}${tarjeta(p, i, true)}`).join('\n');
+  const js = filtro ? `<script>{const f=document.getElementById('u-areas'),g=document.getElementById('u-lista');f.onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;for(const x of f.children)x.setAttribute('aria-pressed',x===b);let h=null,n=0;const fin=()=>{if(h)h.hidden=!n};for(const c of g.children){if(c.classList.contains('anio')){fin();h=c;n=0;continue}const v=!t||c.dataset.areas.split('|').includes(t);c.hidden=!v;if(v)n++}fin()}}</script>` : '';
+  return `<section class="band pg-list" id="universidad"><h2 class="h-sec">Universidad</h2>${filtro}<div class="grid-p" id="u-lista">${cards}</div></section>${js}`;
+};
+
 if (proyectosTodos.length) {
   const ruta = '/proyectos/';
   const titulo = 'Proyectos de ingeniería biomédica e impresión 3D | PRISMA Lab CR';
@@ -346,7 +359,7 @@ if (proyectosTodos.length) {
   <h1>Proyectos de ingeniería e impresión 3D</h1>
   <p class="lead">Lo que diseño y fabrico fuera del catálogo: dispositivos de ingeniería biomédica de la universidad y piezas propias. Cuando se puede, dejo los archivos gratis para que los imprimas.</p>
 </div>
-${grupos.map(([n, ps]) => `<section class="band pg-list"><h2 class="h-sec">${n}</h2>${rejilla(ps, 12)}</section>`).join('\n')}` }));
+${grupos.map(([n, ps]) => n === 'Universidad' ? universidadHtml(ps) : `<section class="band pg-list"><h2 class="h-sec">${n}</h2>${rejilla(ps, 12)}</section>`).join('\n')}` }));
   urls.push(base + ruta);
 }
 

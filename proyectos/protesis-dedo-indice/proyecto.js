@@ -5,6 +5,7 @@ PRISMA.proyecto({
   categoria: "Universidad",
   tipo: "Diseño 3D",
   fecha: "2024",
+  areas: ["Biomecánica", "Impresión 3D"],
   resumen: "Prótesis mecánica de dedo índice impresa en 3D, hecha de cinco piezas que encajan sin tornillos y se pueden reemplazar una por una si se dañan.",
   contexto: [
     "La pérdida de un dedo es una de las amputaciones más frecuentes en accidentes laborales, sobre todo en fábricas. El dedo índice interviene en casi todas las tareas diarias, y perderlo afecta el trabajo y la autonomía de la persona.",

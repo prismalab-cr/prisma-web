@@ -5,6 +5,7 @@ PRISMA.proyecto({
   categoria: "Universidad",
   tipo: "Electrónica",
   fecha: "2025",
+  areas: ["Electrónica", "Programación"],
   resumen: "Unidad aritmético-lógica que suma, resta, multiplica y divide dos números de 4 bits ingresados con DIP switches y muestra el resultado en binario con LEDs.",
   contexto: [
     "Taller práctico del curso de Microprocesadores para entender cómo funciona una ALU, la parte del procesador que hace las operaciones aritméticas y lógicas.",

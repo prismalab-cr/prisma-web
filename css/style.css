@@ -87,6 +87,9 @@ input,textarea{caret-color:var(--accent)}
 .filters button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .grid-p{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.grid-p>.anio{grid-column:1/-1;display:flex;align-items:center;gap:14px;margin:14px 0 -4px;font:600 13px Archivo,sans-serif;letter-spacing:.08em;color:var(--mute)}
+.grid-p>.anio:first-child{margin-top:0}
+.grid-p>.anio::after{content:"";flex:1;height:1px;background:var(--line)}
 .card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);overflow:hidden;transition:border-color .2s,transform .25s var(--ease),box-shadow .25s var(--ease);animation:rise .4s var(--ease) both;animation-delay:calc(min(var(--i,0),6) * 30ms)}
 @keyframes rise{from{opacity:0;transform:translateY(6px)}}
 .card .open{text-decoration:none;display:flex;flex-direction:column;flex:1;width:100%;text-align:left;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}

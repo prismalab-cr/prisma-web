@@ -5,6 +5,7 @@ PRISMA.proyecto({
   categoria: "Universidad",
   tipo: "Electrónica",
   fecha: "2025",
+  areas: ["Electrónica", "Programación"],
   resumen: "Detector de caídas con Arduino UNO para pacientes con problemas neuromusculares: alerta con LED y buzzer, pide confirmación y guarda el historial en la EEPROM.",
   contexto: [
     "Taller práctico del curso de Microprocesadores. El sistema final usaría un acelerómetro; en el prototipo un potenciómetro simula la señal de caída.",

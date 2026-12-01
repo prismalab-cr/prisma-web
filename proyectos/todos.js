@@ -76,6 +76,7 @@ PRISMA.proyecto({
   categoria: "Universidad",
   tipo: "Control automático",
   fecha: "2025",
+  areas: ["Control automático", "Programación"],
   resumen: "Controlador difuso tipo Mamdani que ajusta la tasa de ultrafiltración según la presión arterial media para evitar la hipotensión durante la hemodiálisis, simulado en MATLAB y Simulink y comparado con un PID.",
   contexto: [
     "Proyecto del curso Circuitos de Control Automático. Durante la hemodiálisis la máquina extrae líquido con una tasa de ultrafiltración (UFR). Si extrae demasiado rápido, baja el volumen de sangre, cae la presión arterial media (PAM = GC × Rp) y el paciente puede tener una hipotensión.",
@@ -146,6 +147,7 @@ PRISMA.proyecto({
   categoria: "Universidad",
   tipo: "Control automático",
   fecha: "2025",
+  areas: ["Control automático", "Impresión 3D", "Electrónica"],
   resumen: "Prototipo impreso en 3D que muestra cómo se mueve el líquido entre el tronco, los brazos y las piernas durante la ultrafiltración, con su modelo matemático, función de transferencia y simulación en MATLAB y Simulink.",
   contexto: [
     "En la enfermedad renal crónica los riñones pierden poco a poco la capacidad de filtrar desechos y exceso de líquido, y el paciente depende de la diálisis. En la hemodiálisis la máquina extrae ese líquido con una tasa de ultrafiltración, UFR(t). Este taller buscó entender esa extracción como un sistema de control y representarla con un prototipo físico.",
@@ -233,6 +235,7 @@ PRISMA.proyecto({
   titulo: "Monitor de actividad muscular EMG",
   categoria: "Universidad",
   fecha: "2026",
+  areas: ["Electrónica", "Impresión 3D", "Programación"],
   resumen: "Dispositivo portátil que mide la actividad eléctrica del músculo con electrodos de superficie y un ESP32, en una carcasa impresa en 3D.",
   contexto: [
     "Los equipos de electromiografía de grado clínico dan buena señal, pero son voluminosos y caros, y los económicos no siempre dan una señal confiable. La idea fue un monitor portátil, alimentado con baterías, que distinga con claridad un músculo en reposo de uno en contracción.",
@@ -296,6 +299,7 @@ PRISMA.proyecto({
   categoria: "Universidad",
   tipo: "Electrónica",
   fecha: "2025",
+  areas: ["Electrónica", "Programación"],
   resumen: "Medidor de pulso por fotopletismografía: un LED infrarrojo y un fototransistor detectan el latido, un LM358 amplifica la señal y un Arduino calcula los BPM y los muestra en una pantalla LCD.",
   contexto: [
     "Proyecto final del curso Circuitos Integrados Lineales. El objetivo fue entender por dentro lo que hacen los sensores de pulso comerciales: captar una señal fisiológica muy débil, acondicionarla con amplificadores operacionales y convertirla en un número de pulsaciones por minuto.",
@@ -347,6 +351,7 @@ PRISMA.proyecto({
   titulo: "Prótesis biomecánica del hallux",
   categoria: "Universidad",
   fecha: "2025",
+  areas: ["Biomecánica"],
   resumen: "Prótesis modular del dedo gordo del pie para personas con amputación por diabetes, con análisis de cargas, planos y piezas diseñadas en CAD.",
   contexto: [
     "El hallux, el dedo gordo del pie, sostiene el equilibrio, impulsa cada paso y reparte el peso del cuerpo. Perderlo vuelve la marcha inestable y afecta la calidad de vida.",
@@ -406,6 +411,7 @@ PRISMA.proyecto({
   categoria: "Universidad",
   tipo: "Diseño 3D",
   fecha: "2024",
+  areas: ["Biomecánica", "Impresión 3D"],
   resumen: "Prótesis mecánica de dedo índice impresa en 3D, hecha de cinco piezas que encajan sin tornillos y se pueden reemplazar una por una si se dañan.",
   contexto: [
     "La pérdida de un dedo es una de las amputaciones más frecuentes en accidentes laborales, sobre todo en fábricas. El dedo índice interviene en casi todas las tareas diarias, y perderlo afecta el trabajo y la autonomía de la persona.",
@@ -456,6 +462,7 @@ PRISMA.proyecto({
   categoria: "Universidad",
   tipo: "Dispositivo médico",
   fecha: "2024",
+  areas: ["Biomecánica", "Impresión 3D", "Electrónica"],
   resumen: "Prótesis externa impresa en 3D para quien perdió las falanges medial y distal del índice, movida por un motor y un cable, con su plan de registro, riesgos y calidad.",
   contexto: [
     "Phalan-MD toma su nombre de las falanges medial y distal, las dos que reemplaza. Es una prótesis externa para el dedo índice, izquierdo o derecho: se pone y se quita sin implante y busca devolver el agarre y la manipulación de objetos.",
@@ -509,6 +516,7 @@ PRISMA.proyecto({
   categoria: "Universidad",
   tipo: "Electrónica",
   fecha: "2025",
+  areas: ["Electrónica", "Impresión 3D", "Programación"],
   resumen: "Circuito lógico que coordina cuatro motores de una línea de prótesis con reglas de seguridad y apagado global, simulado con compuertas y llevado a un panel con Arduino.",
   contexto: [
     "Proyecto final del curso Aplicaciones de Electrónica Digital. La línea simulada tiene cuatro motores: cinta transportadora (M1), bomba de lubricación (M2), sierra láser (M3) y pulidora (M4), controlados con cuatro interruptores (S1 a S4).",
@@ -578,6 +586,7 @@ PRISMA.proyecto({
   categoria: "Universidad",
   tipo: "Electrónica",
   fecha: "2025",
+  areas: ["Electrónica"],
   resumen: "Prototipo que registra los movimientos de los ojos con electrooculografía para que personas con ELA puedan comunicarse sin mover el cuerpo.",
   contexto: [
     "La esclerosis lateral amiotrófica (ELA) daña las neuronas motoras y, con el tiempo, quita la capacidad de hablar y de moverse. En la mayoría de los casos la persona conserva el control de los ojos, y este proyecto aprovecha eso.",
@@ -624,6 +633,7 @@ PRISMA.proyecto({
   categoria: "Universidad",
   tipo: "Electrónica",
   fecha: "2025",
+  areas: ["Electrónica", "Programación"],
   resumen: "Detector de caídas con Arduino UNO para pacientes con problemas neuromusculares: alerta con LED y buzzer, pide confirmación y guarda el historial en la EEPROM.",
   contexto: [
     "Taller práctico del curso de Microprocesadores. El sistema final usaría un acelerómetro; en el prototipo un potenciómetro simula la señal de caída.",
@@ -675,6 +685,7 @@ PRISMA.proyecto({
   categoria: "Universidad",
   tipo: "Electrónica",
   fecha: "2025",
+  areas: ["Electrónica", "Programación"],
   resumen: "Sistema con Arduino UNO que vigila pulso, temperatura y respuesta galvánica de la piel, avisa cuando algo sale de rango y guarda cada evento en la EEPROM.",
   contexto: [
     "Taller práctico del curso de Microprocesadores. La idea es recordarle a la persona que tome su medicamento cuando el cuerpo muestra una condición anómala.",
@@ -728,6 +739,7 @@ PRISMA.proyecto({
   categoria: "Universidad",
   tipo: "Electrónica",
   fecha: "2025",
+  areas: ["Electrónica", "Programación"],
   resumen: "Sistema con Arduino UNO que clasifica la temperatura corporal en hipotermia, normal o fiebre con LEDs y buzzer, y calcula el promedio de las últimas lecturas.",
   contexto: [
     "Taller práctico del curso de Microprocesadores. Un potenciómetro conectado a A0 hace de sensor y el programa convierte su lectura a una temperatura entre 30,0 y 42,0 °C.",
@@ -778,6 +790,7 @@ PRISMA.proyecto({
   categoria: "Universidad",
   tipo: "Electrónica",
   fecha: "2025",
+  areas: ["Electrónica", "Programación"],
   resumen: "Unidad aritmético-lógica que suma, resta, multiplica y divide dos números de 4 bits ingresados con DIP switches y muestra el resultado en binario con LEDs.",
   contexto: [
     "Taller práctico del curso de Microprocesadores para entender cómo funciona una ALU, la parte del procesador que hace las operaciones aritméticas y lógicas.",
@@ -826,6 +839,7 @@ PRISMA.proyecto({
   categoria: "Universidad",
   tipo: "Electrónica",
   fecha: "2025",
+  areas: ["Electrónica"],
   resumen: "Alarma de luz con un fotorresistor, un transistor BC547 y un buzzer: suena cuando entra luz, simulada en Multisim y armada en protoboard.",
   contexto: [
     "Aplicación práctica basada en el experimento «The Cookie Jar Alarm» del libro A Beginner's Guide to Circuits (Dahl, 2018): una alarma que suena cuando alguien abre un frasco y entra luz.",
@@ -869,6 +883,7 @@ PRISMA.proyecto({
   categoria: "Universidad",
   tipo: "Programación",
   fecha: "2024",
+  areas: ["Programación"],
   resumen: "Guía de 28 páginas para aprender Python desde cero: algoritmos, pseudocódigo, diagramas de flujo, variables, condiciones, funciones, listas, ciclos y manejo de errores. PDF gratis.",
   contexto: [
     "La hice como portafolio del curso Fundamentos de Tecnologías de la Información. Reúne lo visto en clase durante diez semanas y lo que fui aprendiendo por fuera, con la idea de que sirva para empezar a programar sin saber nada.",

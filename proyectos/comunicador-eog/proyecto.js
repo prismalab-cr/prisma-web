@@ -5,6 +5,7 @@ PRISMA.proyecto({
   categoria: "Universidad",
   tipo: "Electrónica",
   fecha: "2025",
+  areas: ["Electrónica"],
   resumen: "Prototipo que registra los movimientos de los ojos con electrooculografía para que personas con ELA puedan comunicarse sin mover el cuerpo.",
   contexto: [
     "La esclerosis lateral amiotrófica (ELA) daña las neuronas motoras y, con el tiempo, quita la capacidad de hablar y de moverse. En la mayoría de los casos la persona conserva el control de los ojos, y este proyecto aprovecha eso.",
