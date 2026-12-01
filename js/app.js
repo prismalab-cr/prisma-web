@@ -29,7 +29,6 @@ const canales = [
   ['WhatsApp', 'Respuesta rápida', WA, 'whatsapp'],
   ['Instagram', 'Trabajos recientes', S.instagram, 'instagram'],
   ['LinkedIn', 'Perfil profesional', S.linkedin, 'linkedin'],
-  ['GitHub', 'Código de los proyectos', S.github, 'github'],
   ['MakerWorld', 'Modelos 3D', S.makerworld, 'makerworld'],
   ['Correo PRISMA', S.correoPrisma, S.correoPrisma && 'mailto:' + S.correoPrisma, 'gmail'],
   ['Correo personal', S.correoPersonal, S.correoPersonal && 'mailto:' + S.correoPersonal, 'gmail']
@@ -424,11 +423,10 @@ function abrir(slug) {
   $('f-comp').innerHTML = comp.map(c => `<li>${esc(c)}</li>`).join('');
   $('f-comp-wrap').hidden = !comp.length;
   const fl = p.archivos || [];
-  $('f-files-wrap').hidden = !fl.length && !p.github && !p.makerworld;
+  $('f-files-wrap').hidden = !fl.length && !p.makerworld;
   $('f-files').innerHTML = fl.length ? fl.map(a => `<li><a href="${esc(ruta(p, 'archivos/' + a.nombre))}" download>
       <span><b>${esc(a.nombre)}</b><br><span>${esc(a.descripcion || '')}</span></span><em>Descargar</em></a></li>`).join('')
     : '<li class="empty">Los archivos de este proyecto estarán disponibles pronto.</li>';
-  $('f-gh').hidden = !p.github; if (p.github) $('f-gh').href = p.github;
   $('f-mw').hidden = !p.makerworld; if (p.makerworld) $('f-mw').href = p.makerworld;
 
   if (!dlg.open) { dlg.showModal(); dlg.focus({ preventScroll: true }); }

@@ -18,7 +18,6 @@ PRISMA.proyecto({
     { url: "https://youtu.be/XXXXXXXXXXX", titulo: "Ensamble", descripcion: "Descripción breve." }
   ],
   archivos: [{ nombre: "pieza.stl", descripcion: "Pieza principal" }],   // en la carpeta archivos/
-  github: "",
   makerworld: "",
   borrador: true                    // bórrala cuando esté listo
 });

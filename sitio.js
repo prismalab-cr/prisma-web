@@ -21,7 +21,6 @@ PRISMA.sitio = {
   // Redes: aparecen juntas en "Contacto", en este orden. Deja "" para ocultar una.
   instagram: "https://www.instagram.com/prisma_lab_/",
   linkedin: "https://www.linkedin.com/in/luis-fernandez-6308a03a1",
-  github: "https://github.com/prismalab-cr",
   makerworld: "https://makerworld.com/en/@PRIS_MALAB",
 
   // Correos: aparecen en "Contacto". Deja "" para ocultar uno.

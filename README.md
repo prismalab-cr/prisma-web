@@ -6,7 +6,7 @@ La web no necesita instalar nada. Son archivos simples que puedes editar desde G
 
 | Quiero cambiar... | Archivo |
 |---|---|
-| Frase de inicio, Sobre mí, redes y correos (WhatsApp, Instagram, LinkedIn, GitHub, MakerWorld, correo PRISMA y personal) | `sitio.js` |
+| Frase de inicio, Sobre mí, redes y correos (WhatsApp, Instagram, LinkedIn, MakerWorld, correo PRISMA y personal) | `sitio.js` |
 | Qué proyectos aparecen y en qué orden | `proyectos/lista.js` |
 | Textos, fotos, videos y STL de un proyecto | `proyectos/<carpeta>/proyecto.js` |
 
@@ -30,7 +30,6 @@ La sección de trabajos tiene tres pestañas: **Personales**, **Universidad** y 
    videos: [{ url: "https://youtu.be/XXXXXXXXXXX", titulo: "Ensamble", descripcion: "Cómo se arma" }],
    archivos: [{ nombre: "brazo.stl", descripcion: "Pieza principal" }],
    makerworld: "https://makerworld.com/es/models/123456",
-   github: "https://github.com/usuario/brazo",
    ```
 5. Agrega `"brazo-robotico"` en `proyectos/lista.js`.
 6. Cuando esté listo, quita la línea `borrador: true`.
