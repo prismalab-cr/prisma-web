@@ -259,7 +259,7 @@ for (const p of lista) {
     <p class="kicker"><span>${codigo(p)}</span><span>${esc(cg ? 'Catálogo' : catNombre(p))}</span>${tipo ? `<span>${esc(tipo)}</span>` : p.fecha ? `<span>${esc(p.fecha)}</span>` : ''}</p>
     <h1>${esc(p.titulo)}</h1>
     ${p.resumen ? `<p class="lead">${esc(p.resumen)}</p>` : ''}
-    ${cg ? `<div class="consulta"><strong>${esc(p.precio || 'Consultar precio')}</strong>${p.hechoPor ? `<span>Hecho por ${esc(p.hechoPor)}</span>` : ''}<span>Hecho a pedido en Costa Rica. Pregunta por colores y medidas.</span>${wa ? `<a class="btn wa" href="${esc(wa)}" target="_blank" rel="noopener">Consultar por WhatsApp</a>` : ''}</div>`
+    ${cg ? `<div class="consulta${p.precio || p.hechoPor ? '' : ' solo'}">${p.precio ? `<strong>${esc(p.precio)}</strong>` : ''}${p.hechoPor ? `<span>Hecho por ${esc(p.hechoPor)}</span>` : ''}${wa ? `<a class="btn wa" href="${esc(wa)}" target="_blank" rel="noopener">Consultar por WhatsApp</a>` : ''}</div>`
           : wa ? `<div class="cta"><a class="btn" href="${esc(wa)}" target="_blank" rel="noopener">Cotizar algo similar</a></div>` : ''}
     ${specs.length ? `<h2 class="h-sec">Especificaciones</h2><dl class="specs">${specs.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : ''}
     ${archivos.length || enlaces ? `<h2 class="h-sec">${archivos.length ? 'Archivos gratis' : 'Enlaces'}</h2>${archivos.length ? `<ul class="files">${archivos.map(a => `<li><a href="/proyectos/${p.slug}/archivos/${encodeURIComponent(a.nombre)}" download><span><b>${esc(a.nombre)}</b><br><span>${esc(a.descripcion || '')}</span></span><em>Descargar</em></a></li>`).join('')}</ul>` : ''}${enlaces ? `<div class="cta">${enlaces}</div>` : ''}` : ''}

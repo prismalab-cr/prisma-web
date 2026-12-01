@@ -322,12 +322,12 @@ $('subfiltros').addEventListener('click', e => {
 const tarjeta = (p, i) => {
     const n = proyectos.indexOf(p) + 1, img = portada(p), cg = esCatalogo(p), wa = cg && waItem(p);
     const nombreCat = CATS.find(c => c.id === catDe(p)).nombre;
-    const etiqueta = p.borrador ? 'Borrador' : cg ? (p.precio || 'Consultar precio') : tab === 'todo' ? nombreCat : (p.fecha || '');
+    const etiqueta = p.borrador ? 'Borrador' : cg ? (p.precio || p.tipo || '') : tab === 'todo' ? nombreCat : (p.fecha || '');
     return `<article class="card" style="--i:${Math.min(i, 8)}">
       <a class="open" href="p/${esc(p.slug)}/" data-s="${esc(p.slug)}">
         <div class="ph">${img ? `<img src="${esc(img)}" alt="" width="800" height="600" loading="${i < 3 ? 'eager' : 'lazy'}" decoding="async">` : peak}</div>
         <div class="meta">
-          <div class="row"><span>PRS-${String(n).padStart(3, '0')}</span><span class="${p.borrador ? 'draft' : cg ? 'price' : ''}">${esc(etiqueta)}</span></div>
+          <div class="row"><span>PRS-${String(n).padStart(3, '0')}</span><span class="${p.borrador ? 'draft' : cg && p.precio ? 'price' : ''}">${esc(etiqueta)}</span></div>
           <h3>${esc(p.titulo)}</h3><p>${esc(p.resumen)}</p>
           ${p.hechoPor ? `<p class="by">Hecho por ${esc(p.hechoPor)}</p>` : ''}
         </div>
@@ -408,7 +408,10 @@ function abrir(slug) {
 
   const cg = esCatalogo(p), wa = cg && waItem(p);
   $('f-consulta').hidden = !cg;
-  $('f-precio').textContent = p.precio || 'Precio a consultar';
+  // Sin precio no se muestra ningún texto: solo el botón de WhatsApp
+  $('f-precio').textContent = p.precio || '';
+  $('f-precio').hidden = !p.precio;
+  $('f-consulta').classList.toggle('solo', !p.precio && !p.hechoPor);
   $('f-by').textContent = p.hechoPor ? `Hecho por ${p.hechoPor}` : '';
   $('f-wa').hidden = !wa; if (wa) $('f-wa').href = wa;
 
