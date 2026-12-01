@@ -264,7 +264,7 @@ for (const p of lista) {
   const porTipo = cg && tipo && relacion.length >= 2;
   const relacionados = (relacion.length >= 2 ? relacion : (cg ? catalogo : lista).filter(q => q !== p)).slice(0, 4);
   const codigoHtml = bloquesCodigo(p);
-  const enlaces = `${p.makerworld ? `<a class="btn ghost" href="${esc(p.makerworld)}" target="_blank" rel="noopener">Ver en MakerWorld</a>` : ''}`;
+  const enlaces = `${p.makerworld ? `<a class="btn ghost" href="${esc(p.makerworld)}" target="_blank" rel="noopener">Ver en MakerWorld</a>` : ''}${(p.enlaces || []).filter(e => e && /^https:\/\//.test(e.url || '')).map(e => `<a class="btn ghost" href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.texto || 'Ver enlace')}</a>`).join('')}`;
   const cuerpo = `<div class="band pg-top">${migasHtml(camino)}</div>
 <article class="band prod">
   <div class="pm">${principal}${resto ? `<div class="pm-more">${resto}</div>` : ''}</div>
