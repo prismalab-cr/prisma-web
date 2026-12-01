@@ -35,13 +35,13 @@ PRISMA.proyecto({
     "Diseño": "Fusion 360 / AutoCAD"
   },
   fotos: [
+    { foto: "render-despiece.webp", texto: "Despiece de la prótesis en el diseño 3D" },
     { foto: "dedo-impreso.webp", texto: "Prótesis de dedo impresa en 3D, con sus falanges y el cable de tracción" },
     { foto: "montaje-base.webp", texto: "Dedo montado en el índice de la mano de resina, sobre la base" },
     { foto: "servo-mano.webp", texto: "Microservo montado en el dorso de la mano de resina" },
     { foto: "arduino-servo.webp", texto: "Arduino UNO conectado al servo del prototipo" },
     { foto: "mano-resina.webp", texto: "Mano de resina usada como modelo para el prototipo" },
     { foto: "render-ensamblado.webp", texto: "Render de la prótesis ensamblada" },
-    { foto: "render-despiece.webp", texto: "Despiece de la prótesis en el diseño 3D" },
     { foto: "render-axial.webp", texto: "Vista axial de la prótesis ensamblada" },
     { foto: "diagrama-flujo.webp", texto: "Diagrama de flujo de la fabricación, del perfil del paciente a la verificación final" }
   ],
