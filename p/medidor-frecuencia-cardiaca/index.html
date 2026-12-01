@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es-CR" prefix="og: https://ogp.me/ns#">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medidor de frecuencia cardíaca con LM358 y Arduino · Proyecto universitario | PRISMA Lab CR</title>
+<meta name="description" content="Medidor de pulso por fotopletismografía: un LED infrarrojo y un fototransistor detectan el latido, un LM358 amplifica la señal y un Arduino calcula los BPM y los muestra en una pantalla LCD. Proyecto de PRISMA Lab CR, Costa Rica. Archivos gratis para descargar.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://prismalabcr.com/p/medidor-frecuencia-cardiaca/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_CR">
+<meta property="og:site_name" content="PRISMA Lab CR">
+<meta property="og:title" content="Medidor de frecuencia cardíaca con LM358 y Arduino · Proyecto universitario | PRISMA Lab CR">
+<meta property="og:description" content="Medidor de pulso por fotopletismografía: un LED infrarrojo y un fototransistor detectan el latido, un LM358 amplifica la señal y un Arduino calcula los BPM y los muestra en una pantalla LCD. Proyecto de PRISMA Lab CR, Costa Rica. Archivos gratis para descargar.">
+<meta property="og:url" content="https://prismalabcr.com/p/medidor-frecuencia-cardiaca/">
+<meta property="og:image" content="https://prismalabcr.com/proyectos/medidor-frecuencia-cardiaca/fotos/og.jpg">
+<meta property="og:image:secure_url" content="https://prismalabcr.com/proyectos/medidor-frecuencia-cardiaca/fotos/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="Circuito armado en protoboard con el Arduino Nano, el LM358, el sensor infrarrojo y el potenciómetro">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://prismalabcr.com/proyectos/medidor-frecuencia-cardiaca/fotos/og.jpg">
+<link rel="icon" href="/assets/logo-mark.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/logo.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/logo.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0f10" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="/assets/fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=202612012013">
+<link rel="stylesheet" href="/css/paginas.css?v=202612012013">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","@id":"https://prismalabcr.com/p/medidor-frecuencia-cardiaca/#item","name":"Medidor de frecuencia cardíaca con LM358 y Arduino","description":"Medidor de pulso por fotopletismografía: un LED infrarrojo y un fototransistor detectan el latido, un LM358 amplifica la señal y un Arduino calcula los BPM y los muestra en una pantalla LCD.","url":"https://prismalabcr.com/p/medidor-frecuencia-cardiaca/","image":["https://prismalabcr.com/proyectos/medidor-frecuencia-cardiaca/fotos/circuito-protoboard.webp","https://prismalabcr.com/proyectos/medidor-frecuencia-cardiaca/fotos/esquematico-multisim.webp","https://prismalabcr.com/proyectos/medidor-frecuencia-cardiaca/fotos/simulacion-senal.webp"],"inLanguage":"es-CR","creator":{"@id":"https://prismalabcr.com/#prisma"},"dateCreated":"2025","genre":"Universidad","additionalProperty":[{"@type":"PropertyValue","name":"Curso","value":"Circuitos Integrados Lineales, ULACIT"},{"@type":"PropertyValue","name":"Principio","value":"Fotopletismografía (PPG)"},{"@type":"PropertyValue","name":"Amplificador","value":"LM358, una sola fuente de 5 V"},{"@type":"PropertyValue","name":"Ganancia","value":"101 (1 + 100 kΩ / 1 kΩ)"},{"@type":"PropertyValue","name":"Umbral en Arduino","value":"530 en A0"},{"@type":"PropertyValue","name":"Pantalla","value":"LCD 16×2"},{"@type":"PropertyValue","name":"Simulación","value":"Multisim 14"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://prismalabcr.com/"},{"@type":"ListItem","position":2,"name":"Proyectos","item":"https://prismalabcr.com/proyectos/"},{"@type":"ListItem","position":3,"name":"Medidor de frecuencia cardíaca con LM358 y Arduino","item":"https://prismalabcr.com/p/medidor-frecuencia-cardiaca/"}]}</script>
+</head>
+<body class="pg">
+<header class="nav">
+  <a class="brand" href="/" aria-label="PRISMA Lab CR, inicio"><img class="wm wm-l" src="/assets/logo-header.png" width="446" height="52" alt="PRISMA Lab CR" draggable="false"><img class="wm wm-d" src="/assets/logo-header-dark.png" width="446" height="52" alt="" aria-hidden="true" draggable="false"></a>
+  <nav class="pnav" aria-label="Secciones"><a href="/catalogo/">Catálogo</a><a href="/proyectos/" aria-current="page">Proyectos</a><a href="/contacto/">Contacto</a></nav>
+</header>
+<main>
+<div class="band pg-top"><nav class="crumbs" aria-label="Estás en"><a href="/">Inicio</a><span aria-hidden="true">/</span><a href="/proyectos/">Proyectos</a><span aria-hidden="true">/</span><span aria-current="page">Medidor de frecuencia cardíaca con LM358 y Arduino</span></nav></div>
+<article class="band prod">
+  <div class="pm"><figure class="pm-main"><img src="/proyectos/medidor-frecuencia-cardiaca/fotos/circuito-protoboard.webp" alt="Circuito armado en protoboard con el Arduino Nano, el LM358, el sensor infrarrojo y el potenciómetro" width="1599" height="899" fetchpriority="high" decoding="async"></figure><div class="pm-more"><figure><img src="/proyectos/medidor-frecuencia-cardiaca/fotos/mini/esquematico-multisim.webp" alt="Esquemático en Multisim: sensor infrarrojo, etapa de ganancia y comparador con el LM358" width="800" height="423" loading="lazy" decoding="async"></figure><figure><img src="/proyectos/medidor-frecuencia-cardiaca/fotos/mini/simulacion-senal.webp" alt="Gráfica de la señal: en rojo la señal detectada y en azul la señal amplificada" width="800" height="304" loading="lazy" decoding="async"></figure></div></div>
+  <div class="pi">
+    <p class="kicker"><span>PRS-003</span><span>Universidad</span><span>Electrónica</span><span>2025</span></p>
+    <h1>Medidor de frecuencia cardíaca con LM358 y Arduino</h1>
+    <p class="lead">Medidor de pulso por fotopletismografía: un LED infrarrojo y un fototransistor detectan el latido, un LM358 amplifica la señal y un Arduino calcula los BPM y los muestra en una pantalla LCD.</p>
+    <div class="cta"><a class="btn" href="https://wa.me/50685120433?text=Hola%20PRISMA%20Lab%20CR%2C%20quiero%20cotizar%20una%20pieza" target="_blank" rel="noopener">Cotizar algo similar</a></div>
+    <h2 class="h-sec">Especificaciones</h2><dl class="specs"><dt>Curso</dt><dd>Circuitos Integrados Lineales, ULACIT</dd><dt>Principio</dt><dd>Fotopletismografía (PPG)</dd><dt>Amplificador</dt><dd>LM358, una sola fuente de 5 V</dd><dt>Ganancia</dt><dd>101 (1 + 100 kΩ / 1 kΩ)</dd><dt>Umbral en Arduino</dt><dd>530 en A0</dd><dt>Pantalla</dt><dd>LCD 16×2</dd><dt>Simulación</dt><dd>Multisim 14</dd></dl>
+    <h2 class="h-sec">Descargas</h2><ul class="files"><li><a href="/proyectos/medidor-frecuencia-cardiaca/archivos/medidor-frecuencia-cardiaca.ms14" download><span><b>medidor-frecuencia-cardiaca.ms14</b><br><span>Circuito completo para abrir y simular en Multisim 14</span></span><em>Descargar</em></a></li></ul>
+  </div>
+</article>
+<section class="band pg-cols">
+  <div><h2 class="h-sec">Contexto</h2><div class="prose"><p>Proyecto final del curso Circuitos Integrados Lineales. El objetivo fue entender por dentro lo que hacen los sensores de pulso comerciales: captar una señal fisiológica muy débil, acondicionarla con amplificadores operacionales y convertirla en un número de pulsaciones por minuto.</p><p>Funciona por fotopletismografía (PPG): el LED infrarrojo ilumina el dedo y el fototransistor recibe la luz que regresa. Con cada latido aumenta el volumen de sangre en los capilares, se absorbe más luz y cambia la corriente del fototransistor.</p><p>Esa variación es de pocos milivoltios, así que pasa por un LM358. La primera etapa es un amplificador no inversor con ganancia 1 + 100 kΩ / 1 kΩ = 101. La segunda compara la señal con un umbral ajustable con un potenciómetro y enciende un LED con cada latido. El LM358 se eligió porque trabaja con una sola fuente de 5 V, acepta entradas cercanas a tierra y trae dos amplificadores en un solo integrado.</p><p>El circuito se diseñó y simuló primero en Multisim y después se armó en protoboard. Al principio la señal tenía mucho ruido; con ajustes en el circuito y revisando las conexiones se logró una lectura más estable.</p><p>El Arduino lee la señal en A0. Cuando supera el umbral de 530 y el BPM calculado es de 201 o menos, enciende el LED del pin 13 y el buzzer del pin 2 y dibuja un corazón en la LCD 16×2; también muestra el valor de BPM en todo momento. La medición es sensible al movimiento, a la presión del dedo y a la luz ambiente, algo normal en sensores PPG básicos.</p></div></div>
+  <div><h2 class="h-sec">Componentes</h2><ol class="bom"><li><div><b>Arduino Nano</b><span>Lee la señal del sensor, calcula los BPM y controla la pantalla, el LED y el buzzer.</span></div></li><li><div><b>LED infrarrojo</b><span>Ilumina el dedo para medir los cambios de volumen de sangre.</span></div></li><li><div><b>Fototransistor</b><span>Recibe la luz reflejada y la convierte en una señal eléctrica que sigue el pulso.</span></div></li><li><div><b>Amplificador operacional LM358</b><span>Amplifica la señal 101 veces y la compara con un umbral para detectar cada latido.</span></div></li><li><div><b>Potenciómetro de 100 kΩ</b><span>Ajusta el umbral de detección del latido.</span></div></li><li><div><b>Resistencias (100 Ω, 220 Ω, 1 kΩ, 10 kΩ y 100 kΩ)</b><span>Limitan la corriente de los LEDs, polarizan el fototransistor y fijan la ganancia.</span></div></li><li><div><b>Capacitor de 1 µF</b><span>Acopla la señal del sensor a la etapa de amplificación.</span></div></li><li><div><b>LED rojo</b><span>Parpadea con cada latido detectado por el circuito analógico.</span></div></li><li><div><b>Pantalla LCD 16×2</b><span>Muestra los BPM y un corazón que parpadea con el pulso.</span></div></li><li><div><b>Buzzer</b><span>Suena con cada latido.</span></div></li><li><div><b>Protoboard y cables</b><span>Montaje del circuito.</span></div></li></ol></div>
+</section>
+
+<section class="band pg-sec"><h2 class="h-sec">Código</h2><div class="codigo"><p class="code-nota">Transcrito de las capturas del informe. La función interruptSetup(), que calcula el BPM con una interrupción, está en otra pestaña del Arduino IDE y no aparece en el informe.</p><figure class="code-b"><figcaption><span><b>medidor-frecuencia-cardiaca.ino</b> · Programa principal · 62 líneas</span><a href="/proyectos/medidor-frecuencia-cardiaca/codigo/medidor-frecuencia-cardiaca.ino" download>Descargar</a></figcaption><pre tabindex="0"><code><span class="k-d">#include</span> &lt;LiquidCrystal.h&gt;
+
+<span class="k-c">//                RS,E,D4,D5,D6,D7</span>
+LiquidCrystal lcd(12,11,6,5,4,3);
+
+int pulsePin = 0;
+<span class="k-c">// Estas variables son volatiles</span>
+volatile int BPM;
+volatile int Signal;
+volatile int IBI = 600;
+volatile boolean Pulse = false;
+volatile boolean QS = false;
+
+byte heart[8] = {
+  0b00000,
+  0b01010,
+  0b11111,
+  0b11111,
+  0b11111,
+  0b01110,
+  0b00100,
+  0b00000
+};
+
+void setup() {
+  lcd.begin(16,2);
+  lcd.createChar(0, heart);
+  pinMode(13, OUTPUT);
+  pinMode(2,OUTPUT);
+  Serial.begin(9600);
+  interruptSetup();
+
+}
+
+void loop() {
+  int pulso = analogRead(A0);
+  if (pulso &gt;= 530 &amp;&amp; BPM &lt;= 201) {
+    digitalWrite(13, HIGH);
+    digitalWrite(2,HIGH);
+    lcd.setCursor(9,0);
+    lcd.write(byte(0));
+  }
+  else{
+    digitalWrite(13, LOW);
+    digitalWrite(2,LOW);
+    lcd.setCursor(9,0);
+    lcd.write(<span class="k-s">&quot; &quot;</span>);
+  }
+
+  lcd.setCursor(1,0);
+  lcd.write(<span class="k-s">&quot;BPM= &quot;</span>);
+  lcd.print(BPM);
+  lcd.write(<span class="k-s">&quot;   &quot;</span>);
+  <span class="k-c">//lcd.write(byte(0));</span>
+
+  <span class="k-c">//Serial.print(&quot;BPM = &quot;);</span>
+  <span class="k-c">//Serial.println(pulso);</span>
+  if (QS == true){
+    QS = false;
+  }
+
+}</code></pre></figure></div></section>
+
+<section class="band pg-sec tint"><div class="sec-head"><h2>Otros proyectos</h2><a class="more" href="/proyectos/">Ver todo<svg class="arr" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div class="grid-p"><article class="card"><a class="open" href="/p/logica-difusa-hemodialisis/"><div class="ph"><img src="/proyectos/logica-difusa-hemodialisis/fotos/mini/comparacion-pid-difuso.webp" alt="Respuesta de la PAM: el PID (amarillo) se pasa y oscila, la lógica difusa (azul) llega a 70 mmHg sin sobreimpulso" width="800" height="600" loading="eager" decoding="async"></div><div class="meta"><div class="row"><span>PRS-001</span><span>Universidad</span></div><h3>Lógica difusa para la estabilidad hemodinámica en hemodiálisis</h3><p>Controlador difuso tipo Mamdani que ajusta la tasa de ultrafiltración según la presión arterial media para evitar la hipotensión durante la hemodiálisis, simulado en MATLAB y Simulink y comparado con un PID.</p></div></a></article>
+<article class="card"><a class="open" href="/p/monitor-emg/"><div class="ph"><img src="/proyectos/monitor-emg/fotos/mini/monitor-emg.webp" alt="Monitor EMG impreso en blanco con el cable de tres electrodos conectado" width="800" height="600" loading="eager" decoding="async"></div><div class="meta"><div class="row"><span>PRS-002</span><span>Universidad</span></div><h3>Monitor de actividad muscular EMG</h3><p>Dispositivo portátil que mide la actividad eléctrica del músculo con electrodos de superficie y un ESP32, en una carcasa impresa en 3D.</p></div></a></article>
+<article class="card"><a class="open" href="/p/protesis-hallux/"><div class="ph"><img src="/proyectos/protesis-hallux/fotos/mini/ensamble.webp" alt="Render de la prótesis del hallux ensamblada" width="800" height="600" loading="eager" decoding="async"></div><div class="meta"><div class="row"><span>PRS-004</span><span>Universidad</span></div><h3>Prótesis biomecánica del hallux</h3><p>Prótesis modular del dedo gordo del pie para personas con amputación por diabetes, con análisis de cargas, planos y piezas diseñadas en CAD.</p></div></a></article>
+<article class="card"><a class="open" href="/p/protesis-dedo-indice/"><div class="ph"><img src="/proyectos/protesis-dedo-indice/fotos/mini/ensamble-final.webp" alt="Ensamble final de las cinco piezas en Fusion 360" width="800" height="600" loading="lazy" decoding="async"></div><div class="meta"><div class="row"><span>PRS-005</span><span>Universidad</span></div><h3>Prótesis modular de dedo índice</h3><p>Prótesis mecánica de dedo índice impresa en 3D, hecha de cinco piezas que encajan sin tornillos y se pueden reemplazar una por una si se dañan.</p></div></a></article></div></section>
+</main>
+<footer class="foot band pfoot">
+  <div class="pf-top"><a class="brand" href="/" aria-label="PRISMA Lab CR, inicio"><img class="wm wm-l" src="/assets/logo-header.png" width="446" height="52" alt="PRISMA Lab CR" draggable="false"><img class="wm wm-d" src="/assets/logo-header-dark.png" width="446" height="52" alt="" aria-hidden="true" draggable="false"></a><nav class="pf-links" aria-label="Páginas"><div><b>Catálogo</b><a href="/catalogo/">Todo el catálogo</a><a href="/catalogo/llaveros/">Llaveros</a><a href="/catalogo/figuras/">Figuras</a><a href="/catalogo/decoracion/">Decoración</a><a href="/catalogo/soportes/">Soportes</a><a href="/catalogo/juegos/">Juegos</a></div><div><b>PRISMA Lab CR</b><a href="/proyectos/">Proyectos</a><a href="/#sobre-mi">Sobre mí</a><a href="/contacto/">Contacto</a></div></nav></div>
+  <span>© 2026 PRISMA Lab CR · Impresión 3D hecha en Costa Rica</span>
+</footer>
+<a class="fab" href="https://wa.me/50685120433?text=Hola%20PRISMA%20Lab%20CR%2C%20quiero%20cotizar%20una%20pieza" target="_blank" rel="noopener" aria-label="Cotizar por WhatsApp"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>Cotizar por WhatsApp</span></a>
+</body>
+</html>

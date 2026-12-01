@@ -10,7 +10,9 @@
    Ejemplo:  PRISMA.lista = ["brazo-robotico", "soporte-celular"];
    ============================================================ */
 PRISMA.lista = [
+  "logica-difusa-hemodialisis",
   "monitor-emg",
+  "medidor-frecuencia-cardiaca",
   "protesis-hallux",
   "protesis-dedo-indice",
   "phalan-md",
@@ -63,6 +65,76 @@ PRISMA.lista = [
   "cuchillo-decorativo",
   "esfera-dorada-alada"
 ];
+
+;
+PRISMA._carpeta = "logica-difusa-hemodialisis";
+/* Esquema de lógica difusa para el control de la estabilidad hemodinámica durante la hemodiálisis
+   Proyecto de Circuitos de Control Automático (ULACIT, Ingeniería Biomédica, 2025). */
+PRISMA.proyecto({
+  titulo: "Lógica difusa para la estabilidad hemodinámica en hemodiálisis",
+  categoria: "Universidad",
+  tipo: "Control automático",
+  fecha: "2025",
+  resumen: "Controlador difuso tipo Mamdani que ajusta la tasa de ultrafiltración según la presión arterial media para evitar la hipotensión durante la hemodiálisis, simulado en MATLAB y Simulink y comparado con un PID.",
+  contexto: [
+    "Proyecto del curso Circuitos de Control Automático. Durante la hemodiálisis la máquina extrae líquido con una tasa de ultrafiltración (UFR). Si extrae demasiado rápido, baja el volumen de sangre, cae la presión arterial media (PAM = GC × Rp) y el paciente puede tener una hipotensión.",
+    "La idea fue imitar el razonamiento del personal de salud con lógica difusa: en lugar de un sí o no, cada variable puede ser en parte baja, normal o alta. Con reglas del tipo si-entonces, el controlador reduce la extracción cuando la presión se acerca a valores de riesgo y la mantiene cuando el paciente está estable.",
+    "Se usaron rangos clínicos de referencia: PAM normal entre 70 y 110 mmHg, alerta entre 60 y 70 mmHg y riesgo por debajo de 60 mmHg; frecuencia cardíaca normal entre 60 y 100 lpm.",
+    "El controlador Mamdani tiene dos entradas, el error de la PAM (Negativo, Cero, Positivo) y su derivada (Decreciente, Estable, Creciente), y una salida, el cambio de UFR, con cinco niveles: Reducir mucho, Reducir, Mantener, Aumentar y Aumentar mucho. Todas las funciones de membresía son triangulares.",
+    "En MATLAB se programó un modelo hemodinámico simplificado: la UFR cambia el volumen, el volumen cambia la PAM con una respuesta de primer orden. Hay dos perfiles de paciente, uno normal y otro más sensible. En Simulink el bloque Fuzzy Logic Controller se conectó en lazo cerrado con ese modelo, y en un segundo diagrama se puso a competir contra un PID con la misma planta y la misma referencia."
+  ],
+  logros: [
+    "El controlador difuso llevó la PAM a la referencia de 70 mmHg sin sobreimpulso ni oscilaciones, mientras que el PID se pasó y osciló antes de estabilizarse.",
+    "Cuando la PAM se acerca o baja de 60 mmHg, el controlador reduce la UFR por su cuenta; en condiciones estables la mantiene cerca de su valor base.",
+    "El sistema distingue estados hemodinámicos estables, inestables y críticos dentro de la simulación.",
+    "Las reglas se escriben en lenguaje clínico (reducir, mantener, aumentar), así que se pueden leer y ajustar sin reescribir ecuaciones."
+  ],
+  comparacion: {
+    titulo: "PID contra lógica difusa",
+    columnas: ["", "PID", "Lógica difusa"],
+    filas: [
+      ["Referencia", "PAM de 70 mmHg", "PAM de 70 mmHg"],
+      ["Pico máximo", "≈ 123 mmHg", "70 mmHg, sin pasarse"],
+      ["Oscilaciones", "Sí, baja hasta ≈ 61 mmHg antes de asentarse", "Ninguna"],
+      ["Se estabiliza en", "t ≈ 70 de la simulación", "t ≈ 25 de la simulación"],
+      ["Cómo decide", "Ecuación con ganancias fijas", "Reglas si-entonces con funciones de membresía"]
+    ],
+    nota: "Valores leídos de la gráfica de Simulink: misma planta de primer orden y misma referencia para los dos controladores."
+  },
+  componentes: [
+    { nombre: "MATLAB", funcion: "Define los parámetros del modelo hemodinámico y de los dos pacientes." },
+    { nombre: "Fuzzy Logic Designer", funcion: "Crea las funciones de membresía y la base de reglas Mamdani." },
+    { nombre: "Simulink", funcion: "Conecta el controlador y el modelo en lazo cerrado y grafica PAM, volumen y UFR." },
+    { nombre: "Bloque Fuzzy Logic Controller", funcion: "Recibe el error de la PAM y su derivada y entrega el cambio de UFR." },
+    { nombre: "Bloque PID", funcion: "Controlador convencional usado como punto de comparación." },
+    { nombre: "Modelo de primer orden", funcion: "Representa cómo responde la presión arterial a los cambios de volumen." }
+  ],
+  especificaciones: {
+    "Curso": "Circuitos de Control Automático, ULACIT",
+    "Tipo de controlador": "Difuso Mamdani",
+    "Entradas": "Error de PAM (3 niveles) y su derivada (3 niveles)",
+    "Salida": "Cambio de UFR (5 niveles)",
+    "Funciones de membresía": "Triangulares",
+    "Referencia": "PAM de 70 mmHg",
+    "Herramientas": "MATLAB y Simulink"
+  },
+  fotos: [
+    { foto: "comparacion-pid-difuso.webp", texto: "Respuesta de la PAM: el PID (amarillo) se pasa y oscila, la lógica difusa (azul) llega a 70 mmHg sin sobreimpulso" },
+    { foto: "estructura-mamdani.webp", texto: "Estructura del controlador Mamdani: error de PAM y su derivada como entradas, cambio de UFR como salida" },
+    { foto: "funciones-error-pam.webp", texto: "Funciones de membresía del error de PAM: negativo, cero y positivo" },
+    { foto: "funciones-derivada-error.webp", texto: "Funciones de membresía de la derivada del error: decreciente, estable y creciente" },
+    { foto: "funciones-salida-ufr.webp", texto: "Funciones de membresía de la salida: reducir mucho, reducir, mantener, aumentar y aumentar mucho" },
+    { foto: "simulink-pid-vs-difuso.webp", texto: "Diagrama de Simulink que compara el PID y el controlador difuso con la misma planta" },
+    { foto: "simulink-modelo-hemodinamico.webp", texto: "Modelo hemodinámico en Simulink: UFR, volumen y PAM en lazo cerrado con el controlador difuso" },
+    { foto: "resultado-pam.webp", texto: "Resultado: presión arterial media durante la simulación" },
+    { foto: "resultado-volumen.webp", texto: "Resultado: volumen sanguíneo relativo, que baja por la ultrafiltración" },
+    { foto: "resultado-ufr.webp", texto: "Resultado: la UFR que aplica el controlador, que se reduce cuando la presión se acerca al rango de riesgo" }
+  ],
+  codigo: [
+    { archivo: "modelo_hemodinamico.m", titulo: "Parámetros del modelo", nota: "Script de MATLAB que carga las condiciones base, los dos perfiles de paciente y los límites de UFR que usa el controlador difuso en Simulink." }
+  ],
+  archivos: []
+});
 
 ;
 PRISMA._carpeta = "monitor-emg";
@@ -124,6 +196,58 @@ PRISMA.proyecto({
     { nombre: "monitor-emg-carcasa.3mf", descripcion: "Carcasa completa (tapa y base), lista para Bambu Studio u OrcaSlicer" }
   ],
   makerworld: "https://makerworld.com/en/models/3710753-emg-muscle-monitor-enclosure"
+});
+
+;
+PRISMA._carpeta = "medidor-frecuencia-cardiaca";
+/* Medidor de frecuencia cardíaca por fotopletismografía con LM358 y Arduino
+   Proyecto final de Circuitos Integrados Lineales (ULACIT, Ingeniería Biomédica, diciembre 2025). */
+PRISMA.proyecto({
+  titulo: "Medidor de frecuencia cardíaca con LM358 y Arduino",
+  categoria: "Universidad",
+  tipo: "Electrónica",
+  fecha: "2025",
+  resumen: "Medidor de pulso por fotopletismografía: un LED infrarrojo y un fototransistor detectan el latido, un LM358 amplifica la señal y un Arduino calcula los BPM y los muestra en una pantalla LCD.",
+  contexto: [
+    "Proyecto final del curso Circuitos Integrados Lineales. El objetivo fue entender por dentro lo que hacen los sensores de pulso comerciales: captar una señal fisiológica muy débil, acondicionarla con amplificadores operacionales y convertirla en un número de pulsaciones por minuto.",
+    "Funciona por fotopletismografía (PPG): el LED infrarrojo ilumina el dedo y el fototransistor recibe la luz que regresa. Con cada latido aumenta el volumen de sangre en los capilares, se absorbe más luz y cambia la corriente del fototransistor.",
+    "Esa variación es de pocos milivoltios, así que pasa por un LM358. La primera etapa es un amplificador no inversor con ganancia 1 + 100 kΩ / 1 kΩ = 101. La segunda compara la señal con un umbral ajustable con un potenciómetro y enciende un LED con cada latido. El LM358 se eligió porque trabaja con una sola fuente de 5 V, acepta entradas cercanas a tierra y trae dos amplificadores en un solo integrado.",
+    "El circuito se diseñó y simuló primero en Multisim y después se armó en protoboard. Al principio la señal tenía mucho ruido; con ajustes en el circuito y revisando las conexiones se logró una lectura más estable.",
+    "El Arduino lee la señal en A0. Cuando supera el umbral de 530 y el BPM calculado es de 201 o menos, enciende el LED del pin 13 y el buzzer del pin 2 y dibuja un corazón en la LCD 16×2; también muestra el valor de BPM en todo momento. La medición es sensible al movimiento, a la presión del dedo y a la luz ambiente, algo normal en sensores PPG básicos."
+  ],
+  componentes: [
+    { nombre: "Arduino Nano", funcion: "Lee la señal del sensor, calcula los BPM y controla la pantalla, el LED y el buzzer." },
+    { nombre: "LED infrarrojo", funcion: "Ilumina el dedo para medir los cambios de volumen de sangre." },
+    { nombre: "Fototransistor", funcion: "Recibe la luz reflejada y la convierte en una señal eléctrica que sigue el pulso." },
+    { nombre: "Amplificador operacional LM358", funcion: "Amplifica la señal 101 veces y la compara con un umbral para detectar cada latido." },
+    { nombre: "Potenciómetro de 100 kΩ", funcion: "Ajusta el umbral de detección del latido." },
+    { nombre: "Resistencias (100 Ω, 220 Ω, 1 kΩ, 10 kΩ y 100 kΩ)", funcion: "Limitan la corriente de los LEDs, polarizan el fototransistor y fijan la ganancia." },
+    { nombre: "Capacitor de 1 µF", funcion: "Acopla la señal del sensor a la etapa de amplificación." },
+    { nombre: "LED rojo", funcion: "Parpadea con cada latido detectado por el circuito analógico." },
+    { nombre: "Pantalla LCD 16×2", funcion: "Muestra los BPM y un corazón que parpadea con el pulso." },
+    { nombre: "Buzzer", funcion: "Suena con cada latido." },
+    { nombre: "Protoboard y cables", funcion: "Montaje del circuito." }
+  ],
+  especificaciones: {
+    "Curso": "Circuitos Integrados Lineales, ULACIT",
+    "Principio": "Fotopletismografía (PPG)",
+    "Amplificador": "LM358, una sola fuente de 5 V",
+    "Ganancia": "101 (1 + 100 kΩ / 1 kΩ)",
+    "Umbral en Arduino": "530 en A0",
+    "Pantalla": "LCD 16×2",
+    "Simulación": "Multisim 14"
+  },
+  fotos: [
+    { foto: "circuito-protoboard.webp", texto: "Circuito armado en protoboard con el Arduino Nano, el LM358, el sensor infrarrojo y el potenciómetro" },
+    { foto: "esquematico-multisim.webp", texto: "Esquemático en Multisim: sensor infrarrojo, etapa de ganancia y comparador con el LM358" },
+    { foto: "simulacion-senal.webp", texto: "Gráfica de la señal: en rojo la señal detectada y en azul la señal amplificada" }
+  ],
+  codigo: [
+    { archivo: "medidor-frecuencia-cardiaca.ino", titulo: "Programa principal", nota: "Transcrito de las capturas del informe. La función interruptSetup(), que calcula el BPM con una interrupción, está en otra pestaña del Arduino IDE y no aparece en el informe." }
+  ],
+  archivos: [
+    { nombre: "medidor-frecuencia-cardiaca.ms14", descripcion: "Circuito completo para abrir y simular en Multisim 14" }
+  ]
 });
 
 ;
