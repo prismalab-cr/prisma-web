@@ -70,6 +70,7 @@
 
 ## Proyectos
 
+- [Agitador de bolsas de sangre con PLC y Arduino](https://prismalabcr.com/p/agitador-de-sangre/): Prototipo impreso en 3D que balancea una bolsa de sangre entre 0° y 45° para evitar que los glóbulos rojos se sedimenten. Un PLC maneja el arranque, el paro y los tiempos, y un Arduino mueve el motor paso a paso.
 - [Lógica difusa para la estabilidad hemodinámica en hemodiálisis](https://prismalabcr.com/p/logica-difusa-hemodialisis/): Controlador difuso tipo Mamdani que ajusta la tasa de ultrafiltración según la presión arterial media para evitar la hipotensión durante la hemodiálisis, simulado en MATLAB y Simulink y comparado con un PID.
 - [Modelo de ultrafiltración en hemodiálisis](https://prismalabcr.com/p/modelo-ultrafiltracion/): Prototipo impreso en 3D que muestra cómo se mueve el líquido entre el tronco, los brazos y las piernas durante la ultrafiltración, con su modelo matemático, función de transferencia y simulación en MATLAB y Simulink.
 - [Monitor de actividad muscular EMG](https://prismalabcr.com/p/monitor-emg/): Dispositivo portátil que mide la actividad eléctrica del músculo con electrodos de superficie y un ESP32, en una carcasa impresa en 3D.
