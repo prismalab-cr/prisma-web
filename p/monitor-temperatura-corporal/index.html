@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es-CR" prefix="og: https://ogp.me/ns#">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monitor de temperatura corporal · Proyecto universitario | PRISMA Lab CR</title>
+<meta name="description" content="Sistema con Arduino UNO que clasifica la temperatura corporal en hipotermia, normal o fiebre con LEDs y buzzer, y calcula el promedio de las últimas lecturas. Proyecto de PRISMA Lab CR, Costa Rica.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://prismalabcr.com/p/monitor-temperatura-corporal/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_CR">
+<meta property="og:site_name" content="PRISMA Lab CR">
+<meta property="og:title" content="Monitor de temperatura corporal · Proyecto universitario | PRISMA Lab CR">
+<meta property="og:description" content="Sistema con Arduino UNO que clasifica la temperatura corporal en hipotermia, normal o fiebre con LEDs y buzzer, y calcula el promedio de las últimas lecturas. Proyecto de PRISMA Lab CR, Costa Rica.">
+<meta property="og:url" content="https://prismalabcr.com/p/monitor-temperatura-corporal/">
+<meta property="og:image" content="https://prismalabcr.com/proyectos/monitor-temperatura-corporal/fotos/og.jpg">
+<meta property="og:image:secure_url" content="https://prismalabcr.com/proyectos/monitor-temperatura-corporal/fotos/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="900">
+<meta property="og:image:height" content="1200">
+<meta property="og:image:alt" content="Monitor de temperatura armado en protoboard con Arduino UNO">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://prismalabcr.com/proyectos/monitor-temperatura-corporal/fotos/og.jpg">
+<link rel="icon" href="/assets/logo-mark.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/logo.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/logo.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0f10" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="/assets/fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=202612011831">
+<link rel="stylesheet" href="/css/paginas.css?v=202612011831">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","@id":"https://prismalabcr.com/p/monitor-temperatura-corporal/#item","name":"Monitor de temperatura corporal","description":"Sistema con Arduino UNO que clasifica la temperatura corporal en hipotermia, normal o fiebre con LEDs y buzzer, y calcula el promedio de las últimas lecturas.","url":"https://prismalabcr.com/p/monitor-temperatura-corporal/","image":["https://prismalabcr.com/proyectos/monitor-temperatura-corporal/fotos/circuito-fisico.webp","https://prismalabcr.com/proyectos/monitor-temperatura-corporal/fotos/prueba-potenciometro.webp","https://prismalabcr.com/proyectos/monitor-temperatura-corporal/fotos/circuito-tinkercad.webp"],"inLanguage":"es-CR","creator":{"@id":"https://prismalabcr.com/#prisma"},"dateCreated":"2025","genre":"Universidad","additionalProperty":[{"@type":"PropertyValue","name":"Curso","value":"Microprocesadores, ULACIT"},{"@type":"PropertyValue","name":"Placa","value":"Arduino UNO"},{"@type":"PropertyValue","name":"Rango simulado","value":"30,0 a 42,0 °C"},{"@type":"PropertyValue","name":"Rango normal","value":"36,5 a 37,7 °C"},{"@type":"PropertyValue","name":"Lecturas","value":"Cada 0,5 s, promedio de 10"},{"@type":"PropertyValue","name":"Simulación","value":"Tinkercad"},{"@type":"PropertyValue","name":"Lenguaje","value":"C++ (Arduino), con clases"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://prismalabcr.com/"},{"@type":"ListItem","position":2,"name":"Proyectos","item":"https://prismalabcr.com/proyectos/"},{"@type":"ListItem","position":3,"name":"Monitor de temperatura corporal","item":"https://prismalabcr.com/p/monitor-temperatura-corporal/"}]}</script>
+</head>
+<body class="pg">
+<header class="nav">
+  <a class="brand" href="/" aria-label="PRISMA Lab CR, inicio"><img class="wm wm-l" src="/assets/logo-header.png" width="446" height="52" alt="PRISMA Lab CR" draggable="false"><img class="wm wm-d" src="/assets/logo-header-dark.png" width="446" height="52" alt="" aria-hidden="true" draggable="false"></a>
+  <nav class="pnav" aria-label="Secciones"><a href="/catalogo/">Catálogo</a><a href="/proyectos/" aria-current="page">Proyectos</a><a href="/contacto/">Contacto</a></nav>
+</header>
+<main>
+<div class="band pg-top"><nav class="crumbs" aria-label="Estás en"><a href="/">Inicio</a><span aria-hidden="true">/</span><a href="/proyectos/">Proyectos</a><span aria-hidden="true">/</span><span aria-current="page">Monitor de temperatura corporal</span></nav></div>
+<article class="band prod">
+  <div class="pm"><figure class="pm-main"><img src="/proyectos/monitor-temperatura-corporal/fotos/circuito-fisico.webp" alt="Monitor de temperatura armado en protoboard con Arduino UNO" width="1200" height="1600" fetchpriority="high" decoding="async"></figure><div class="pm-more"><figure><img src="/proyectos/monitor-temperatura-corporal/fotos/mini/prueba-potenciometro.webp" alt="Prueba girando el potenciómetro para cambiar la temperatura simulada" width="780" height="694" loading="lazy" decoding="async"></figure><figure><img src="/proyectos/monitor-temperatura-corporal/fotos/mini/circuito-tinkercad.webp" alt="Circuito en Tinkercad con LEDs, buzzer, interruptor y botón" width="800" height="478" loading="lazy" decoding="async"></figure></div></div>
+  <div class="pi">
+    <p class="kicker"><span>PRS-006</span><span>Universidad</span><span>Electrónica</span><span>2025</span></p>
+    <h1>Monitor de temperatura corporal</h1>
+    <p class="lead">Sistema con Arduino UNO que clasifica la temperatura corporal en hipotermia, normal o fiebre con LEDs y buzzer, y calcula el promedio de las últimas lecturas.</p>
+    <div class="cta"><a class="btn" href="https://wa.me/50685120433?text=Hola%20PRISMA%20Lab%20CR%2C%20quiero%20cotizar%20una%20pieza" target="_blank" rel="noopener">Cotizar algo similar</a></div>
+    <h2 class="h-sec">Especificaciones</h2><dl class="specs"><dt>Curso</dt><dd>Microprocesadores, ULACIT</dd><dt>Placa</dt><dd>Arduino UNO</dd><dt>Rango simulado</dt><dd>30,0 a 42,0 °C</dd><dt>Rango normal</dt><dd>36,5 a 37,7 °C</dd><dt>Lecturas</dt><dd>Cada 0,5 s, promedio de 10</dd><dt>Simulación</dt><dd>Tinkercad</dd><dt>Lenguaje</dt><dd>C++ (Arduino), con clases</dd></dl>
+    
+  </div>
+</article>
+<section class="band pg-cols">
+  <div><h2 class="h-sec">Contexto</h2><div class="prose"><p>Taller práctico del curso de Microprocesadores. Un potenciómetro conectado a A0 hace de sensor y el programa convierte su lectura a una temperatura entre 30,0 y 42,0 °C.</p><p>Según el valor, el sistema marca tres estados: hipotermia por debajo de 36,5 °C (LED amarillo), normal entre 36,5 y 37,7 °C (LED verde) y fiebre por encima de 37,7 °C (LED rojo).</p><p>Con fiebre o hipotermia suena un buzzer a 1 kHz, siempre que el interruptor deslizante lo tenga habilitado. Así se puede silenciar la alarma sin apagar el monitor.</p><p>Cada medio segundo se guarda una lectura en un arreglo circular de 10 valores. Al presionar el botón, el monitor serial muestra el promedio de esas lecturas.</p><p>El código está organizado en dos clases: Temperatura, que escala la lectura a grados Celsius, y Alarmas, que maneja los LEDs y el buzzer. Trabajo en equipo de tres estudiantes.</p></div></div>
+  <div><h2 class="h-sec">Componentes</h2><ol class="bom"><li><div><b>Arduino UNO</b><span>Lee el sensor, decide el estado y controla las alertas.</span></div></li><li><div><b>Potenciómetro</b><span>Simula el sensor de temperatura en la entrada A0 (30 a 42 °C).</span></div></li><li><div><b>LED rojo (D4)</b><span>Indica fiebre.</span></div></li><li><div><b>LED amarillo (D5)</b><span>Indica hipotermia.</span></div></li><li><div><b>LED verde (D6)</b><span>Indica temperatura normal.</span></div></li><li><div><b>Buzzer piezoeléctrico (D7)</b><span>Alarma sonora cuando la temperatura sale del rango normal.</span></div></li><li><div><b>Interruptor deslizante (D2)</b><span>Habilita o silencia el buzzer.</span></div></li><li><div><b>Botón pulsador (D3)</b><span>Muestra en el monitor serial el promedio de las últimas 10 lecturas.</span></div></li><li><div><b>Resistencias</b><span>Limitan la corriente de los LEDs.</span></div></li><li><div><b>Protoboard y cables</b><span>Conectan el circuito sin soldar.</span></div></li></ol></div>
+</section>
+<section class="band pg-sec"><h2 class="h-sec">Código</h2><div class="codigo"><figure class="code-b"><figcaption><span><b>monitor-temperatura.ino</b> · Programa completo · 103 líneas</span><a href="/proyectos/monitor-temperatura-corporal/codigo/monitor-temperatura.ino" download>Descargar</a></figcaption><pre tabindex="0"><code><span class="k-c">// Monitor de temperatura corporal con Arduino UNO</span>
+<span class="k-c">// Un potenciómetro en A0 simula el sensor (30.0 a 42.0 °C).</span>
+<span class="k-c">// LED amarillo: hipotermia · LED verde: normal · LED rojo + buzzer: fiebre.</span>
+
+class Temperatura {
+  public:
+    float escalar(int valor) {
+      return map(valor, 0, 1023, 300, 420) / 10.0; <span class="k-c">// convierte a 30.0 - 42.0 ºC</span>
+    }
+};
+
+class Alarmas {
+    int ledRojo, ledAmarillo, ledVerde, buzzer;
+  public:
+    Alarmas(int r, int a, int v, int b) {
+      ledRojo = r; ledAmarillo = a; ledVerde = v; buzzer = b;
+      pinMode(ledRojo, OUTPUT);
+      pinMode(ledAmarillo, OUTPUT);
+      pinMode(ledVerde, OUTPUT);
+      pinMode(buzzer, OUTPUT);
+    }
+
+    void mostrarEstado(float temp, bool buzzerActivo) {
+      apagarTodo();
+      if (temp &lt; 36.5) {
+        parpadear(ledAmarillo);
+        if (buzzerActivo) sonar();
+      } else if (temp &lt;= 37.7) {
+        parpadear(ledVerde, 2000);
+        noTone(buzzer);
+      } else {
+        parpadear(ledRojo);
+        if (buzzerActivo) sonar();
+      }
+    }
+
+  private:
+    void parpadear(int pin, int tiempo = 1000) {
+      digitalWrite(pin, HIGH);
+      delay(tiempo);
+      digitalWrite(pin, LOW);
+      delay(1000);
+    }
+    void sonar() {
+      tone(buzzer, 1000); <span class="k-c">// 1kHz</span>
+      delay(4000);
+      noTone(buzzer);
+      delay(500);
+    }
+    void apagarTodo() {
+      digitalWrite(ledRojo, LOW);
+      digitalWrite(ledAmarillo, LOW);
+      digitalWrite(ledVerde, LOW);
+      noTone(buzzer);
+    }
+};
+
+Temperatura tempObj;
+Alarmas alarmas(4, 5, 6, 7); <span class="k-c">// D4, D5, D6, D7</span>
+float temperaturas[10];
+int indice = 0;
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(2, INPUT_PULLUP); <span class="k-c">// Slide switch</span>
+  pinMode(3, INPUT_PULLUP); <span class="k-c">// Botón</span>
+}
+
+void loop() {
+  int lectura = analogRead(A0);
+  float temp = tempObj.escalar(lectura);
+
+  <span class="k-c">// Mostrar temperatura actual</span>
+  Serial.print(<span class="k-s">&quot;Temperatura actual: &quot;</span>);
+  Serial.print(temp);
+  Serial.println(<span class="k-s">&quot; °C&quot;</span>);
+
+  bool buzzerActivo = digitalRead(2) == LOW;
+  alarmas.mostrarEstado(temp, buzzerActivo);
+  guardarTemperatura(temp);
+
+  if (digitalRead(3) == LOW) {
+    float promedio = calcularPromedio();
+    Serial.print(<span class="k-s">&quot;Promedio de temperatura: &quot;</span>);
+    Serial.print(promedio);
+    Serial.println(<span class="k-s">&quot; °C&quot;</span>);
+    delay(1000); <span class="k-c">// anti-rebote</span>
+  }
+  delay(500); <span class="k-c">// nueva lectura cada 0.5s</span>
+}
+
+void guardarTemperatura(float temp) {
+  temperaturas[indice] = temp;
+  indice = (indice + 1) % 10;
+}
+
+float calcularPromedio() {
+  float suma = 0;
+  for (int i = 0; i &lt; 10; i++) {
+    suma += temperaturas[i];
+  }
+  return suma / 10;
+}</code></pre></figure></div></section>
+
+<section class="band pg-sec tint"><div class="sec-head"><h2>Otros proyectos</h2><a class="more" href="/proyectos/">Ver todo<svg class="arr" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div class="grid-p"><article class="card"><a class="open" href="/p/monitor-emg/"><div class="ph"><img src="/proyectos/monitor-emg/fotos/mini/monitor-emg.webp" alt="Monitor EMG impreso en blanco con el cable de tres electrodos conectado" width="800" height="600" loading="eager" decoding="async"></div><div class="meta"><div class="row"><span>PRS-001</span><span>Universidad</span></div><h3>Monitor de actividad muscular EMG</h3><p>Dispositivo portátil que mide la actividad eléctrica del músculo con electrodos de superficie y un ESP32, en una carcasa impresa en 3D.</p></div></a></article>
+<article class="card"><a class="open" href="/p/protesis-hallux/"><div class="ph"><img src="/proyectos/protesis-hallux/fotos/mini/ensamble.webp" alt="Render de la prótesis del hallux ensamblada" width="800" height="600" loading="eager" decoding="async"></div><div class="meta"><div class="row"><span>PRS-002</span><span>Universidad</span></div><h3>Prótesis biomecánica del hallux</h3><p>Prótesis modular del dedo gordo del pie para personas con amputación por diabetes, con análisis de cargas, planos y piezas diseñadas en CAD.</p></div></a></article>
+<article class="card"><a class="open" href="/p/comunicador-eog/"><div class="ph"><img src="/proyectos/comunicador-eog/fotos/mini/circuito-protoboard.webp" alt="Circuito EOG en protoboard junto a la placa compatible con Arduino" width="800" height="600" loading="eager" decoding="async"></div><div class="meta"><div class="row"><span>PRS-003</span><span>Universidad</span></div><h3>Comunicador por movimiento ocular (EOG)</h3><p>Prototipo que registra los movimientos de los ojos con electrooculografía para que personas con ELA puedan comunicarse sin mover el cuerpo.</p></div></a></article>
+<article class="card"><a class="open" href="/p/detector-caidas/"><div class="ph"><img src="/proyectos/detector-caidas/fotos/mini/posible-caida.webp" alt="La pantalla pide confirmar con OK después de detectar una posible caída" width="800" height="600" loading="lazy" decoding="async"></div><div class="meta"><div class="row"><span>PRS-004</span><span>Universidad</span></div><h3>Detector de caídas con pantalla LCD</h3><p>Detector de caídas con Arduino UNO para pacientes con problemas neuromusculares: alerta con LED y buzzer, pide confirmación y guarda el historial en la EEPROM.</p></div></a></article></div></section>
+</main>
+<footer class="foot band pfoot">
+  <div class="pf-top"><a class="brand" href="/" aria-label="PRISMA Lab CR, inicio"><img class="wm wm-l" src="/assets/logo-header.png" width="446" height="52" alt="PRISMA Lab CR" draggable="false"><img class="wm wm-d" src="/assets/logo-header-dark.png" width="446" height="52" alt="" aria-hidden="true" draggable="false"></a><nav class="pf-links" aria-label="Páginas"><div><b>Catálogo</b><a href="/catalogo/">Todo el catálogo</a><a href="/catalogo/llaveros/">Llaveros</a><a href="/catalogo/figuras/">Figuras</a><a href="/catalogo/decoracion/">Decoración</a><a href="/catalogo/soportes/">Soportes</a><a href="/catalogo/juegos/">Juegos</a></div><div><b>PRISMA Lab CR</b><a href="/proyectos/">Proyectos</a><a href="/#sobre-mi">Sobre mí</a><a href="/contacto/">Contacto</a></div></nav></div>
+  <span>© 2026 PRISMA Lab CR · Impresión 3D hecha en Costa Rica</span>
+</footer>
+<a class="fab" href="https://wa.me/50685120433?text=Hola%20PRISMA%20Lab%20CR%2C%20quiero%20cotizar%20una%20pieza" target="_blank" rel="noopener" aria-label="Cotizar por WhatsApp"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>Cotizar por WhatsApp</span></a>
+</body>
+</html>

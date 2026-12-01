@@ -384,7 +384,7 @@ function abrir(slug) {
   const n = proyectos.indexOf(p) + 1;
   document.title = `${p.titulo} · PRISMA Lab CR`;
   $('f-code').textContent = `PRS-${String(n).padStart(3, '0')} · ${p.fecha || ''}`;
-  $('f-cat').textContent = p.borrador ? 'Borrador' : CATS.find(c => c.id === catDe(p)).nombre;
+  $('f-cat').textContent = p.borrador ? 'Borrador' : CATS.find(c => c.id === catDe(p)).nombre + (p.tipo && !esCatalogo(p) ? ` · ${p.tipo}` : '');
   $('f-titulo').textContent = p.titulo;
   $('f-resumen').textContent = p.resumen || '';
 
@@ -420,7 +420,8 @@ function abrir(slug) {
   $('f-contexto').innerHTML = (p.contexto || []).map(t => `<p>${esc(t)}</p>`).join('');
   $('f-contexto').closest('section').hidden = !(p.contexto || []).length;
   const comp = p.componentes || [];
-  $('f-comp').innerHTML = comp.map(c => `<li>${esc(c)}</li>`).join('');
+  $('f-comp').innerHTML = comp.map(c => `<li>${c && typeof c === 'object' ? `<div><b>${esc(c.nombre)}</b>${c.funcion ? `<span>${esc(c.funcion)}</span>` : ''}</div>` : esc(c)}</li>`).join('');
+  mostrarCodigo(p);
   $('f-comp-wrap').hidden = !comp.length;
   const fl = p.archivos || [];
   $('f-files-wrap').hidden = !fl.length && !p.makerworld;
@@ -431,6 +432,30 @@ function abrir(slug) {
 
   if (!dlg.open) { dlg.showModal(); dlg.focus({ preventScroll: true }); }
   $('f-media').scrollLeft = 0; dlg.scrollTop = 0;
+}
+/* Código: se descarga solo al abrir la ficha y se guarda para la próxima vez */
+const textos = new Map();
+const resaltar = t => { let o = '', i = 0;
+  t.replace(/("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|(^[ \t]*#\w+)/gm, (m, str, com, dir, off) => {
+    o += esc(t.slice(i, off)) + `<span class="${str ? 'k-s' : com ? 'k-c' : 'k-d'}">${esc(m)}</span>`; i = off + m.length; return m; });
+  return o + esc(t.slice(i)); };
+function mostrarCodigo(p) {
+  const cs = (p.codigo || []).filter(c => c && c.archivo), box = $('f-src');
+  $('f-src-wrap').hidden = !cs.length; box.innerHTML = '';
+  if (!cs.length) return;
+  box.dataset.s = p.slug;
+  Promise.all(cs.map(c => {
+    const u = ruta(p, 'codigo/' + c.archivo);
+    if (!textos.has(u)) textos.set(u, fetch(u).then(r => r.ok ? r.text() : Promise.reject(r.status)).catch(() => { textos.delete(u); return null; }));
+    return textos.get(u).then(t => [c, u, t]);
+  })).then(rs => {
+    if (box.dataset.s !== p.slug) return;
+    box.innerHTML = rs.map(([c, u, t]) => {
+      const txt = t == null ? null : t.replace(/\r\n?/g, '\n').replace(/\s+$/, '');
+      return `${c.nota ? `<p class="code-nota">${esc(c.nota)}</p>` : ''}<figure class="code-b"><figcaption><span><b>${esc(c.archivo)}</b>${c.titulo ? ` · ${esc(c.titulo)}` : ''}${txt ? ` · ${txt.split('\n').length} líneas` : ''}</span><a href="${esc(u)}" download>Descargar</a></figcaption>` +
+        (txt ? `<pre tabindex="0"><code>${resaltar(txt)}</code></pre>` : '<p class="code-nota">No se pudo cargar el código. Usa el botón Descargar.</p>') + '</figure>';
+    }).join('');
+  });
 }
 const volver = () => { if (location.hash.startsWith('#p-')) location.hash = tab || 'trabajos'; };
 function cerrar() { if (dlg.open) dlg.close(); volver(); }

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es-CR" prefix="og: https://ogp.me/ns#">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALU de 4 bits con Arduino UNO · Proyecto universitario | PRISMA Lab CR</title>
+<meta name="description" content="Unidad aritmético-lógica que suma, resta, multiplica y divide dos números de 4 bits ingresados con DIP switches y muestra el resultado en binario con LEDs. Proyecto de PRISMA Lab CR, Costa Rica.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://prismalabcr.com/p/alu-arduino/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_CR">
+<meta property="og:site_name" content="PRISMA Lab CR">
+<meta property="og:title" content="ALU de 4 bits con Arduino UNO · Proyecto universitario | PRISMA Lab CR">
+<meta property="og:description" content="Unidad aritmético-lógica que suma, resta, multiplica y divide dos números de 4 bits ingresados con DIP switches y muestra el resultado en binario con LEDs. Proyecto de PRISMA Lab CR, Costa Rica.">
+<meta property="og:url" content="https://prismalabcr.com/p/alu-arduino/">
+<meta property="og:image" content="https://prismalabcr.com/proyectos/alu-arduino/fotos/og.jpg">
+<meta property="og:image:secure_url" content="https://prismalabcr.com/proyectos/alu-arduino/fotos/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="ALU armada en protoboard con Arduino UNO, DIP switches y LEDs encendidos">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://prismalabcr.com/proyectos/alu-arduino/fotos/og.jpg">
+<link rel="icon" href="/assets/logo-mark.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/logo.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/logo.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0f10" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="/assets/fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=202612011831">
+<link rel="stylesheet" href="/css/paginas.css?v=202612011831">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","@id":"https://prismalabcr.com/p/alu-arduino/#item","name":"ALU de 4 bits con Arduino UNO","description":"Unidad aritmético-lógica que suma, resta, multiplica y divide dos números de 4 bits ingresados con DIP switches y muestra el resultado en binario con LEDs.","url":"https://prismalabcr.com/p/alu-arduino/","image":["https://prismalabcr.com/proyectos/alu-arduino/fotos/circuito-fisico.webp","https://prismalabcr.com/proyectos/alu-arduino/fotos/circuito-tinkercad.webp","https://prismalabcr.com/proyectos/alu-arduino/fotos/operaciones-serial.webp","https://prismalabcr.com/proyectos/alu-arduino/fotos/resultado-excede.webp","https://prismalabcr.com/proyectos/alu-arduino/fotos/esquematico.webp"],"inLanguage":"es-CR","creator":{"@id":"https://prismalabcr.com/#prisma"},"dateCreated":"2025","genre":"Universidad","additionalProperty":[{"@type":"PropertyValue","name":"Curso","value":"Microprocesadores, ULACIT"},{"@type":"PropertyValue","name":"Placa","value":"Arduino UNO"},{"@type":"PropertyValue","name":"Entradas","value":"2 números de 4 bits y 2 bits de operación"},{"@type":"PropertyValue","name":"Salida","value":"4 LEDs en binario y monitor serial"},{"@type":"PropertyValue","name":"Simulación","value":"Tinkercad"},{"@type":"PropertyValue","name":"Lenguaje","value":"C++ (Arduino)"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://prismalabcr.com/"},{"@type":"ListItem","position":2,"name":"Proyectos","item":"https://prismalabcr.com/proyectos/"},{"@type":"ListItem","position":3,"name":"ALU de 4 bits con Arduino UNO","item":"https://prismalabcr.com/p/alu-arduino/"}]}</script>
+</head>
+<body class="pg">
+<header class="nav">
+  <a class="brand" href="/" aria-label="PRISMA Lab CR, inicio"><img class="wm wm-l" src="/assets/logo-header.png" width="446" height="52" alt="PRISMA Lab CR" draggable="false"><img class="wm wm-d" src="/assets/logo-header-dark.png" width="446" height="52" alt="" aria-hidden="true" draggable="false"></a>
+  <nav class="pnav" aria-label="Secciones"><a href="/catalogo/">Catálogo</a><a href="/proyectos/" aria-current="page">Proyectos</a><a href="/contacto/">Contacto</a></nav>
+</header>
+<main>
+<div class="band pg-top"><nav class="crumbs" aria-label="Estás en"><a href="/">Inicio</a><span aria-hidden="true">/</span><a href="/proyectos/">Proyectos</a><span aria-hidden="true">/</span><span aria-current="page">ALU de 4 bits con Arduino UNO</span></nav></div>
+<article class="band prod">
+  <div class="pm"><figure class="pm-main"><img src="/proyectos/alu-arduino/fotos/circuito-fisico.webp" alt="ALU armada en protoboard con Arduino UNO, DIP switches y LEDs encendidos" width="1600" height="1200" fetchpriority="high" decoding="async"></figure><div class="pm-more"><figure><img src="/proyectos/alu-arduino/fotos/mini/circuito-tinkercad.webp" alt="Circuito de la ALU en Tinkercad con el monitor serial" width="800" height="332" loading="lazy" decoding="async"></figure><figure><img src="/proyectos/alu-arduino/fotos/mini/operaciones-serial.webp" alt="Monitor serial con suma, resta y división de A = 1 y B = 1" width="800" height="373" loading="lazy" decoding="async"></figure><figure><img src="/proyectos/alu-arduino/fotos/mini/resultado-excede.webp" alt="Suma de 9 + 9: el resultado pasa de 15 y los LEDs avisan con parpadeo" width="800" height="383" loading="lazy" decoding="async"></figure><figure><img src="/proyectos/alu-arduino/fotos/mini/esquematico.webp" alt="Esquemático del circuito generado en Tinkercad" width="800" height="608" loading="lazy" decoding="async"></figure></div></div>
+  <div class="pi">
+    <p class="kicker"><span>PRS-007</span><span>Universidad</span><span>Electrónica</span><span>2025</span></p>
+    <h1>ALU de 4 bits con Arduino UNO</h1>
+    <p class="lead">Unidad aritmético-lógica que suma, resta, multiplica y divide dos números de 4 bits ingresados con DIP switches y muestra el resultado en binario con LEDs.</p>
+    <div class="cta"><a class="btn" href="https://wa.me/50685120433?text=Hola%20PRISMA%20Lab%20CR%2C%20quiero%20cotizar%20una%20pieza" target="_blank" rel="noopener">Cotizar algo similar</a></div>
+    <h2 class="h-sec">Especificaciones</h2><dl class="specs"><dt>Curso</dt><dd>Microprocesadores, ULACIT</dd><dt>Placa</dt><dd>Arduino UNO</dd><dt>Entradas</dt><dd>2 números de 4 bits y 2 bits de operación</dd><dt>Salida</dt><dd>4 LEDs en binario y monitor serial</dd><dt>Simulación</dt><dd>Tinkercad</dd><dt>Lenguaje</dt><dd>C++ (Arduino)</dd></dl>
+    
+  </div>
+</article>
+<section class="band pg-cols">
+  <div><h2 class="h-sec">Contexto</h2><div class="prose"><p>Taller práctico del curso de Microprocesadores para entender cómo funciona una ALU, la parte del procesador que hace las operaciones aritméticas y lógicas.</p><p>Dos DIP switches de 4 posiciones ingresan los números A y B en binario, de 0 a 15. Un tercer DIP switch de 2 posiciones elige una de cuatro operaciones: suma, resta, multiplicación o división.</p><p>El Arduino lee los interruptores, arma cada número con desplazamiento de bits, ejecuta la operación y enciende 4 LEDs con el resultado en binario. Cada operación también se imprime en el monitor serial.</p><p>Si el resultado no cabe en 4 bits (mayor a 15 o negativo) o se intenta dividir entre cero, los LEDs parpadean tres veces como alerta.</p><p>El circuito se diseñó y probó primero en Tinkercad y luego se armó en protoboard. Trabajo en equipo de tres estudiantes.</p></div></div>
+  <div><h2 class="h-sec">Componentes</h2><ol class="bom"><li><div><b>Arduino UNO</b><span>Ejecuta el programa: lee las entradas, calcula y enciende los LEDs.</span></div></li><li><div><b>DIP switch de 4 posiciones (A)</b><span>Ingresa el primer número en binario, de 0 a 15.</span></div></li><li><div><b>DIP switch de 4 posiciones (B)</b><span>Ingresa el segundo número en binario, de 0 a 15.</span></div></li><li><div><b>DIP switch de 2 posiciones</b><span>Selecciona la operación: suma, resta, multiplicación o división.</span></div></li><li><div><b>LEDs (4)</b><span>Muestran el resultado en binario y parpadean cuando hay un error.</span></div></li><li><div><b>Resistencias</b><span>Limitan la corriente de los LEDs y fijan el nivel de las entradas de los interruptores.</span></div></li><li><div><b>Protoboard y cables</b><span>Conectan todo el circuito sin soldar.</span></div></li></ol></div>
+</section>
+<section class="band pg-sec"><h2 class="h-sec">Código</h2><div class="codigo"><figure class="code-b"><figcaption><span><b>alu-arduino.ino</b> · Programa completo · 117 líneas</span><a href="/proyectos/alu-arduino/codigo/alu-arduino.ino" download>Descargar</a></figcaption><pre tabindex="0"><code><span class="k-c">// ALU de 4 bits con Arduino UNO</span>
+<span class="k-c">// Lee dos números con DIP switches, elige la operación con un tercero</span>
+<span class="k-c">// y muestra el resultado en binario con 4 LEDs.</span>
+
+<span class="k-c">// Pines de los DIP switches</span>
+int dip1[4] = {13, 12, 11, 10}; <span class="k-c">// Primer número (A)</span>
+int dip2[4] = {9, 8, 7, 6};     <span class="k-c">// Segundo número (B)</span>
+int dip3[2] = {5, 4};           <span class="k-c">// Operación</span>
+
+<span class="k-c">// Pines de los LEDs</span>
+int leds[4] = {A0, A1, A2, A3};
+
+void setup() {
+  <span class="k-c">// Configuración de entradas y salidas</span>
+  for (int i = 0; i &lt; 4; i++) {
+    pinMode(dip1[i], INPUT);
+    pinMode(dip2[i], INPUT);
+    pinMode(leds[i], OUTPUT);
+  }
+  for (int i = 0; i &lt; 2; i++) {
+    pinMode(dip3[i], INPUT);
+  }
+  Serial.begin(9600);
+}
+
+void loop() {
+  <span class="k-c">// Se leen los números ingresados</span>
+  int numA = readDIP(dip1);
+  int numB = readDIP(dip2);
+  int op = readOperation(dip3);
+  int result = 0;
+  String operationStr;
+
+  <span class="k-c">// Se lee qué operación se eligió y se ejecuta</span>
+  switch (op) {
+    case 0:
+      result = numA + numB;
+      operationStr = <span class="k-s">&quot;Suma&quot;</span>;
+      break;
+    case 1:
+      result = numA - numB;
+      operationStr = <span class="k-s">&quot;Resta&quot;</span>;
+      break;
+    case 2:
+      result = numA * numB;
+      operationStr = <span class="k-s">&quot;Multiplicacion&quot;</span>;
+      break;
+    case 3:
+      operationStr = <span class="k-s">&quot;Division&quot;</span>;
+      if (numB == 0) {
+        Serial.println(<span class="k-s">&quot;Error: Division entre 0&quot;</span>);
+        blinkLEDs();
+        delay(1000);
+        return;
+      } else {
+        result = numA / numB;
+      }
+      break;
+  }
+
+  <span class="k-c">// Se imprime el resultado y se muestra en los LEDs</span>
+  Serial.print(<span class="k-s">&quot;Operacion: &quot;</span>);
+  Serial.print(operationStr);
+  Serial.print(<span class="k-s">&quot; | A = &quot;</span>);
+  Serial.print(numA);
+  Serial.print(<span class="k-s">&quot; , B = &quot;</span>);
+  Serial.print(numB);
+  Serial.print(<span class="k-s">&quot; → Resultado = &quot;</span>);
+  Serial.println(result);
+
+  if (result &gt;= 0 &amp;&amp; result &lt;= 15) {
+    showBinary(result);
+  } else {
+    Serial.println(<span class="k-s">&quot;Resultado excede 4 bits (mayor a 15)&quot;</span>);
+    blinkLEDs();
+  }
+}
+
+<span class="k-c">// readDIP(): lee un arreglo de 4 pines y lo convierte en número</span>
+int readDIP(int pins[4]) {
+  int value = 0;
+  for (int i = 0; i &lt; 4; i++) {
+    if (digitalRead(pins[i]) == HIGH) {
+      value |= (1 &lt;&lt; (3 - i));
+    }
+  }
+  return value;
+}
+
+<span class="k-c">// readOperation(): lee los 2 pines que seleccionan la operación</span>
+int readOperation(int pins[2]) {
+  int op = 0;
+  if (digitalRead(pins[0]) == HIGH) op |= 2;
+  if (digitalRead(pins[1]) == HIGH) op |= 1;
+  return op;
+}
+
+<span class="k-c">// showBinary(): enciende los LEDs según el valor binario</span>
+void showBinary(int value) {
+  for (int i = 0; i &lt; 4; i++) {
+    digitalWrite(leds[i], (value &gt;&gt; i) &amp; 1);
+  }
+}
+
+<span class="k-c">// blinkLEDs(): los LEDs parpadean 3 veces cuando hay un error</span>
+void blinkLEDs() {
+  for (int i = 0; i &lt; 3; i++) {
+    for (int j = 0; j &lt; 4; j++) {
+      digitalWrite(leds[j], HIGH);
+    }
+    delay(250);
+    for (int j = 0; j &lt; 4; j++) {
+      digitalWrite(leds[j], LOW);
+    }
+    delay(250);
+  }
+}</code></pre></figure></div></section>
+
+<section class="band pg-sec tint"><div class="sec-head"><h2>Otros proyectos</h2><a class="more" href="/proyectos/">Ver todo<svg class="arr" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div class="grid-p"><article class="card"><a class="open" href="/p/monitor-emg/"><div class="ph"><img src="/proyectos/monitor-emg/fotos/mini/monitor-emg.webp" alt="Monitor EMG impreso en blanco con el cable de tres electrodos conectado" width="800" height="600" loading="eager" decoding="async"></div><div class="meta"><div class="row"><span>PRS-001</span><span>Universidad</span></div><h3>Monitor de actividad muscular EMG</h3><p>Dispositivo portátil que mide la actividad eléctrica del músculo con electrodos de superficie y un ESP32, en una carcasa impresa en 3D.</p></div></a></article>
+<article class="card"><a class="open" href="/p/protesis-hallux/"><div class="ph"><img src="/proyectos/protesis-hallux/fotos/mini/ensamble.webp" alt="Render de la prótesis del hallux ensamblada" width="800" height="600" loading="eager" decoding="async"></div><div class="meta"><div class="row"><span>PRS-002</span><span>Universidad</span></div><h3>Prótesis biomecánica del hallux</h3><p>Prótesis modular del dedo gordo del pie para personas con amputación por diabetes, con análisis de cargas, planos y piezas diseñadas en CAD.</p></div></a></article>
+<article class="card"><a class="open" href="/p/comunicador-eog/"><div class="ph"><img src="/proyectos/comunicador-eog/fotos/mini/circuito-protoboard.webp" alt="Circuito EOG en protoboard junto a la placa compatible con Arduino" width="800" height="600" loading="eager" decoding="async"></div><div class="meta"><div class="row"><span>PRS-003</span><span>Universidad</span></div><h3>Comunicador por movimiento ocular (EOG)</h3><p>Prototipo que registra los movimientos de los ojos con electrooculografía para que personas con ELA puedan comunicarse sin mover el cuerpo.</p></div></a></article>
+<article class="card"><a class="open" href="/p/detector-caidas/"><div class="ph"><img src="/proyectos/detector-caidas/fotos/mini/posible-caida.webp" alt="La pantalla pide confirmar con OK después de detectar una posible caída" width="800" height="600" loading="lazy" decoding="async"></div><div class="meta"><div class="row"><span>PRS-004</span><span>Universidad</span></div><h3>Detector de caídas con pantalla LCD</h3><p>Detector de caídas con Arduino UNO para pacientes con problemas neuromusculares: alerta con LED y buzzer, pide confirmación y guarda el historial en la EEPROM.</p></div></a></article></div></section>
+</main>
+<footer class="foot band pfoot">
+  <div class="pf-top"><a class="brand" href="/" aria-label="PRISMA Lab CR, inicio"><img class="wm wm-l" src="/assets/logo-header.png" width="446" height="52" alt="PRISMA Lab CR" draggable="false"><img class="wm wm-d" src="/assets/logo-header-dark.png" width="446" height="52" alt="" aria-hidden="true" draggable="false"></a><nav class="pf-links" aria-label="Páginas"><div><b>Catálogo</b><a href="/catalogo/">Todo el catálogo</a><a href="/catalogo/llaveros/">Llaveros</a><a href="/catalogo/figuras/">Figuras</a><a href="/catalogo/decoracion/">Decoración</a><a href="/catalogo/soportes/">Soportes</a><a href="/catalogo/juegos/">Juegos</a></div><div><b>PRISMA Lab CR</b><a href="/proyectos/">Proyectos</a><a href="/#sobre-mi">Sobre mí</a><a href="/contacto/">Contacto</a></div></nav></div>
+  <span>© 2026 PRISMA Lab CR · Impresión 3D hecha en Costa Rica</span>
+</footer>
+<a class="fab" href="https://wa.me/50685120433?text=Hola%20PRISMA%20Lab%20CR%2C%20quiero%20cotizar%20una%20pieza" target="_blank" rel="noopener" aria-label="Cotizar por WhatsApp"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>Cotizar por WhatsApp</span></a>
+</body>
+</html>
