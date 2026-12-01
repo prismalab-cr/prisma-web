@@ -20,6 +20,5 @@ PRISMA.proyecto({
     { nombre: "emblema-ovalado-personalizable.3mf", descripcion: "Listo para imprimir, con la barra sin letras" },
     { nombre: "emblema-ovalado-personalizable.f3d", descripcion: "Archivo de Fusion 360 para editarlo" }
   ],
-  github: "",
   makerworld: ""
 });

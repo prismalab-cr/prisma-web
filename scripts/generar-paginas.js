@@ -38,7 +38,7 @@ const esCatalogo = p => ['catalogo', 'impresion', 'producto', 'tienda'].includes
 const esU = p => ['universidad', 'u'].includes(sinTilde(p.categoria));
 const catNombre = p => esCatalogo(p) ? 'Catálogo' : esU(p) ? 'Universidad' : 'Personales';
 const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
-const redes = [S.instagram, S.linkedin, S.github, S.makerworld].filter(Boolean);
+const redes = [S.instagram, S.linkedin, S.makerworld].filter(Boolean);
 const WA = S.whatsapp && S.mensajeWhatsApp ? `${S.whatsapp}?text=${encodeURIComponent(S.mensajeWhatsApp)}` : S.whatsapp;
 const icono = n => PRISMA.icono ? PRISMA.icono(n) : '';
 const V = (leer('index.html').match(/style\.css\?v=(\d+)/) || [])[1] || '1';
@@ -138,7 +138,6 @@ const canales = [
   ['WhatsApp', 'Respuesta rápida', WA, 'whatsapp'],
   ['Instagram', 'Trabajos recientes', S.instagram, 'instagram'],
   ['LinkedIn', 'Perfil profesional', S.linkedin, 'linkedin'],
-  ['GitHub', 'Código de los proyectos', S.github, 'github'],
   ['MakerWorld', 'Modelos 3D', S.makerworld, 'makerworld'],
   ['Correo PRISMA', S.correoPrisma, S.correoPrisma && 'mailto:' + S.correoPrisma, 'gmail'],
   ['Correo personal', S.correoPersonal, S.correoPersonal && 'mailto:' + S.correoPersonal, 'gmail']
@@ -251,7 +250,7 @@ for (const p of lista) {
   const relacion = cg ? catalogo.filter(q => q !== p && (!tipo || q.tipo === tipo)) : proyectosTodos.filter(q => q !== p);
   const porTipo = cg && tipo && relacion.length >= 2;
   const relacionados = (relacion.length >= 2 ? relacion : (cg ? catalogo : lista).filter(q => q !== p)).slice(0, 4);
-  const enlaces = `${p.makerworld ? `<a class="btn ghost" href="${esc(p.makerworld)}" target="_blank" rel="noopener">Ver en MakerWorld</a>` : ''}${p.github ? `<a class="btn ghost" href="${esc(p.github)}" target="_blank" rel="noopener">Ver en GitHub</a>` : ''}`;
+  const enlaces = `${p.makerworld ? `<a class="btn ghost" href="${esc(p.makerworld)}" target="_blank" rel="noopener">Ver en MakerWorld</a>` : ''}`;
   const cuerpo = `<div class="band pg-top">${migasHtml(camino)}</div>
 <article class="band prod">
   <div class="pm">${principal}${resto ? `<div class="pm-more">${resto}</div>` : ''}</div>

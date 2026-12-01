@@ -9,6 +9,7 @@
    ============================================================ */
 PRISMA.lista = [
   "monitor-emg",
+  "protesis-hallux",
   "emblema-nissan",
   "craneo-anatomico",
   "craneo-minimalista",

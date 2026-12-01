@@ -55,6 +55,5 @@ PRISMA.proyecto({
   archivos: [
     { nombre: "monitor-emg-carcasa.3mf", descripcion: "Carcasa completa (tapa y base), lista para Bambu Studio u OrcaSlicer" }
   ],
-  github: "",       // cuando subas el código, pega aquí el enlace del repositorio
   makerworld: "https://makerworld.com/en/models/3710753-emg-muscle-monitor-enclosure"
 });
