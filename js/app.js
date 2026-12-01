@@ -24,17 +24,26 @@ $('sobre').innerHTML = S.sobreMi.map((p, i) => `<p${i ? '' : ' class="lead"'}>${
 
 
 const flecha = '<svg class="arr" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const icono = PRISMA.icono || (() => '');
 const canales = [
-  ['WhatsApp', 'Respuesta rápida', WA],
-  ['Instagram', 'Trabajos recientes', S.instagram],
-  ['LinkedIn', 'Perfil profesional', S.linkedin],
-  ['GitHub', 'Código de los proyectos', S.github],
-  ['MakerWorld', 'Modelos 3D', S.makerworld],
-  ['Correo PRISMA', S.correoPrisma, S.correoPrisma && 'mailto:' + S.correoPrisma],
-  ['Correo personal', S.correoPersonal, S.correoPersonal && 'mailto:' + S.correoPersonal]
+  ['WhatsApp', 'Respuesta rápida', WA, 'whatsapp'],
+  ['Instagram', 'Trabajos recientes', S.instagram, 'instagram'],
+  ['LinkedIn', 'Perfil profesional', S.linkedin, 'linkedin'],
+  ['GitHub', 'Código de los proyectos', S.github, 'github'],
+  ['MakerWorld', 'Modelos 3D', S.makerworld, 'makerworld'],
+  ['Correo PRISMA', S.correoPrisma, S.correoPrisma && 'mailto:' + S.correoPrisma, 'gmail'],
+  ['Correo personal', S.correoPersonal, S.correoPersonal && 'mailto:' + S.correoPersonal, 'gmail']
 ].filter(([, , h]) => h);
-$('canales').innerHTML = canales.map(([t, sub, h]) => `<li><a href="${esc(h)}"${h.startsWith('mailto:') ? '' : ' target="_blank" rel="noopener"'}>
-  <span class="c-t">${esc(t)}</span><span class="c-s">${esc(sub)}</span>${flecha}</a></li>`).join('');
+$('canales').innerHTML = canales.map(([t, sub, h, i]) => `<li><a href="${esc(h)}"${h.startsWith('mailto:') ? '' : ' target="_blank" rel="noopener"'}>
+  ${icono(i)}<span class="c-t">${esc(t)}</span><span class="c-s">${esc(sub)}</span>${flecha}</a></li>`).join('');
+
+/* Reseñas reales (sitio.js → resenas). Si no hay, la sección queda oculta. */
+const resenas = (S.resenas || []).filter(r => r && r.texto);
+if (resenas.length) {
+  $('r-lista').innerHTML = resenas.map(r => `<figure class="r"><blockquote>${esc(r.texto)}</blockquote>
+    <figcaption><b>${esc(r.nombre || 'Cliente')}</b>${[r.producto, r.fuente].filter(Boolean).map(t => `<span>${esc(t)}</span>`).join('')}</figcaption></figure>`).join('');
+  $('resenas').hidden = false;
+}
 
 /* ---------- Menú lateral (se abre de derecha a izquierda, se cierra deslizando) ---------- */
 const menu = $('menu'), drawer = $('drawer'), scrim = $('scrim');
@@ -221,7 +230,7 @@ const proyectos = [];
 let actual = '';
 PRISMA.proyecto = p => {
   const m = document.currentScript && document.currentScript.src.match(/proyectos\/([^/]+)\/proyecto\.js/);
-  proyectos.push({ ...p, slug: m ? decodeURIComponent(m[1]) : actual });
+  proyectos.push({ ...p, slug: m ? decodeURIComponent(m[1]) : PRISMA._carpeta || actual });
 };
 
 const cargar = src => new Promise(ok => {
@@ -263,9 +272,10 @@ const waItem = p => {
 };
 // Una foto puede ser "archivo.jpg" o { foto: "archivo.jpg", texto: "qué se ve" }
 const fArch = x => typeof x === 'string' ? x : (x && x.foto) || '';
+// Las tarjetas usan la miniatura (fotos/mini/, 800 px); la foto grande se carga solo al abrir la ficha
 const portada = p => {
   const f = fArch((p.fotos || [])[0]);
-  if (f) return ruta(p, 'fotos/' + f);
+  if (f) return ruta(p, (/\.webp$/i.test(f) ? 'fotos/mini/' : 'fotos/') + f);
   const id = (p.videos || []).map(v => yt(video(v).url)).find(Boolean);
   return id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : '';
 };
@@ -275,11 +285,18 @@ const FILTROS = [{ id: 'todo', nombre: 'Todo' }, ...CATS];
 let tab = 'todo';
 $('filtros').innerHTML = '<span class="ind" aria-hidden="true"></span>' + FILTROS.map(c =>
   `<button type="button" role="tab" data-c="${c.id}" data-tap aria-selected="${c.id === tab}">${c.nombre}</button>`).join('');
+// Mide en el siguiente cuadro (no en medio de un cambio del DOM) para no forzar un cálculo de diseño extra
+let indPend = 0;
 const moverInd = () => {
-  const b = $('filtros').querySelector('[aria-selected="true"]'), ind = $('filtros').querySelector('.ind');
-  if (!b) return;
-  ind.style.width = b.offsetWidth + 'px';
-  ind.style.transform = `translateX(${b.offsetLeft}px)`;
+  if (indPend) return;
+  indPend = requestAnimationFrame(() => {
+    indPend = 0;
+    const b = $('filtros').querySelector('[aria-selected="true"]'), ind = $('filtros').querySelector('.ind');
+    if (!b) return;
+    const w = b.offsetWidth, x = b.offsetLeft;
+    ind.style.width = w + 'px';
+    ind.style.transform = `translateX(${x}px)`;
+  });
 };
 const roFiltros = new ResizeObserver(moverInd); roFiltros.observe($('filtros'));
 
@@ -312,7 +329,7 @@ function pintarLista() {
     const etiqueta = p.borrador ? 'Borrador' : cg ? (p.precio || 'Consultar precio') : tab === 'todo' ? nombreCat : (p.fecha || '');
     return `<article class="card" style="--i:${Math.min(i, 8)}">
       <a class="open" href="p/${esc(p.slug)}/" data-s="${esc(p.slug)}">
-        <div class="ph">${img ? `<img src="${esc(img)}" alt="" loading="lazy" decoding="async">` : peak}</div>
+        <div class="ph">${img ? `<img src="${esc(img)}" alt="" width="800" height="600" loading="${i < 3 ? 'eager' : 'lazy'}" decoding="async">` : peak}</div>
         <div class="meta">
           <div class="row"><span>PRS-${String(n).padStart(3, '0')}</span><span class="${p.borrador ? 'draft' : cg ? 'price' : ''}">${esc(etiqueta)}</span></div>
           <h3>${esc(p.titulo)}</h3><p>${esc(p.resumen)}</p>
@@ -402,9 +419,14 @@ const paso = d => slides.scrollBy({ left: d * slides.clientWidth, behavior: 'smo
 $('g-prev').addEventListener('click', () => paso(-1));
 $('g-next').addEventListener('click', () => paso(1));
 dlg.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') paso(-1); if (e.key === 'ArrowRight') paso(1); });
+let contPend = 0;
 slides.addEventListener('scroll', () => {
-  const t = slides.children.length; if (t < 2) return;
-  $('g-count').textContent = `${Math.round(slides.scrollLeft / slides.clientWidth) + 1} / ${t}`;
+  if (contPend) return;
+  contPend = requestAnimationFrame(() => {
+    contPend = 0;
+    const t = slides.children.length; if (t < 2) return;
+    $('g-count').textContent = `${Math.round(slides.scrollLeft / slides.clientWidth) + 1} / ${t}`;
+  });
 }, { passive: true });
 
 $('f-videos').addEventListener('click', e => {
@@ -427,11 +449,18 @@ const enrutar = () => {
 window.addEventListener('hashchange', enrutar);
 
 (async () => {
-  // ?t cambia cada minuto: así un proyecto nuevo aparece sin esperar la caché del navegador
-  const t = Math.floor(Date.now() / 60000);
-  await cargar(`proyectos/lista.js?t=${t}`);
+  // GitHub junta todos los proyectos en proyectos/todos.js (un solo archivo, con versión para la caché).
+  // Si todavía no existe o falla, se cargan uno por uno como antes.
+  const v = (document.querySelector('meta[name="prisma-datos"]') || {}).content;
+  if (v) await cargar(`proyectos/todos.js?v=${v}`);
+  if (!proyectos.length) {
+    proyectos.length = 0; delete PRISMA._carpeta;
+    // ?t cambia cada minuto: así un proyecto nuevo aparece sin esperar la caché del navegador
+    const t = Math.floor(Date.now() / 60000);
+    await cargar(`proyectos/lista.js?t=${t}`);
+    await Promise.all((PRISMA.lista || []).map(slug => cargar(`proyectos/${slug}/proyecto.js?t=${t}`)));   // todos a la vez
+  }
   const orden = PRISMA.lista || [];
-  await Promise.all(orden.map(slug => cargar(`proyectos/${slug}/proyecto.js?t=${t}`)));   // todos a la vez
   proyectos.sort((a, b) => orden.indexOf(a.slug) - orden.indexOf(b.slug));
   pintarLista(); enrutar();
 })();

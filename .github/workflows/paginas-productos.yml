@@ -1,10 +1,11 @@
-# Cada vez que cambias un proyecto o producto, GitHub regenera las páginas /p/<carpeta>/
-# (vista previa en WhatsApp e Instagram), la lista de trabajos dentro de index.html, sitemap.xml y llms.txt para Google y las IA.
+# Cada vez que cambias un proyecto o producto, GitHub:
+#  1. pasa las fotos nuevas (JPG, PNG o HEIC) a WEBP y crea sus miniaturas (scripts/fotos-webp.js)
+#  2. regenera las páginas /p/<carpeta>/, /catalogo/, /proyectos/ y /contacto/, la lista de index.html, sitemap.xml y llms.txt
 name: Páginas de productos
 on:
   push:
     branches: [main]
-    paths: ['proyectos/**', 'sitio.js', 'CNAME', 'scripts/generar-paginas.js']
+    paths: ['proyectos/**', 'sitio.js', 'CNAME', 'scripts/**', 'js/iconos.js']
   workflow_dispatch:
 permissions:
   contents: write
@@ -16,12 +17,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Fotos a WEBP
+        run: |
+          command -v magick >/dev/null || command -v convert >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick)
+          node scripts/fotos-webp.js
       - run: node scripts/generar-paginas.js
       - name: Guardar cambios
         run: |
-          git add -A p index.html sitemap.xml llms.txt
+          git add -A p catalogo contacto proyectos index.html sitemap.xml llms.txt
           if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Actualiza páginas de productos"
+          git commit -m "Actualiza fotos WEBP y páginas"
           git push

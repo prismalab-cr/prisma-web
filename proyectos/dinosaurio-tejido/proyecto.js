@@ -7,6 +7,6 @@ PRISMA.proyecto({
   resumen: "Dinosaurio decorativo con textura que imita el tejido.",
   precio: "",
   especificaciones: {"Colores": "Varios colores"},
-  fotos: ["1.jpg"],
+  fotos: ["1.webp"],
   videos: []
 });

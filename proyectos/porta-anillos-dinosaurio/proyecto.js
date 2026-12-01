@@ -7,6 +7,6 @@ PRISMA.proyecto({
   resumen: "Porta anillos con forma de dinosaurio de cuello largo.",
   precio: "",
   especificaciones: {"Colores": "Varios colores"},
-  fotos: ["1.jpg", "2.jpg", "3.jpg"],
+  fotos: ["1.webp", "2.webp", "3.webp"],
   videos: []
 });

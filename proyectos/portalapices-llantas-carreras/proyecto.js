@@ -16,11 +16,11 @@ PRISMA.proyecto({
     "Set": "Los 5 colores"
   },
   fotos: [
-    { foto: "1.jpg", texto: "Set de cinco portalápices de llantas en rojo, amarillo, blanco, verde y azul" },
-    { foto: "2.jpg", texto: "Los cinco portalápices juntos, con lápices en el rojo" },
-    { foto: "3.jpg", texto: "Portalápices rojo, amarillo y blanco" },
-    { foto: "4.jpg", texto: "Portalápices azul y verde con labrado de lluvia" },
-    { foto: "5.jpg", texto: "Portalápices rojo con lápices y marcadores" }
+    { foto: "1.webp", texto: "Set de cinco portalápices de llantas en rojo, amarillo, blanco, verde y azul" },
+    { foto: "2.webp", texto: "Los cinco portalápices juntos, con lápices en el rojo" },
+    { foto: "3.webp", texto: "Portalápices rojo, amarillo y blanco" },
+    { foto: "4.webp", texto: "Portalápices azul y verde con labrado de lluvia" },
+    { foto: "5.webp", texto: "Portalápices rojo con lápices y marcadores" }
   ],
   videos: []
 });
