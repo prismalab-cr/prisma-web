@@ -54,7 +54,7 @@ for (const slug of fs.readdirSync(path.join(raiz, 'proyectos'))) {
     cambios++;
   }
   for (const f of fs.readdirSync(path.join(fotos, 'mini'))) {
-    if (!fs.existsSync(path.join(fotos, f))) { fs.unlinkSync(path.join(fotos, 'mini', f)); cambios++; }
+    if (/\.webp$/i.test(f) && !fs.existsSync(path.join(fotos, f))) { fs.unlinkSync(path.join(fotos, 'mini', f)); cambios++; }
   }
 
   // og.jpg desde la primera foto que aparece en proyecto.js
