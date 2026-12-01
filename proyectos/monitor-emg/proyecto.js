@@ -37,17 +37,17 @@ PRISMA.proyecto({
     "Diseño": "Fusion 360"
   },
   fotos: [
-    { foto: "monitor-emg.jpg", texto: "Monitor EMG impreso en blanco con el cable de tres electrodos conectado" },
-    { foto: "render-frontal.jpg", texto: "Render de la carcasa ensamblada, vista superior" },
-    { foto: "render-inferior.jpg", texto: "Render de la carcasa, vista inferior con ventilación" },
-    { foto: "render-despiece.jpg", texto: "Despiece: tapa blanca y base negra" },
-    { foto: "interior.jpg", texto: "Interior: dos baterías de 9 V, interruptor, ESP32 y módulo EMG rojo" },
-    { foto: "app-adquisicion.jpg", texto: "Aplicación web durante una medición, con la señal en tiempo real" },
-    { foto: "prototipo-oled.jpg", texto: "Primer prototipo con pantalla OLED mostrando la señal" },
-    { foto: "prueba-senal.jpg", texto: "Prueba de adquisición: la señal en la computadora mientras se contrae el brazo" },
-    { foto: "protoboard.jpg", texto: "Circuito en protoboard con electrodos en el antebrazo" },
-    { foto: "diagrama-bloques.jpg", texto: "Diagrama de bloques del sistema" },
-    { foto: "flujo-datos.jpg", texto: "Flujo del análisis: resultados, estadísticas, perfil, historial y patrón" }
+    { foto: "monitor-emg.webp", texto: "Monitor EMG impreso en blanco con el cable de tres electrodos conectado" },
+    { foto: "render-frontal.webp", texto: "Render de la carcasa ensamblada, vista superior" },
+    { foto: "render-inferior.webp", texto: "Render de la carcasa, vista inferior con ventilación" },
+    { foto: "render-despiece.webp", texto: "Despiece: tapa blanca y base negra" },
+    { foto: "interior.webp", texto: "Interior: dos baterías de 9 V, interruptor, ESP32 y módulo EMG rojo" },
+    { foto: "app-adquisicion.webp", texto: "Aplicación web durante una medición, con la señal en tiempo real" },
+    { foto: "prototipo-oled.webp", texto: "Primer prototipo con pantalla OLED mostrando la señal" },
+    { foto: "prueba-senal.webp", texto: "Prueba de adquisición: la señal en la computadora mientras se contrae el brazo" },
+    { foto: "protoboard.webp", texto: "Circuito en protoboard con electrodos en el antebrazo" },
+    { foto: "diagrama-bloques.webp", texto: "Diagrama de bloques del sistema" },
+    { foto: "flujo-datos.webp", texto: "Flujo del análisis: resultados, estadísticas, perfil, historial y patrón" }
   ],
   videos: [
     // Cuando subas el video: { url: "https://youtu.be/XXXXXXXXXXX", titulo: "Medición en vivo", descripcion: "Reposo y contracción del antebrazo." }

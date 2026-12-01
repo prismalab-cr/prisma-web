@@ -7,6 +7,6 @@ PRISMA.proyecto({
   resumen: "Paneles perforados para ordenar herramientas, materiales o tu escritorio.",
   precio: "",
   especificaciones: {"Material": "PETG", "Tamaños": "16 × 16, 20 × 20 y 24 × 24 cm"},
-  fotos: ["1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg"],
+  fotos: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp"],
   videos: []
 });

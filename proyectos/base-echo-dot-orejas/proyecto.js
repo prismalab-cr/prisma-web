@@ -8,6 +8,6 @@ PRISMA.proyecto({
   precio: "",
   contexto: ["El parlante va dentro de la base. Impresa en 3D en rojo, negro y amarillo."],
   especificaciones: { "Compatible": "Amazon Echo Dot 5ª generación", "Colores": "Rojo, negro y amarillo" },
-  fotos: ["1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg"],
+  fotos: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp"],
   videos: []
 });

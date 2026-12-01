@@ -7,6 +7,6 @@ PRISMA.proyecto({
   resumen: "Placa decorativa con los circuitos de la temporada 2026.",
   precio: "",
   especificaciones: {},
-  fotos: ["1.jpg", "2.jpg", "3.jpg"],
+  fotos: ["1.webp", "2.webp", "3.webp"],
   videos: []
 });

@@ -7,6 +7,6 @@ PRISMA.proyecto({
   resumen: "Imanes con forma de llanta de carreras para la refri o el escritorio.",
   precio: "",
   especificaciones: {},
-  fotos: ["1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg", "6.jpg"],
+  fotos: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp", "6.webp"],
   videos: []
 });

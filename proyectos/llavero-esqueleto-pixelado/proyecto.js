@@ -7,6 +7,6 @@ PRISMA.proyecto({
   resumen: "Esqueleto pixelado y articulado para llevar en tus llaves.",
   precio: "",
   especificaciones: {},
-  fotos: ["1.jpg"],
+  fotos: ["1.webp"],
   videos: []
 });

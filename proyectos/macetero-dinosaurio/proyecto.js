@@ -7,6 +7,6 @@ PRISMA.proyecto({
   resumen: "Macetero para suculentas o cactus con forma de dinosaurio.",
   precio: "",
   especificaciones: {"Colores": "Varios colores"},
-  fotos: ["1.jpg"],
+  fotos: ["1.webp"],
   videos: []
 });

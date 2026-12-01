@@ -39,7 +39,7 @@ La primera foto de la lista es la portada del proyecto.
 
 ## Consejos
 
-- Fotos: JPG de unos 1600 px de ancho, fondo limpio, luz natural. Pesan menos de 500 KB.
+- Fotos: sube JPG, PNG o HEIC del celular tal cual, con fondo limpio y luz natural. GitHub las pasa solo a WEBP (máx. 1600 px), crea la miniatura de la tarjeta (`fotos/mini/`) y una copia `og.jpg` para la vista previa de WhatsApp, y cambia los nombres dentro de `proyecto.js`. Después haz `git pull`.
 - Videos: súbelos a YouTube (o un mp4 corto en la carpeta fotos) (puede ser "no listado") y pega el enlace. GitHub no acepta archivos de más de 100 MB.
 - Cuida las comas y comillas: cada línea termina en coma y los textos van entre comillas `"..."`.
 - Para probar en tu compu, abre `index.html` con doble clic.
@@ -58,8 +58,8 @@ GitHub Pages tarda 1 o 2 minutos en publicar y el navegador guarda copias viejas
 
 ## Enlaces directos con foto (WhatsApp)
 
-Cada proyecto y producto tiene su enlace directo: `prismalabcr.com/p/<carpeta>/`. Al compartirlo, WhatsApp muestra la primera foto y el nombre.
-GitHub crea esas páginas solo cada vez que cambias algo en `proyectos/` (carpeta `p/`, no la edites a mano).
+Cada proyecto y producto tiene su propia página completa: `prismalabcr.com/p/<carpeta>/` (fotos, medidas, archivos, botón de WhatsApp y productos parecidos). Al compartirla, WhatsApp muestra la primera foto y el nombre.
+GitHub crea esas páginas solo cada vez que cambias algo en `proyectos/` (carpetas `p/`, `catalogo/`, `contacto/` y los archivos `proyectos/index.html` y `proyectos/todos.js`: no los edites a mano).
 El botón "Consultar por WhatsApp" ya incluye ese enlace en el mensaje.
 
 ## Animación del inicio
@@ -68,7 +68,9 @@ La pieza flota suave. Al pasar el mouse o tocarla aparecen los datos y la boquil
 
 ## Google y buscadores (SEO)
 
-No tienes que hacer nada al agregar proyectos: GitHub regenera solo `index.html` (textos y lista de trabajos), `sitemap.xml`, `llms.txt` y las páginas `/p/<carpeta>/` con los datos para Google.
+La web tiene varias páginas para que Google encuentre cada búsqueda ("impresión 3D Costa Rica", "llaveros impresos en 3D"…):
+`/` inicio, `/catalogo/` y una por tipo (`/catalogo/llaveros/`, `/catalogo/figuras/`…), `/proyectos/`, `/contacto/` y una por cada producto en `/p/<carpeta>/`.
+No tienes que hacer nada al agregar proyectos: GitHub regenera todas esas páginas, `index.html`, `sitemap.xml` y `llms.txt`. Los textos de cada tipo están en `scripts/generar-paginas.js` (`TIPOS`).
 - Si algún día tienes un local fijo, pon la ciudad en `ubicacion` dentro de `sitio.js`.
 - Si cambias textos en tu compu, puedes correr `node scripts/generar-paginas.js` para ver el resultado antes de subir.
 - Después de que GitHub actualice estos archivos, haz `git pull` antes de tu siguiente cambio.
@@ -76,3 +78,17 @@ No tienes que hacer nada al agregar proyectos: GitHub regenera solo `index.html`
 ## Filtro dentro del Catálogo
 
 Cada producto del catálogo tiene un campo `tipo` en su `proyecto.js`: `"Llaveros"`, `"Figuras"`, `"Decoración"`, `"Soportes"` o `"Juegos"`. Si escribes un tipo nuevo, aparece solo como filtro al final.
+
+## Reseñas
+
+En `sitio.js`, dentro de `resenas`, pega reseñas reales de clientes (con su permiso). La sección "Lo que dicen" aparece sola cuando hay al menos una. Nunca inventes reseñas: Google lo penaliza.
+
+## Revisar la web desde la terminal
+
+```bash
+npx serve .                                   # ver la web en tu compu (http://localhost:3000)
+npx lighthouse https://prismalabcr.com --view # puntaje de velocidad, accesibilidad y SEO
+npx unlighthouse --site https://prismalabcr.com   # revisa TODAS las páginas a la vez
+node scripts/fotos-webp.js                    # pasar fotos nuevas a WEBP en tu compu (necesita ImageMagick)
+node scripts/generar-paginas.js               # regenerar páginas, sitemap y llms.txt en tu compu
+```

@@ -7,6 +7,6 @@ PRISMA.proyecto({
   resumen: "Tres llaves con símbolos de triángulo, cuadrado y círculo, más su cerradura.",
   precio: "",
   especificaciones: {"Material": "PLA"},
-  fotos: ["1.jpg", "2.jpg", "3.jpg", "4.jpg"],
+  fotos: ["1.webp", "2.webp", "3.webp", "4.webp"],
   videos: []
 });

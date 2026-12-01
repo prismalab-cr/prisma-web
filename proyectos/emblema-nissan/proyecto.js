@@ -10,8 +10,8 @@ PRISMA.proyecto({
   ],
   especificaciones: { "Diseño": "Fusion 360", "Proceso": "Impresión 3D FDM" },
   fotos: [
-    { foto: "render-1.jpg", texto: "Render del emblema: anillo con la barra central en relieve" },
-    { foto: "render-2.jpg", texto: "Render del emblema visto desde otro ángulo" }
+    { foto: "render-1.webp", texto: "Render del emblema: anillo con la barra central en relieve" },
+    { foto: "render-2.webp", texto: "Render del emblema visto desde otro ángulo" }
   ],
   videos: [
     { url: "https://youtu.be/02xldRgKTKs", titulo: "Del modelo a la pieza", descripcion: "El emblema desde Fusion 360 hasta la impresión." }

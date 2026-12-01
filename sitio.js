@@ -41,5 +41,12 @@ PRISMA.sitio = {
   sobreMi: [
     "Soy Luis Fernández, estudiante de Ingeniería Biomédica y técnico de servicio de campo en oftalmología en Diopsa.",
     "Mi trabajo diario es mantener equipos médicos funcionando con precisión. PRISMA nace de esa misma forma de trabajar: medir bien, documentar todo y fabricar piezas que cumplen."
+  ],
+
+  /* Reseñas de clientes reales. Copia solo lo que la persona escribió (WhatsApp, Instagram, MakerWorld, Google)
+     y pídele permiso para publicar su nombre. Mientras esta lista esté vacía, la sección no aparece.
+     Ejemplo:
+     { texto: "Quedó exacto a la medida, llegó rapidísimo.", nombre: "María R.", producto: "Llavero de placa", fuente: "WhatsApp" } */
+  resenas: [
   ]
 };

@@ -7,6 +7,6 @@ PRISMA.proyecto({
   resumen: "Tiburón pequeño y flexible, para llavero o decorar.",
   precio: "",
   especificaciones: {"Colores": "Varios colores"},
-  fotos: ["1.jpg", "2.jpg", "3.jpg"],
+  fotos: ["1.webp", "2.webp", "3.webp"],
   videos: []
 });

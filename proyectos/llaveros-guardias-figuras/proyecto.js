@@ -7,6 +7,6 @@ PRISMA.proyecto({
   resumen: "Llaveros de guardias de traje rojo con máscara de círculo, triángulo o cuadrado.",
   precio: "",
   especificaciones: {},
-  fotos: ["1.jpg", "2.jpg", "3.jpg", "4.jpg"],
+  fotos: ["1.webp", "2.webp", "3.webp", "4.webp"],
   videos: []
 });
