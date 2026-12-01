@@ -71,6 +71,7 @@
 ## Proyectos
 
 - [Lógica difusa para la estabilidad hemodinámica en hemodiálisis](https://prismalabcr.com/p/logica-difusa-hemodialisis/): Controlador difuso tipo Mamdani que ajusta la tasa de ultrafiltración según la presión arterial media para evitar la hipotensión durante la hemodiálisis, simulado en MATLAB y Simulink y comparado con un PID.
+- [Modelo de ultrafiltración en hemodiálisis](https://prismalabcr.com/p/modelo-ultrafiltracion/): Prototipo impreso en 3D que muestra cómo se mueve el líquido entre el tronco, los brazos y las piernas durante la ultrafiltración, con su modelo matemático, función de transferencia y simulación en MATLAB y Simulink.
 - [Monitor de actividad muscular EMG](https://prismalabcr.com/p/monitor-emg/): Dispositivo portátil que mide la actividad eléctrica del músculo con electrodos de superficie y un ESP32, en una carcasa impresa en 3D.
 - [Medidor de frecuencia cardíaca con LM358 y Arduino](https://prismalabcr.com/p/medidor-frecuencia-cardiaca/): Medidor de pulso por fotopletismografía: un LED infrarrojo y un fototransistor detectan el latido, un LM358 amplifica la señal y un Arduino calcula los BPM y los muestra en una pantalla LCD.
 - [Prótesis biomecánica del hallux](https://prismalabcr.com/p/protesis-hallux/): Prótesis modular del dedo gordo del pie para personas con amputación por diabetes, con análisis de cargas, planos y piezas diseñadas en CAD.
