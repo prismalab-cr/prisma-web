@@ -289,3 +289,5 @@ dialog h3{color:var(--mute);font-size:12px;font-weight:600;letter-spacing:.08em;
 .card{content-visibility:auto;contain-intrinsic-size:auto 420px}
 .mas{display:flex;justify-content:center;margin-top:32px}
 .mas .btn{min-width:180px}
+.consulta.solo{padding:0;border:0;background:none;margin:8px 0 24px}.consulta.solo .btn{margin-top:0}
+.specs:empty{display:none}
