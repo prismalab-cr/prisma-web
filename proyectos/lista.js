@@ -16,6 +16,7 @@ PRISMA.lista = [
   "monitor-temperatura-corporal",
   "alu-arduino",
   "alarma-luz-ldr",
+  "guia-python",
   "emblema-nissan",
   "craneo-anatomico",
   "craneo-minimalista",

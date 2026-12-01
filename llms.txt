@@ -78,4 +78,5 @@
 - [Monitor de temperatura corporal](https://prismalabcr.com/p/monitor-temperatura-corporal/): Sistema con Arduino UNO que clasifica la temperatura corporal en hipotermia, normal o fiebre con LEDs y buzzer, y calcula el promedio de las últimas lecturas.
 - [ALU de 4 bits con Arduino UNO](https://prismalabcr.com/p/alu-arduino/): Unidad aritmético-lógica que suma, resta, multiplica y divide dos números de 4 bits ingresados con DIP switches y muestra el resultado en binario con LEDs.
 - [Alarma con fotorresistor (LDR)](https://prismalabcr.com/p/alarma-luz-ldr/): Alarma de luz con un fotorresistor, un transistor BC547 y un buzzer: suena cuando entra luz, simulada en Multisim y armada en protoboard.
+- [Guía de Python desde cero](https://prismalabcr.com/p/guia-python/): Guía de 28 páginas para aprender Python desde cero: algoritmos, pseudocódigo, diagramas de flujo, variables, condiciones, funciones, listas, ciclos y manejo de errores. PDF gratis.
 - [Emblema de reemplazo Nissan Frontier](https://prismalabcr.com/p/emblema-nissan/): Réplica del emblema de una Nissan Frontier, modelada en Fusion 360 e impresa en 3D para reponer el original.
