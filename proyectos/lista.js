@@ -9,6 +9,7 @@
    ============================================================ */
 PRISMA.lista = [
   "logica-difusa-hemodialisis",
+  "modelo-ultrafiltracion",
   "monitor-emg",
   "medidor-frecuencia-cardiaca",
   "protesis-hallux",

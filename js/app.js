@@ -447,11 +447,11 @@ const resaltar = (t, a = '') => { let o = '', i = 0;
   t.replace(/\.m$/i.test(a) ? RX_M : RX_C, (m, str, com, dir, off) => {
     o += esc(t.slice(i, off)) + `<span class="${str ? 'k-s' : com ? 'k-c' : 'k-d'}">${esc(m)}</span>`; i = off + m.length; return m; });
   return o + esc(t.slice(i)); };
-// Logros (lista) y comparación (tabla { titulo, columnas, filas, nota })
+// Logros (lista) y comparación (tabla { titulo, columnas, filas, nota, destacar }); destacar = columna en negrita, por defecto la última
 const resTitulo = p => { const l = (p.logros || []).filter(Boolean).length, c = ((p.comparacion || {}).filas || []).length; return l && c ? 'Logros y comparación' : l ? 'Logros' : c ? 'Comparación' : ''; };
 const resultadosHtml = p => {
   const l = (p.logros || []).filter(Boolean), c = p.comparacion || {}, fl = (c.filas || []).filter(f => Array.isArray(f));
-  const tabla = fl.length ? `<figure class="cmp">${c.titulo ? `<figcaption>${esc(c.titulo)}</figcaption>` : ''}<div class="cmp-s" tabindex="0"><table>${(c.columnas || []).length ? `<thead><tr>${c.columnas.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>` : ''}<tbody>${fl.map(f => `<tr>${f.map((v, i) => i ? `<td>${esc(v)}</td>` : `<th scope="row">${esc(v)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>${c.nota ? `<p class="code-nota">${esc(c.nota)}</p>` : ''}</figure>` : '';
+  const tabla = fl.length ? `<figure class="cmp">${c.titulo ? `<figcaption>${esc(c.titulo)}</figcaption>` : ''}<div class="cmp-s" tabindex="0"><table>${(c.columnas || []).length ? `<thead><tr>${c.columnas.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>` : ''}<tbody>${fl.map(f => `<tr>${f.map((v, i) => i ? `<td${i === (Number.isInteger(c.destacar) ? c.destacar : f.length - 1) ? ' class="dest"' : ''}>${esc(v)}</td>` : `<th scope="row">${esc(v)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>${c.nota ? `<p class="code-nota">${esc(c.nota)}</p>` : ''}</figure>` : '';
   return l.length || tabla ? `<div class="res">${l.length ? `<ul class="logros">${l.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${tabla}</div>` : ''; };
 function mostrarCodigo(p) {
   const cs = (p.codigo || []).filter(c => c && c.archivo), box = $('f-src');
