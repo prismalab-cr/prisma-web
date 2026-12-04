@@ -17,7 +17,7 @@ No necesitas tocar `index.html`, `css/` ni `js/`.
 La sección de trabajos tiene tres pestañas: **Personales**, **Universidad** y **Catálogo**. Cada elemento aparece en la pestaña que diga su `categoria`: `"Personal"`, `"Universidad"` o `"Catálogo"`.
 
 - Plantilla para proyectos: `plantillas/proyecto.js`
-- Plantilla para productos del catálogo: `plantillas/catalogo.js` (precio, quién lo hace y botón "Consultar por WhatsApp" con el nombre del producto ya escrito). Si el producto es de otra persona, pon su número en `whatsapp` y le llegará a ella.
+- Plantilla para productos del catálogo: `plantillas/catalogo.js` (quién lo hace y botón "Consultar por WhatsApp" con el nombre del producto ya escrito; la web no muestra precios). Si el producto es de otra persona, pon su número en `whatsapp` y le llegará a ella.
 
 ## Agregar un proyecto nuevo
 
@@ -91,3 +91,11 @@ npx unlighthouse --site https://prismalabcr.com   # revisa TODAS las páginas a 
 node scripts/fotos-webp.js                    # pasar fotos nuevas a WEBP en tu compu (necesita ImageMagick)
 node scripts/generar-paginas.js               # regenerar páginas, sitemap y llms.txt en tu compu
 ```
+
+## Seguridad
+
+- **Sin precios.** La web nunca muestra precios (ni en las tarjetas, ni en las páginas `/p/`, ni en los datos para Google, ni en `llms.txt`). Todo se cotiza por WhatsApp o correo, y `/contacto/` y `llms.txt` dicen que el único precio válido es el que confirmas por escrito. Aunque escribas `precio:` en un `proyecto.js`, no aparece.
+- **Sin scripts dentro del HTML.** Cada página trae una política de seguridad (CSP) que solo deja correr los archivos `.js` de este mismo sitio. Si agregas un script, ponlo en `js/` y enlázalo con `<script src>`.
+- **Enlaces.** Los enlaces de `proyecto.js` (MakerWorld, `enlaces`) solo se muestran si empiezan con `https://`.
+- **Fotos.** Se publican a 1600 px como máximo, con marca de agua (`assets/marca-agua.png`) y sin datos EXIF. En la web no se puede hacer clic derecho ni arrastrar las fotos. Ojo: nada impide del todo una captura de pantalla; esto solo lo hace más difícil y deja tu marca en cualquier copia.
+- **Secretos.** Este repositorio es público en la web: nunca subas contraseñas, tokens ni archivos `.env`.

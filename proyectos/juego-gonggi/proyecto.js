@@ -5,7 +5,6 @@ PRISMA.proyecto({
   tipo: "Juegos",
   fecha: "2025",
   resumen: "El juego tradicional coreano de piedritas, con su estuche.",
-  precio: "",
   especificaciones: {},
   fotos: ["1.webp", "2.webp", "3.webp", "4.webp"],
   videos: []

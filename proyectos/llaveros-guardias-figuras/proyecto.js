@@ -5,7 +5,6 @@ PRISMA.proyecto({
   tipo: "Llaveros",
   fecha: "2025",
   resumen: "Llaveros de guardias de traje rojo con máscara de círculo, triángulo o cuadrado.",
-  precio: "",
   especificaciones: {},
   fotos: ["1.webp", "2.webp", "3.webp", "4.webp"],
   videos: []

@@ -5,7 +5,6 @@ PRISMA.proyecto({
   tipo: "Soportes",
   fecha: "2025",
   resumen: "Soporte para usar el celular en horizontal, con forma de dinosaurio.",
-  precio: "",
   especificaciones: {"Colores": "Varios colores"},
   fotos: ["1.webp", "2.webp", "3.webp"],
   videos: []

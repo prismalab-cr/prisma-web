@@ -62,3 +62,4 @@
   .pi{position:static}
 }
 @media(max-width:600px){.pm-more{gap:8px}.pm{gap:8px}.sec-head{flex-wrap:wrap}}
+.nota-precio{margin-top:18px;max-width:52ch;font-size:.9rem;color:var(--mute)}

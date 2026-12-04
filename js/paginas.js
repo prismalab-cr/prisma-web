@@ -1,0 +1,6 @@
+/* Interacción de las páginas generadas (/catalogo/, /proyectos/, /p/…). Archivo aparte para que la
+   política de seguridad (CSP) no tenga que permitir scripts escritos dentro del HTML. */
+// "Ver más": muestra de a 12 tarjetas. Sin JavaScript (y para Google) se ven todas.
+for(const g of document.querySelectorAll('.grid-p[data-mas]')){const c=[...g.children],n=+g.dataset.mas,w=document.createElement('div'),b=document.createElement('button');c.slice(n).forEach(x=>x.hidden=true);b.type='button';b.className='btn ghost';w.className='mas';w.append(b);g.after(w);const up=()=>{const q=c.filter(x=>x.hidden).length;b.textContent='Ver más · '+q;if(!q)w.remove()};up();b.onclick=()=>{const h=c.filter(x=>x.hidden);h.slice(0,n).forEach(x=>x.hidden=false);if(h[0])h[0].querySelector('a').focus({preventScroll:true});up()}}
+// Filtro por área en Universidad
+if (document.getElementById('u-areas')) {const f=document.getElementById('u-areas'),g=document.getElementById('u-lista');f.onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;for(const x of f.children)x.setAttribute('aria-pressed',x===b);let h=null,n=0;const fin=()=>{if(h)h.hidden=!n};for(const c of g.children){if(c.classList.contains('anio')){fin();h=c;n=0;continue}const v=!t||c.dataset.areas.split('|').includes(t);c.hidden=!v;if(v)n++}fin()}}

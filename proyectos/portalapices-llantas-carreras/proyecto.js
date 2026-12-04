@@ -5,7 +5,6 @@ PRISMA.proyecto({
   tipo: "Soportes",
   fecha: "2026",
   resumen: "Portalápices con forma de llanta de carreras, en cinco colores. Se venden por separado o el set completo.",
-  precio: "",
   contexto: ["Cada color representa un compuesto de llanta. Pedí el tuyo por separado o el set de los cinco."],
   especificaciones: {
     "Rojo": "Blanda",

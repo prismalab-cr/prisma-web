@@ -5,7 +5,6 @@ PRISMA.proyecto({
   tipo: "Figuras",
   fecha: "2025",
   resumen: "Cuchillo de utilería en colores vivos, para coleccionar o cosplay.",
-  precio: "",
   especificaciones: {"Material": "PLA"},
   fotos: ["1.webp", "2.webp", "3.webp", "4.webp"],
   videos: []

@@ -1034,7 +1034,6 @@ PRISMA.proyecto({
   tipo: "Figuras",
   fecha: "2025",
   resumen: "Cráneo humano detallado, inspirado en la anatomía real. Para decorar o coleccionar.",
-  precio: "",
   especificaciones: {},
   fotos: ["1.webp", "2.webp"],
   videos: []
@@ -1049,7 +1048,6 @@ PRISMA.proyecto({
   tipo: "Figuras",
   fecha: "2025",
   resumen: "Cráneo decorativo de líneas simples para escritorio, cuarto o librero.",
-  precio: "",
   especificaciones: {"Colores": "Varios colores"},
   fotos: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp"],
   videos: []
@@ -1064,7 +1062,6 @@ PRISMA.proyecto({
   tipo: "Figuras",
   fecha: "2025",
   resumen: "Busto mitológico muy detallado, en dos tamaños.",
-  precio: "",
   especificaciones: {"Material": "PLA", "Pequeño": "10.9 × 11.9 × 14.8 cm", "Grande": "14.6 × 15.9 × 19.7 cm"},
   fotos: ["1.webp", "2.webp"],
   videos: []
@@ -1079,7 +1076,6 @@ PRISMA.proyecto({
   tipo: "Juegos",
   fecha: "2025",
   resumen: "El clásico juego de gato, listo para jugar o decorar.",
-  precio: "",
   especificaciones: {"Medidas": "11.8 × 11.8 × 2.6 cm"},
   fotos: ["1.webp", "2.webp", "3.webp"],
   videos: []
@@ -1094,7 +1090,6 @@ PRISMA.proyecto({
   tipo: "Decoración",
   fecha: "2025",
   resumen: "Trofeo con chancla para la mejor mamá. Ideal para regalar y sacar una sonrisa.",
-  precio: "",
   especificaciones: {},
   fotos: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp"],
   videos: []
@@ -1109,7 +1104,6 @@ PRISMA.proyecto({
   tipo: "Soportes",
   fecha: "2025",
   resumen: "Base de gatito para el parlante Echo Dot (Alexa).",
-  precio: "",
   especificaciones: {"Compatible": "Echo Dot"},
   fotos: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp"],
   videos: []
@@ -1124,7 +1118,6 @@ PRISMA.proyecto({
   tipo: "Soportes",
   fecha: "2025",
   resumen: "Base de gato con bigotes para el parlante Echo Dot (Alexa).",
-  precio: "",
   especificaciones: {"Compatible": "Echo Dot"},
   fotos: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp"],
   videos: []
@@ -1139,7 +1132,6 @@ PRISMA.proyecto({
   tipo: "Soportes",
   fecha: "2026",
   resumen: "Base decorativa con orejas de ratón para el parlante Amazon Echo Dot (Alexa) de 5ª generación.",
-  precio: "",
   contexto: ["El parlante va dentro de la base. Impresa en 3D en rojo, negro y amarillo."],
   especificaciones: { "Compatible": "Amazon Echo Dot 5ª generación", "Colores": "Rojo, negro y amarillo" },
   fotos: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp"],
@@ -1155,7 +1147,6 @@ PRISMA.proyecto({
   tipo: "Soportes",
   fecha: "2025",
   resumen: "Paneles perforados para ordenar herramientas, materiales o tu escritorio.",
-  precio: "",
   especificaciones: {"Material": "PETG", "Tamaños": "16 × 16, 20 × 20 y 24 × 24 cm"},
   fotos: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp"],
   videos: []
@@ -1170,7 +1161,6 @@ PRISMA.proyecto({
   tipo: "Soportes",
   fecha: "2025",
   resumen: "Soporte de pared para tener tus gorras ordenadas y a la vista.",
-  precio: "",
   especificaciones: {"Colores": "Varios colores"},
   fotos: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp"],
   videos: []
@@ -1185,7 +1175,6 @@ PRISMA.proyecto({
   tipo: "Soportes",
   fecha: "2025",
   resumen: "Soporte de escritorio para tus audífonos de diadema.",
-  precio: "",
   especificaciones: {"Colores": "Varios colores"},
   fotos: ["1.webp", "2.webp", "3.webp"],
   videos: []
@@ -1200,7 +1189,6 @@ PRISMA.proyecto({
   tipo: "Soportes",
   fecha: "2025",
   resumen: "Soporte de escritorio para ver el celular mientras trabajás o hacés videollamadas.",
-  precio: "",
   especificaciones: {"Colores": "Varios colores"},
   fotos: ["1.webp", "2.webp", "3.webp", "4.webp"],
   videos: []
@@ -1215,7 +1203,6 @@ PRISMA.proyecto({
   tipo: "Llaveros",
   fecha: "2025",
   resumen: "Llavero con forma de placa de Costa Rica, con el número o nombre que querás.",
-  precio: "",
   especificaciones: {"Colores": "Varios colores"},
   fotos: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp"],
   videos: []
@@ -1230,7 +1217,6 @@ PRISMA.proyecto({
   tipo: "Llaveros",
   fecha: "2025",
   resumen: "Tiburón pequeño y flexible, para llavero o decorar.",
-  precio: "",
   especificaciones: {"Colores": "Varios colores"},
   fotos: ["1.webp", "2.webp", "3.webp"],
   videos: []
@@ -1245,7 +1231,6 @@ PRISMA.proyecto({
   tipo: "Figuras",
   fecha: "2025",
   resumen: "Gatitos que se estiran al levantarlos, como un gato real relajado.",
-  precio: "",
   especificaciones: {"Colores": "Varios colores"},
   fotos: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp"],
   videos: []
@@ -1260,7 +1245,6 @@ PRISMA.proyecto({
   tipo: "Figuras",
   fecha: "2025",
   resumen: "Dinosaurio decorativo con textura que imita el tejido.",
-  precio: "",
   especificaciones: {"Colores": "Varios colores"},
   fotos: ["1.webp"],
   videos: []
@@ -1275,7 +1259,6 @@ PRISMA.proyecto({
   tipo: "Decoración",
   fecha: "2025",
   resumen: "Macetero para suculentas o cactus con forma de dinosaurio.",
-  precio: "",
   especificaciones: {"Colores": "Varios colores"},
   fotos: ["1.webp"],
   videos: []
@@ -1290,7 +1273,6 @@ PRISMA.proyecto({
   tipo: "Soportes",
   fecha: "2025",
   resumen: "Organizador de escritorio con forma de dinosaurio.",
-  precio: "",
   especificaciones: {"Colores": "Varios colores"},
   fotos: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp"],
   videos: []
@@ -1305,7 +1287,6 @@ PRISMA.proyecto({
   tipo: "Soportes",
   fecha: "2025",
   resumen: "Soporte para usar el celular en horizontal, con forma de dinosaurio.",
-  precio: "",
   especificaciones: {"Colores": "Varios colores"},
   fotos: ["1.webp", "2.webp", "3.webp"],
   videos: []
@@ -1320,7 +1301,6 @@ PRISMA.proyecto({
   tipo: "Llaveros",
   fecha: "2025",
   resumen: "Llavero de dinosaurio que también sostiene el celular en horizontal.",
-  precio: "",
   especificaciones: {"Colores": "Varios colores"},
   fotos: ["1.webp", "2.webp", "3.webp"],
   videos: []
@@ -1335,7 +1315,6 @@ PRISMA.proyecto({
   tipo: "Soportes",
   fecha: "2025",
   resumen: "Porta anillos con forma de dinosaurio de cuello largo.",
-  precio: "",
   especificaciones: {"Colores": "Varios colores"},
   fotos: ["1.webp", "2.webp", "3.webp"],
   videos: []
@@ -1350,7 +1329,6 @@ PRISMA.proyecto({
   tipo: "Llaveros",
   fecha: "2025",
   resumen: "Llavero con forma de llanta de auto de carreras, para llaves, bolso o mochila.",
-  precio: "",
   especificaciones: {},
   fotos: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp"],
   videos: []
@@ -1365,7 +1343,6 @@ PRISMA.proyecto({
   tipo: "Decoración",
   fecha: "2025",
   resumen: "Imanes con forma de llanta de carreras para la refri o el escritorio.",
-  precio: "",
   especificaciones: {},
   fotos: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp", "6.webp"],
   videos: []
@@ -1380,7 +1357,6 @@ PRISMA.proyecto({
   tipo: "Soportes",
   fecha: "2025",
   resumen: "Soporte de escritorio para el celular con forma de asiento de auto de carreras.",
-  precio: "",
   especificaciones: {},
   fotos: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp", "6.webp"],
   videos: []
@@ -1395,7 +1371,6 @@ PRISMA.proyecto({
   tipo: "Soportes",
   fecha: "2026",
   resumen: "Portalápices con forma de llanta de carreras, en cinco colores. Se venden por separado o el set completo.",
-  precio: "",
   contexto: ["Cada color representa un compuesto de llanta. Pedí el tuyo por separado o el set de los cinco."],
   especificaciones: {
     "Rojo": "Blanda",
@@ -1424,7 +1399,6 @@ PRISMA.proyecto({
   tipo: "Decoración",
   fecha: "2025",
   resumen: "Pieza decorativa con base para escritorio o repisa, para fans del automovilismo.",
-  precio: "",
   especificaciones: {"Pieza": "16.8 × 5.2 × 1.8 cm", "Base": "15 × 4.6 × 1.5 cm"},
   fotos: ["1.webp", "2.webp"],
   videos: []
@@ -1439,7 +1413,6 @@ PRISMA.proyecto({
   tipo: "Llaveros",
   fecha: "2025",
   resumen: "Llavero para fans del automovilismo.",
-  precio: "",
   especificaciones: {"Colores": "Varios colores"},
   fotos: ["1.webp", "2.webp", "3.webp"],
   videos: []
@@ -1454,7 +1427,6 @@ PRISMA.proyecto({
   tipo: "Decoración",
   fecha: "2025",
   resumen: "Placa decorativa con los circuitos de la temporada 2026.",
-  precio: "",
   especificaciones: {},
   fotos: ["1.webp", "2.webp", "3.webp"],
   videos: []
@@ -1469,7 +1441,6 @@ PRISMA.proyecto({
   tipo: "Figuras",
   fecha: "2025",
   resumen: "Gallina de estilo pixelado para decorar o regalar a fans de los videojuegos.",
-  precio: "",
   especificaciones: {"Tamaños": "9 cm y 15 cm", "Colores": "Varios colores"},
   fotos: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp", "6.webp"],
   videos: []
@@ -1484,7 +1455,6 @@ PRISMA.proyecto({
   tipo: "Figuras",
   fecha: "2025",
   resumen: "Panda de estilo pixelado, perfecto para decorar o regalar.",
-  precio: "",
   especificaciones: {},
   fotos: ["1.webp", "2.webp"],
   videos: []
@@ -1499,7 +1469,6 @@ PRISMA.proyecto({
   tipo: "Figuras",
   fecha: "2025",
   resumen: "Gatos pequeños y articulados de estilo pixelado.",
-  precio: "",
   especificaciones: {"Colores": "Varios colores"},
   fotos: ["1.webp", "2.webp", "3.webp", "4.webp"],
   videos: []
@@ -1514,7 +1483,6 @@ PRISMA.proyecto({
   tipo: "Llaveros",
   fecha: "2025",
   resumen: "Llavero en forma de bloque de dinamita pixelado.",
-  precio: "",
   especificaciones: {},
   fotos: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp"],
   videos: []
@@ -1529,7 +1497,6 @@ PRISMA.proyecto({
   tipo: "Llaveros",
   fecha: "2025",
   resumen: "Esqueleto pixelado y articulado para llevar en tus llaves.",
-  precio: "",
   especificaciones: {},
   fotos: ["1.webp"],
   videos: []
@@ -1544,7 +1511,6 @@ PRISMA.proyecto({
   tipo: "Llaveros",
   fecha: "2025",
   resumen: "Llaveros de guardias de traje rojo con máscara de círculo, triángulo o cuadrado.",
-  precio: "",
   especificaciones: {},
   fotos: ["1.webp", "2.webp", "3.webp", "4.webp"],
   videos: []
@@ -1559,7 +1525,6 @@ PRISMA.proyecto({
   tipo: "Juegos",
   fecha: "2025",
   resumen: "El juego tradicional coreano de piedritas, con su estuche.",
-  precio: "",
   especificaciones: {},
   fotos: ["1.webp", "2.webp", "3.webp", "4.webp"],
   videos: []
@@ -1574,7 +1539,6 @@ PRISMA.proyecto({
   tipo: "Figuras",
   fecha: "2025",
   resumen: "Tres llaves con símbolos de triángulo, cuadrado y círculo, más su cerradura.",
-  precio: "",
   especificaciones: {"Material": "PLA"},
   fotos: ["1.webp", "2.webp", "3.webp", "4.webp"],
   videos: []
@@ -1589,7 +1553,6 @@ PRISMA.proyecto({
   tipo: "Figuras",
   fecha: "2025",
   resumen: "Máscara de tamaño adulto con diseño poligonal, para cosplay o decoración.",
-  precio: "",
   especificaciones: {"Material": "PLA", "Tamaño": "Adulto"},
   fotos: ["1.webp", "2.webp", "3.webp"],
   videos: []
@@ -1604,7 +1567,6 @@ PRISMA.proyecto({
   tipo: "Figuras",
   fecha: "2025",
   resumen: "Cuchillo de utilería en colores vivos, para coleccionar o cosplay.",
-  precio: "",
   especificaciones: {"Material": "PLA"},
   fotos: ["1.webp", "2.webp", "3.webp", "4.webp"],
   videos: []
@@ -1619,7 +1581,6 @@ PRISMA.proyecto({
   tipo: "Decoración",
   fecha: "2026",
   resumen: "Adorno de esfera dorada con alas y argolla para colgar.",
-  precio: "",
   especificaciones: { "Medidas": "5.0 × 10.0 × 9.3 cm", "Color": "Dorado" },
   fotos: [{ foto: "1.webp", texto: "Esfera dorada con dos alas y argolla para colgar" }],
   videos: []
