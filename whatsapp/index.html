@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; media-src 'self'; font-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>PRISMA Lab CR · WhatsApp</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -13,15 +15,6 @@
 <!-- Abre el chat de WhatsApp de PRISMA. El número y el mensaje se toman de sitio.js -->
 <main><p>Abriendo WhatsApp…</p><a id="ir" href="https://wa.me/50685120433">Abrir chat</a></main>
 <script src="../sitio.js"></script>
-<script>
-{
-  const S = window.PRISMA && PRISMA.sitio;
-  if (S && S.whatsapp) {
-    const url = S.mensajeWhatsApp ? `${S.whatsapp}?text=${encodeURIComponent(S.mensajeWhatsApp)}` : S.whatsapp;
-    document.getElementById('ir').href = url;
-    location.replace(url);
-  }
-}
-</script>
+<script src="ir.js"></script>
 </body>
 </html>

@@ -8,6 +8,10 @@
 //   og.jpg  = copia JPG de la primera foto, solo para la vista previa de WhatsApp, LinkedIn y Facebook.
 // Cambia los nombres dentro de proyecto.js ("1.jpg" pasa a "1.webp") y borra el original.
 // Tú puedes seguir subiendo JPG o PNG: GitHub corre este script solo al publicar.
+//
+// Marca de agua: si existe assets/marca-agua.png, se pone una sola vez en la esquina de cada foto grande
+// (y por eso también en la miniatura y en og.jpg, que salen de ella). Las fotos ya marcadas se anotan en
+// fotos/mini/.marca para no marcarlas dos veces. Para quitarla de fotos nuevas, borra assets/marca-agua.png.
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
@@ -20,6 +24,14 @@ const im = (() => {
   console.error('Falta ImageMagick (magick o convert).'); process.exit(1);
 })();
 const run = (...a) => execFileSync(im, a, { stdio: 'inherit' });
+const MARCA = path.join(raiz, 'assets', 'marca-agua.png');
+const ancho = f => Number(execFileSync(im === 'magick' ? 'magick' : 'identify', [...(im === 'magick' ? ['identify'] : []), '-format', '%w', f + '[0]']).toString()) || 0;
+// Marca abajo a la derecha: 22 % del ancho de la foto, separada 3 % del borde
+const marcar = f => {
+  const w = ancho(f); if (!w) return;
+  const mw = Math.round(w * 0.22), m = Math.round(w * 0.03);
+  run(f, '(', MARCA, '-resize', `${mw}x`, ')', '-gravity', 'southeast', '-geometry', `+${m}+${m}`, '-composite', '-quality', '80', f);
+};
 const ORIG = /\.(jpe?g|png|heic|heif)$/i;
 let cambios = 0;
 
@@ -44,8 +56,23 @@ for (const slug of fs.readdirSync(path.join(raiz, 'proyectos'))) {
     cambios++;
   }
 
-  // Miniaturas para las tarjetas
+  // Marca de agua (una sola vez por foto); la miniatura y og.jpg se rehacen desde la foto marcada
   fs.mkdirSync(path.join(fotos, 'mini'), { recursive: true });
+  if (fs.existsSync(MARCA)) {
+    const reg = path.join(fotos, 'mini', '.marca');
+    const hechas = new Set(fs.existsSync(reg) ? fs.readFileSync(reg, 'utf8').split('\n').filter(Boolean) : []);
+    const antesM = hechas.size;
+    for (const f of fs.readdirSync(fotos)) {
+      if (!/\.webp$/i.test(f) || hechas.has(f)) continue;
+      marcar(path.join(fotos, f));
+      fs.rmSync(path.join(fotos, 'mini', f), { force: true });
+      fs.rmSync(path.join(fotos, 'mini', '.og'), { force: true });
+      hechas.add(f); cambios++;
+    }
+    if (hechas.size !== antesM) fs.writeFileSync(reg, [...hechas].sort().join('\n') + '\n');
+  }
+
+  // Miniaturas para las tarjetas
   for (const f of fs.readdirSync(fotos)) {
     if (!/\.webp$/i.test(f)) continue;
     const src = path.join(fotos, f), mini = path.join(fotos, 'mini', f);

@@ -6,7 +6,7 @@ PRISMA.proyecto({
   categoria: "Catálogo",
   tipo: "Llaveros",                 // filtro dentro del catálogo: Llaveros, Figuras, Decoración, Soportes, Juegos (o uno nuevo)
   resumen: "Descripción corta para la tarjeta.",
-  precio: "₡5 000",                 // o déjalo "" para que diga "Precio a consultar"
+  // Sin precio: la web nunca muestra precios, todo se cotiza por WhatsApp
   contexto: ["Descripción completa: medidas, colores disponibles, tiempo de entrega."],
   especificaciones: { "Material": "PLA", "Medidas": "10 × 8 × 5 cm", "Colores": "Negro, blanco, naranja" },
   fotos: ["foto1.jpg"],

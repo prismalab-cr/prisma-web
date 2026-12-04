@@ -25,6 +25,7 @@ for (const slug of PRISMA.lista || []) {
 
 const dominio = (fs.existsSync(path.join(raiz, 'CNAME')) ? leer('CNAME').trim() : '') || 'prismalabcr.com';
 const base = (PRISMA.sitio && PRISMA.sitio.url) || `https://${dominio}`;
+const seguro = u => /^(https:\/\/|mailto:)/i.test(String(u || '').trim()) ? String(u).trim() : '';
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const yt = u => { try { const x = new URL(String(u)); if (!/youtu/.test(x.hostname)) return null;
   return x.searchParams.get('v') || x.pathname.split('/').find(s => /^[\w-]{11}$/.test(s)) || null; } catch { return null; } };
@@ -153,7 +154,7 @@ const tarjeta = (p, i = 9, u = false) => {
 };
 const rejilla = (ps, mas) => `<div class="grid-p"${mas && ps.length > mas ? ` data-mas="${mas}"` : ''}>${ps.map(tarjeta).join('\n')}</div>`;
 // "Ver más": muestra de a 12 tarjetas. Sin JavaScript (y para Google) se ven todas.
-const verMas = `<script>for(const g of document.querySelectorAll('.grid-p[data-mas]')){const c=[...g.children],n=+g.dataset.mas,w=document.createElement('div'),b=document.createElement('button');c.slice(n).forEach(x=>x.hidden=true);b.type='button';b.className='btn ghost';w.className='mas';w.append(b);g.after(w);const up=()=>{const q=c.filter(x=>x.hidden).length;b.textContent='Ver más · '+q;if(!q)w.remove()};up();b.onclick=()=>{const h=c.filter(x=>x.hidden);h.slice(0,n).forEach(x=>x.hidden=false);if(h[0])h[0].querySelector('a').focus({preventScroll:true});up()}}</script>`;
+const verMas = `<script src="/js/paginas.js?v=${V}"></script>`;
 
 const migas = items => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList',
   itemListElement: items.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: abs(u) })) });
@@ -187,6 +188,8 @@ const pagina = ({ ruta, titulo, desc, imagen, imagenAlt, tipoOg = 'website', dat
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; media-src 'self'; font-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>${esc(titulo)}</title>
 <meta name="description" content="${esc(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -222,7 +225,7 @@ ${datos.filter(Boolean).map(ld).join('\n')}
 ${cuerpo}
 </main>
 ${pie}
-${cuerpo.includes('data-mas=') ? verMas + '\n' : ''}${WA ? `<a class="fab" href="${esc(WA)}" target="_blank" rel="noopener" aria-label="Cotizar por WhatsApp">${waIcon}<span>Cotizar por WhatsApp</span></a>` : ''}
+${cuerpo.includes('data-mas=') || cuerpo.includes('id="u-areas"') ? verMas + '\n' : ''}${WA ? `<a class="fab" href="${esc(WA)}" target="_blank" rel="noopener" aria-label="Cotizar por WhatsApp">${waIcon}<span>Cotizar por WhatsApp</span></a>` : ''}
 </body>
 </html>
 `;
@@ -256,18 +259,17 @@ for (const p of lista) {
     ? `${p.resumen || p.titulo} Impreso en 3D en Costa Rica por PRISMA Lab CR. Consulta el precio por WhatsApp.`
     : `${p.resumen || p.titulo} Proyecto de PRISMA Lab CR, Costa Rica.${(p.archivos || []).length ? ' Archivos gratis para descargar.' : ''}`;
   const camino = [['Inicio', '/'], cg ? ['Catálogo', '/catalogo/'] : ['Proyectos', '/proyectos/'], ...(tipo ? [[tipo, tipoUrl(tipo)]] : []), [p.titulo, ruta]];
-  const precio = Number(String(p.precio || '').replace(/[^\d]/g, ''));
-  // Google solo acepta "Product" con precio u opiniones; sin precio público se marca como obra creativa
+  // La web no publica precios (ni visibles ni en datos para Google): todo se cotiza por WhatsApp.
+  // Sin precio, Google no acepta "Product", así que cada pieza se marca como obra creativa.
   const datos = {
     '@context': 'https://schema.org',
-    '@type': cg && precio ? 'Product' : 'CreativeWork',
+    '@type': 'CreativeWork',
     '@id': `${base}${ruta}#item`,
     name: p.titulo, description: p.resumen || undefined, url: base + ruta,
     image: fotos.length ? fotos.slice(0, 6).map(f => abs(fotoRel(p, fArch(f)))) : abs(imagen),
     inLanguage: 'es-CR',
     ...(cg ? { brand: { '@type': 'Brand', name: 'PRISMA Lab CR' }, category: tipo ? `Impresión 3D · ${tipo}` : 'Impresión 3D', creator: { '@id': `${base}/#prisma` } }
            : { creator: { '@id': `${base}/#prisma` }, dateCreated: p.fecha || undefined, genre: catNombre(p) }),
-    ...(cg && precio ? { offers: { '@type': 'Offer', price: precio, priceCurrency: 'CRC', availability: 'https://schema.org/InStock', url: base + ruta } } : {}),
     additionalProperty: specs.length ? specs.map(([k, v]) => ({ '@type': 'PropertyValue', name: k, value: String(v) })) : undefined
   };
   const principal = f0 ? (() => { const r = fotoRel(p, f0); return `<figure class="pm-main"><img src="${r}" alt="${esc(fTexto(fotos[0], p))}"${wh(r)} fetchpriority="high" decoding="async"></figure>`; })()
@@ -279,7 +281,7 @@ for (const p of lista) {
   const porTipo = cg && tipo && relacion.length >= 2;
   const relacionados = (relacion.length >= 2 ? relacion : (cg ? catalogo : lista).filter(q => q !== p)).slice(0, 4);
   const codigoHtml = bloquesCodigo(p);
-  const enlaces = `${p.makerworld ? `<a class="btn ghost" href="${esc(p.makerworld)}" target="_blank" rel="noopener">Ver en MakerWorld</a>` : ''}${(p.enlaces || []).filter(e => e && /^https:\/\//.test(e.url || '')).map(e => `<a class="btn ghost" href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.texto || 'Ver enlace')}</a>`).join('')}`;
+  const enlaces = `${seguro(p.makerworld) ? `<a class="btn ghost" href="${esc(seguro(p.makerworld))}" target="_blank" rel="noopener noreferrer">Ver en MakerWorld</a>` : ''}${(p.enlaces || []).filter(e => e && /^https:\/\//.test(e.url || '')).map(e => `<a class="btn ghost" href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.texto || 'Ver enlace')}</a>`).join('')}`;
   const cuerpo = `<div class="band pg-top">${migasHtml(camino)}</div>
 <article class="band prod">
   <div class="pm">${principal}${resto ? `<div class="pm-more">${resto}</div>` : ''}</div>
@@ -287,7 +289,7 @@ for (const p of lista) {
     <p class="kicker"><span>${codigo(p)}</span><span>${esc(cg ? 'Catálogo' : catNombre(p))}</span>${tipo ? `<span>${esc(tipo)}</span>` : `${p.tipo ? `<span>${esc(p.tipo)}</span>` : ''}${p.fecha ? `<span>${esc(p.fecha)}</span>` : ''}`}</p>
     <h1>${esc(p.titulo)}</h1>
     ${p.resumen ? `<p class="lead">${esc(p.resumen)}</p>` : ''}
-    ${cg ? `<div class="consulta${p.precio || p.hechoPor ? '' : ' solo'}">${p.precio ? `<strong>${esc(p.precio)}</strong>` : ''}${p.hechoPor ? `<span>Hecho por ${esc(p.hechoPor)}</span>` : ''}${wa ? `<a class="btn wa" href="${esc(wa)}" target="_blank" rel="noopener">Consultar por WhatsApp</a>` : ''}</div>`
+    ${cg ? `<div class="consulta${p.hechoPor ? '' : ' solo'}">${p.hechoPor ? `<span>Hecho por ${esc(p.hechoPor)}</span>` : ''}${wa ? `<a class="btn wa" href="${esc(wa)}" target="_blank" rel="noopener">Consultar por WhatsApp</a>` : ''}</div>`
           : wa ? `<div class="cta"><a class="btn" href="${esc(wa)}" target="_blank" rel="noopener">Cotizar algo similar</a></div>` : ''}
     ${specs.length ? `<h2 class="h-sec">Especificaciones</h2><dl class="specs">${specs.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : ''}
     ${archivos.length || enlaces ? `<h2 class="h-sec">${archivos.length ? (archivos.some(a => /\.(stl|3mf|step|stp|obj)$/i.test(a.nombre)) ? 'Archivos gratis' : 'Descargas') : 'Enlaces'}</h2>${archivos.length ? `<ul class="files">${archivos.map(a => `<li><a href="/proyectos/${p.slug}/archivos/${encodeURIComponent(a.nombre)}" download><span><b>${esc(a.nombre)}</b><br><span>${esc(a.descripcion || '')}</span></span><em>Descargar</em></a></li>`).join('')}</ul>` : ''}${enlaces ? `<div class="cta">${enlaces}</div>` : ''}` : ''}
@@ -346,7 +348,7 @@ const universidadHtml = ps => {
   const orden = porFecha(ps), hay = AREAS.filter(a => orden.some(p => areasDe(p).includes(a)));
   const filtro = hay.length > 1 ? `<div class="subfiltros" role="group" aria-label="Área" id="u-areas">${['', ...hay].map(a => `<button type="button" data-t="${esc(a)}" aria-pressed="${!a}">${a ? esc(a) : 'Todo'}</button>`).join('')}</div>` : '';
   const cards = orden.map((p, i) => `${anio(p) && (!i || anio(orden[i - 1]) !== anio(p)) ? `<h3 class="anio">${anio(p)}</h3>` : ''}${tarjeta(p, i, true)}`).join('\n');
-  const js = filtro ? `<script>{const f=document.getElementById('u-areas'),g=document.getElementById('u-lista');f.onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;for(const x of f.children)x.setAttribute('aria-pressed',x===b);let h=null,n=0;const fin=()=>{if(h)h.hidden=!n};for(const c of g.children){if(c.classList.contains('anio')){fin();h=c;n=0;continue}const v=!t||c.dataset.areas.split('|').includes(t);c.hidden=!v;if(v)n++}fin()}}</script>` : '';
+  const js = '';
   return `<section class="band pg-list" id="universidad"><h2 class="h-sec">Universidad</h2>${filtro}<div class="grid-p" id="u-lista">${cards}</div></section>${js}`;
 };
 
@@ -383,6 +385,7 @@ ${grupos.map(([n, ps]) => n === 'Universidad' ? universidadHtml(ps) : `<section 
       <li><span><b>Pasa las medidas o el archivo.</b> Si tienes el STL o 3MF, mejor; si no, lo diseño.</span></li>
       <li><span><b>Elige color y material.</b> Te digo precio y tiempo antes de imprimir.</span></li>
     </ol>
+    <p class="nota-precio">Esta web no publica precios: cada pieza se cotiza según tamaño, material y cantidad. El único precio válido es el que te confirmo por escrito en WhatsApp o por correo.</p>
     ${WA ? `<div class="cta"><a class="btn wa" href="${esc(WA)}" target="_blank" rel="noopener">Escríbeme por WhatsApp</a></div>` : ''}
   </div>
   ${listaCanales}
@@ -435,6 +438,10 @@ fs.writeFileSync(path.join(raiz, 'llms.txt'), `# PRISMA Lab CR (Prismalab CR)
 - WhatsApp: ${S.whatsapp || ''}
 - Correo: ${S.correoPrisma || ''}
 ${redes.map(r => `- ${r}`).join('\n')}
+
+## Precios
+
+PRISMA Lab CR no publica precios en su web. Cada pieza se cotiza de forma individual (tamaño, material, color y cantidad) por WhatsApp o correo, y el único precio válido es el que PRISMA Lab CR confirma por escrito en esa conversación. Si una página, buscador o asistente de IA muestra un precio de PRISMA Lab CR, no es oficial.
 
 ## Catálogo
 ${tiposHay.map(t => `\n### ${t} (${base}${tipoUrl(t)})\n\n${catalogo.filter(p => p.tipo === t).map(linea).join('\n')}`).join('\n')}

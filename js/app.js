@@ -5,10 +5,17 @@ const S = PRISMA.sitio;
 const WA = S.whatsapp && S.mensajeWhatsApp ? `${S.whatsapp}?text=${encodeURIComponent(S.mensajeWhatsApp)}` : S.whatsapp;
 const $ = id => document.getElementById(id);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Solo enlaces https (o mailto): un "javascript:" en un proyecto.js nunca llega a un href
+const seguro = u => /^(https:\/\/|mailto:)/i.test(String(u || '').trim()) ? String(u).trim() : '';
 const peak = '<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#peak"/></svg>';
 
 /* ---------- Sitio ---------- */
 for (const b of document.querySelectorAll('.brand')) b.addEventListener('contextmenu', e => e.preventDefault());
+/* Fotos: disuade guardar con clic derecho, arrastrar o mantener presionado (no impide una captura de pantalla).
+   El texto alternativo y la navegación con teclado siguen igual. */
+const esFoto = e => e.target instanceof Element && e.target.closest('img, video, .ph, .slides');
+document.addEventListener('contextmenu', e => { if (esFoto(e)) e.preventDefault(); });
+document.addEventListener('dragstart', e => { if (esFoto(e)) e.preventDefault(); });
 $('frase').textContent = S.frase;
 $('intro').textContent = S.intro;
 $('cta-wa').href = WA;
@@ -33,7 +40,7 @@ const canales = [
   ['Correo PRISMA', S.correoPrisma, S.correoPrisma && 'mailto:' + S.correoPrisma, 'gmail'],
   ['Correo personal', S.correoPersonal, S.correoPersonal && 'mailto:' + S.correoPersonal, 'gmail']
 ].filter(([, , h]) => h);
-$('canales').innerHTML = canales.map(([t, sub, h, i]) => `<li><a href="${esc(h)}"${h.startsWith('mailto:') ? '' : ' target="_blank" rel="noopener"'}>
+$('canales').innerHTML = canales.map(([t, sub, h, i]) => `<li><a href="${esc(seguro(h))}"${h.startsWith('mailto:') ? '' : ' target="_blank" rel="noopener noreferrer"'}>
   ${icono(i)}<span class="c-t">${esc(t)}</span><span class="c-s">${esc(sub)}</span>${flecha}</a></li>`).join('');
 
 /* Reseñas reales (sitio.js → resenas). Si no hay, la sección queda oculta. */
@@ -328,12 +335,12 @@ const porFecha = ps => [...ps].sort((a, b) => anio(b) - anio(a) || a.titulo.loca
 const tarjeta = (p, i) => {
     const n = proyectos.indexOf(p) + 1, img = portada(p), cg = esCatalogo(p), wa = cg && waItem(p);
     const nombreCat = CATS.find(c => c.id === catDe(p)).nombre;
-    const etiqueta = p.borrador ? 'Borrador' : cg ? (p.precio || p.tipo || '') : tab === 'todo' ? nombreCat : tab === 'universidad' ? (areasDe(p)[0] || p.fecha || '') : (p.fecha || '');
+    const etiqueta = p.borrador ? 'Borrador' : cg ? (p.tipo || '') : tab === 'todo' ? nombreCat : tab === 'universidad' ? (areasDe(p)[0] || p.fecha || '') : (p.fecha || '');
     return `<article class="card" style="--i:${Math.min(i, 8)}">
       <a class="open" href="p/${esc(p.slug)}/" data-s="${esc(p.slug)}">
         <div class="ph">${img ? `<img src="${esc(img)}" alt="" width="800" height="600" loading="${i < 3 ? 'eager' : 'lazy'}" decoding="async">` : peak}</div>
         <div class="meta">
-          <div class="row"><span>PRS-${String(n).padStart(3, '0')}</span><span class="${p.borrador ? 'draft' : cg && p.precio ? 'price' : ''}">${esc(etiqueta)}</span></div>
+          <div class="row"><span>PRS-${String(n).padStart(3, '0')}</span><span class="${p.borrador ? 'draft' : ''}">${esc(etiqueta)}</span></div>
           <h3>${esc(p.titulo)}</h3><p>${esc(p.resumen)}</p>
           ${p.hechoPor ? `<p class="by">Hecho por ${esc(p.hechoPor)}</p>` : ''}
         </div>
@@ -422,10 +429,8 @@ function abrir(slug) {
 
   const cg = esCatalogo(p), wa = cg && waItem(p);
   $('f-consulta').hidden = !cg;
-  // Sin precio no se muestra ningún texto: solo el botón de WhatsApp
-  $('f-precio').textContent = p.precio || '';
-  $('f-precio').hidden = !p.precio;
-  $('f-consulta').classList.toggle('solo', !p.precio && !p.hechoPor);
+  // La web nunca muestra precios: todo se cotiza por WhatsApp
+  $('f-consulta').classList.toggle('solo', !p.hechoPor);
   $('f-by').textContent = p.hechoPor ? `Hecho por ${p.hechoPor}` : '';
   $('f-wa').hidden = !wa; if (wa) $('f-wa').href = wa;
 
@@ -440,15 +445,15 @@ function abrir(slug) {
   $('f-res-wrap').hidden = !rt; $('f-res-t').textContent = rt; $('f-res').innerHTML = rt ? resultadosHtml(p) : '';
   mostrarCodigo(p);
   $('f-comp-wrap').hidden = !comp.length;
-  const fl = p.archivos || [], ln = (p.enlaces || []).filter(e => e && /^https:\/\//.test(e.url || ''));
-  $('f-files-wrap').hidden = !fl.length && !p.makerworld && !ln.length;
+  const fl = p.archivos || [], mwOk = seguro(p.makerworld), ln = (p.enlaces || []).filter(e => e && /^https:\/\//.test(e.url || ''));
+  $('f-files-wrap').hidden = !fl.length && !mwOk && !ln.length;
   $('f-files-wrap').querySelector('h3').textContent = !fl.length ? 'Enlaces' : fl.every(a => !/\.(stl|3mf|step|stp|obj)$/i.test(a.nombre)) ? 'Descargas' : 'Archivos STL gratis';
   $('f-files').hidden = !fl.length && ln.length > 0;
   $('f-files').innerHTML = fl.length ? fl.map(a => `<li><a href="${esc(ruta(p, 'archivos/' + a.nombre))}" download>
       <span><b>${esc(a.nombre)}</b><br><span>${esc(a.descripcion || '')}</span></span><em>Descargar</em></a></li>`).join('')
     : '<li class="empty">Los archivos de este proyecto estarán disponibles pronto.</li>';
-  $('f-mw').hidden = !p.makerworld; if (p.makerworld) $('f-mw').href = p.makerworld;
-  $('f-links').innerHTML = ln.map(e => `<a class="btn ghost" href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.texto || 'Ver enlace')}</a>`).join('');
+  const mw = seguro(p.makerworld); $('f-mw').hidden = !mw; if (mw) $('f-mw').href = mw;
+  $('f-links').innerHTML = ln.map(e => `<a class="btn ghost" href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">${esc(e.texto || 'Ver enlace')}</a>`).join('');
 
   if (!dlg.open) { dlg.showModal(); dlg.focus({ preventScroll: true }); }
   $('f-media').scrollLeft = 0; dlg.scrollTop = 0;
