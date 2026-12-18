@@ -1,0 +1,34 @@
+﻿IOVV - Férula RestCue (estado final V11),,,
+Línea,Requisito,Estado,Comentario
+1.1,Muñeca en 20° a 30° de extensión (±2°),Cumple,25° en el modelo
+1.2,Con 5 N·m: desplazamiento ≤ 5°,Cumple,"FEA V11 (M): FS 2.19, 21.0 MPa, 7.2 mm ≈ 1.8°"
+1.3,Área perforada > 25 %,Cumple,26.5 % (33 hexágonos)
+1.4,Colocar y retirar con una mano en ≤ 60 s,No,Requiere prueba con usuarios
+1.5,Masa total ≤ 150 g,En proceso de mejora (V11),S 83.8 g y M 121.9 g cumplen; L 170.2 g se pasa
+1.6,Tras 30 min: ≤ 2 °C y ≤ 10 puntos de humedad,No,Requiere prueba de microclima
+2.1,Cubrir 14 a 20 cm de muñeca con máx. 3 tallas,Cumple,"Tallas S, M y L modeladas, con planos"
+2.2,Rango de ajuste ≥ 3 cm por talla,En proceso de mejora (V11),Velcro en todo el largo; falta medirlo
+3.1,Presión de contacto ≤ 32 mmHg,No,Requiere medición de presión en usuarios
+3.2,Materiales conformes a ISO 10993-5 y -10,En proceso de mejora (V11),Declaraciones de HP y Wacker; faltan certificados del lote
+3.3,≥ 80 % completa 8 h sin retiro por dolor,No,Prueba de comodidad con usuarios
+3.4,≥ 90 % coloca bien al primer intento con las IFU,No,IFU hecha; requiere prueba con usuarios
+4.1,Admitir +2 cm de edema con ≤ 32 mmHg,No,Requiere prueba física
+4.2,Limpieza ≥ 50 ciclos sin grietas,No,Requiere prueba física
+4.3,10 000 ciclos a 5 N·m sin fractura,En proceso de mejora (V11),Cálculo FS ≈ 1.2; margen bajo
+4.4,Bordes con radio ≥ 1 mm,En proceso de mejora (V11),Quedan dos micro-escalones de 0.3 mm
+4.5,Unión carcasa-silicona sin desprendimiento,No,Requiere ensayo de pelado
+5.1,Dimensiones críticas ±1 mm y ±2°,Cumple,Hoja de dimensiones críticas
+5.2,Costo unitario ≤ USD 40,En proceso de mejora (V11),Estimado USD 25 a 49; falta cotizar
+5.3,Modelo CAD y STL para impresión 3D,Cumple,STL exportados
+5.4,"Material: tracción ≥ 40 MPa, módulo ≥ 1.5 GPa",Cumple,"PA12: 48 MPa, 1.7 GPa"
+5.5,Capa de silicona de grado médico por colada,En proceso de mejora (V11),Falta diseñar el molde
+5.6,Unión de capas resistente,En proceso de mejora (V11),Primer definido; faltan anclajes mecánicos
+6.1,"Etiqueta con talla, lado, lote y símbolos",Cumple,Etiqueta diseñada
+6.2,Empaque que supere ISTA 1A,En proceso de mejora (V11),Falta diseñar la caja
+6.3,Materiales identificados y trazables,En proceso de mejora (V11),Lista de materiales hecha; falta registro de lotes
+6.4,"IFU con colocación, ajuste, retiro y limpieza",Cumple,IFU elaborada
+Resumen,,,
+Cumple,9 de 27,,
+En proceso de mejora (V11),10 de 27,,
+No,8 de 27,,
+"Resumen final: la férula V11 cumple 9 de los 27 requisitos verificables en diseño y simulación (ángulo, resistencia, ventilación, tallas, material, dimensiones, STL, etiqueta e IFU). Hay 10 requisitos de diseño que pasan a mejora en la versión V11 (masa de la talla L, ajuste, certificados, fatiga, bordes, costo, molde de silicona, unión de capas, empaque y trazabilidad). Los 8 restantes no se pueden cumplir en esta etapa porque necesitan pruebas físicas o con usuarios (comodidad, presión, microclima, colocación, edema, limpieza y desprendimiento).",,,
