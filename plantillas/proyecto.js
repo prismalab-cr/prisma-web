@@ -20,5 +20,11 @@ PRISMA.proyecto({
   ],
   archivos: [{ nombre: "pieza.stl", descripcion: "Pieza principal" }],   // en la carpeta archivos/
   makerworld: "",
+  // Opcionales, para páginas web o aplicaciones (bórralos si no los usas):
+  // enlaces: [{ url: "https://...", texto: "Abrir la aplicación" }],
+  // notaEnlaces: "Aviso que sale junto a los enlaces.",
+  // tituloComponentes: "Tecnología",                                    // cambia el título "Componentes"
+  // secciones: [{ titulo: "Qué incluye", lista: ["Punto 1", "Punto 2"] }],
+  // nota: "Aviso legal o de marcas, al final de la ficha.",
   borrador: true                    // bórrala cuando esté listo
 });

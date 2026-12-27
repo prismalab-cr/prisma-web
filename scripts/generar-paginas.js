@@ -58,6 +58,9 @@ const resaltar = (t, a = '') => { let o = '', i = 0;
   t.replace(/\.m$/i.test(a) ? RX_M : RX_C, (m, str, com, dir, off) => {
     o += esc(t.slice(i, off)) + `<span class="${str ? 'k-s' : com ? 'k-c' : 'k-d'}">${esc(m)}</span>`; i = off + m.length; return m; });
   return o + esc(t.slice(i)); };
+// Secciones propias del proyecto: { titulo, lista: ["punto 1", "punto 2"] }
+const seccionesDe = p => (p.secciones || []).filter(s => s && s.titulo && (s.lista || []).length);
+const listaHtml = l => `<ul class="logros">${l.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
 // Logros (lista) y comparación (tabla { titulo, columnas, filas, nota, destacar }); destacar = columna en negrita, por defecto la última
 const resTitulo = p => { const l = (p.logros || []).filter(Boolean).length, c = ((p.comparacion || {}).filas || []).length; return l && c ? 'Logros y comparación' : l ? 'Logros' : c ? 'Comparación' : ''; };
 const resultadosHtml = p => {
@@ -290,13 +293,14 @@ for (const p of lista) {
     ${cg ? `<div class="consulta${p.precio || p.hechoPor ? '' : ' solo'}">${p.precio ? `<strong>${esc(p.precio)}</strong>` : ''}${p.hechoPor ? `<span>Hecho por ${esc(p.hechoPor)}</span>` : ''}${wa ? `<a class="btn wa" href="${esc(wa)}" target="_blank" rel="noopener">Consultar por WhatsApp</a>` : ''}</div>`
           : wa ? `<div class="cta"><a class="btn" href="${esc(wa)}" target="_blank" rel="noopener">Cotizar algo similar</a></div>` : ''}
     ${specs.length ? `<h2 class="h-sec">Especificaciones</h2><dl class="specs">${specs.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : ''}
-    ${archivos.length || enlaces ? `<h2 class="h-sec">${archivos.length ? (archivos.some(a => /\.(stl|3mf|step|stp|obj)$/i.test(a.nombre)) ? 'Archivos gratis' : 'Descargas') : 'Enlaces'}</h2>${archivos.length ? `<ul class="files">${archivos.map(a => `<li><a href="/proyectos/${p.slug}/archivos/${encodeURIComponent(a.nombre)}" download><span><b>${esc(a.nombre)}</b><br><span>${esc(a.descripcion || '')}</span></span><em>Descargar</em></a></li>`).join('')}</ul>` : ''}${enlaces ? `<div class="cta">${enlaces}</div>` : ''}` : ''}
+    ${archivos.length || enlaces ? `<h2 class="h-sec">${archivos.length ? (archivos.some(a => /\.(stl|3mf|step|stp|obj)$/i.test(a.nombre)) ? 'Archivos gratis' : 'Descargas') : 'Enlaces'}</h2>${archivos.length ? `<ul class="files">${archivos.map(a => `<li><a href="/proyectos/${p.slug}/archivos/${encodeURIComponent(a.nombre)}" download><span><b>${esc(a.nombre)}</b><br><span>${esc(a.descripcion || '')}</span></span><em>Descargar</em></a></li>`).join('')}</ul>` : ''}${enlaces ? `<div class="cta">${enlaces}</div>${p.notaEnlaces ? `<p class="code-nota nota-enlaces">${esc(p.notaEnlaces)}</p>` : ''}` : ''}` : ''}
   </div>
 </article>
 ${(p.contexto || []).length || (p.componentes || []).length ? `<section class="band pg-cols">
   ${(p.contexto || []).length ? `<div><h2 class="h-sec">${cg ? 'Detalles' : 'Contexto'}</h2><div class="prose">${p.contexto.map(t => `<p>${esc(t)}</p>`).join('')}</div></div>` : ''}
-  ${(p.componentes || []).length ? `<div><h2 class="h-sec">Componentes</h2><ol class="bom">${p.componentes.map(c => `<li>${compHtml(c)}</li>`).join('')}</ol></div>` : ''}
+  ${(p.componentes || []).length ? `<div><h2 class="h-sec">${esc(p.tituloComponentes || 'Componentes')}</h2><ol class="bom">${p.componentes.map(c => `<li>${compHtml(c)}</li>`).join('')}</ol></div>` : ''}
 </section>` : ''}
+${seccionesDe(p).length || p.nota ? `<section class="band pg-sec">${seccionesDe(p).map(s => `<h2 class="h-sec">${esc(s.titulo)}</h2>${listaHtml(s.lista)}`).join('')}${p.nota ? `<p class="code-nota nota-enlaces">${esc(p.nota)}</p>` : ''}</section>` : ''}
 ${resTitulo(p) ? `<section class="band pg-sec"><h2 class="h-sec">${resTitulo(p)}</h2>${resultadosHtml(p)}</section>` : ''}
 ${codigoHtml ? `<section class="band pg-sec"><h2 class="h-sec">Código</h2><div class="codigo">${codigoHtml}</div></section>` : ''}
 ${vids.length ? `<section class="band pg-sec"><h2 class="h-sec">Videos</h2><div class="videos">${vids.map(v => `<figure class="vid"><a class="frame play" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener" aria-label="Ver ${esc(v.titulo || 'el video')} en YouTube"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="pbtn" aria-hidden="true"></span></a>${v.titulo || v.descripcion ? `<figcaption>${v.titulo ? `<b>${esc(v.titulo)}</b>` : ''}${v.descripcion ? `<span>${esc(v.descripcion)}</span>` : ''}</figcaption>` : ''}</figure>`).join('')}</div></section>` : ''}

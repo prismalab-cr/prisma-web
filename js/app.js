@@ -439,7 +439,11 @@ function abrir(slug) {
   const rt = resTitulo(p);
   $('f-res-wrap').hidden = !rt; $('f-res-t').textContent = rt; $('f-res').innerHTML = rt ? resultadosHtml(p) : '';
   mostrarCodigo(p);
+  $('f-comp-t').textContent = p.tituloComponentes || 'Componentes';
   $('f-comp-wrap').hidden = !comp.length;
+  $('f-secciones').innerHTML = seccionesDe(p).map(s => `<section class="s-code"><h3>${esc(s.titulo)}</h3>${listaHtml(s.lista)}</section>`).join('');
+  $('f-nota-enlaces').textContent = p.notaEnlaces || ''; $('f-nota-enlaces').hidden = !p.notaEnlaces;
+  $('f-nota').textContent = p.nota || ''; $('f-nota-wrap').hidden = !p.nota;
   const fl = p.archivos || [], ln = (p.enlaces || []).filter(e => e && /^https:\/\//.test(e.url || ''));
   $('f-files-wrap').hidden = !fl.length && !p.makerworld && !ln.length;
   $('f-files-wrap').querySelector('h3').textContent = !fl.length ? 'Enlaces' : fl.every(a => !/\.(stl|3mf|step|stp|obj)$/i.test(a.nombre)) ? 'Descargas' : 'Archivos STL gratis';
@@ -462,6 +466,9 @@ const resaltar = (t, a = '') => { let o = '', i = 0;
   t.replace(/\.m$/i.test(a) ? RX_M : RX_C, (m, str, com, dir, off) => {
     o += esc(t.slice(i, off)) + `<span class="${str ? 'k-s' : com ? 'k-c' : 'k-d'}">${esc(m)}</span>`; i = off + m.length; return m; });
   return o + esc(t.slice(i)); };
+// Secciones propias del proyecto: { titulo, lista: ["punto 1", "punto 2"] }
+const seccionesDe = p => (p.secciones || []).filter(s => s && s.titulo && (s.lista || []).length);
+const listaHtml = l => `<ul class="logros">${l.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
 // Logros (lista) y comparación (tabla { titulo, columnas, filas, nota, destacar }); destacar = columna en negrita, por defecto la última
 const resTitulo = p => { const l = (p.logros || []).filter(Boolean).length, c = ((p.comparacion || {}).filas || []).length; return l && c ? 'Logros y comparación' : l ? 'Logros' : c ? 'Comparación' : ''; };
 const resultadosHtml = p => {
