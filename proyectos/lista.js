@@ -8,6 +8,7 @@
    Ejemplo:  PRISMA.lista = ["brazo-robotico", "soporte-celular"];
    ============================================================ */
 PRISMA.lista = [
+  "gramatica-por-patrones",
   "ferula-restcue",
   "agitador-de-sangre",
   "logica-difusa-hemodialisis",
